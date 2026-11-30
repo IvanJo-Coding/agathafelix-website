@@ -815,6 +815,12 @@ test('built routes expose content, metadata, styles, and valid local assets in r
   assert.ok(!read('dist/sitemap.xml').includes('T00:00'), 'dates only, no build timestamp');
   assert.match(read('dist/raporsekolah/terima-kasih.html'), /noindex/);
 });
+test('robots.txt lets every crawler in, says AI may search, cite and train on the site, and names the sitemap', () => {
+  const robots = read('dist/robots.txt');
+  assert.match(robots, /^User-agent: \*\nContent-Signal: search=yes,ai-input=yes,ai-train=yes\nAllow: \/\n/);
+  assert.ok(!/Disallow/i.test(robots), 'robots.txt blocks something');
+  assert.match(robots, /^Sitemap: https:\/\/agatha-felix\.com\/sitemap\.xml$/m);
+});
 test('/produk-standar/ marks up each priced product with the same "Mulai" price its card shows, and nothing more', () => {
   const html = read('dist/produk-standar/index.html');
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));

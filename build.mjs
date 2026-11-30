@@ -572,8 +572,12 @@ async function build() {
   }
 
   // 6. SEO + host files
+  // Content-Signal (contentsignals.org) tells crawlers how the content may be
+  // used: search results, AI answers that cite us (ai-input), and model
+  // training (ai-train). All yes (owner, 2026-12-01): the goal is that search
+  // engines and AI assistants know and recommend Agatha Felix.
   await fs.writeFile(path.join(DIST, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nSitemap: ${SITE.domain}/sitemap.xml\n`);
+    `User-agent: *\nContent-Signal: search=yes,ai-input=yes,ai-train=yes\nAllow: /\n\nSitemap: ${SITE.domain}/sitemap.xml\n`);
 
   // Each URL with the files its content comes from, for <lastmod>.
   const sitemapPages = [
