@@ -110,5 +110,7 @@ export function prerender({ bundle, sections, glue, media }) {
   for (const code of [bundle, ...sections, glue]) vm.runInContext(code, context, { timeout: 10000 });
   if (!html?.includes('<h1')) throw new Error('Prerender produced no primary content');
   const css = styles.map((style) => `<style${style.id ? ` id="${style.id}"` : ''}>${style.textContent}</style>`).join('\n');
-  return { html, css };
+  // window carries the page's own data (the catalogue), so the structured data
+  // is built from exactly what was rendered.
+  return { html, css, window };
 }

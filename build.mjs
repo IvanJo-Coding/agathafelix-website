@@ -301,7 +301,45 @@ function organizationSchema() {
   };
 }
 
-function jsonLdFor(page) {
+// One Product per catalogue card on /produk-standar/, with the card's "Mulai"
+// price as the lowest offer. Read from the rendered page's own KATALOG and
+// HargaStandar.jsx, so schema and visible prices can never disagree (Google
+// requires that). A product without a starting price ("tanya harga") is left
+// out: Product markup without an offer is invalid. Never a full price list.
+function productListSchema(win) {
+  const af = win.AfStandar;
+  const harga = win.HARGA_STANDAR && win.HARGA_STANDAR.mulai;
+  if (!af || !Array.isArray(af.KATALOG) || !harga) throw new Error('/produk-standar/ no longer exposes its catalogue and starting prices');
+  const page = SITE.domain + '/produk-standar/';
+  const items = [];
+  for (const fam of af.KATALOG) {
+    const mulai = af.mulaiDari(fam);
+    if (!mulai) continue;
+    const priced = fam.variants.filter((v) => harga[v.slug]);
+    const images = fam.variants.map((v) => v.card || v.thumb).filter(Boolean).map((src) => SITE.domain + src);
+    const offer = {
+      '@type': 'AggregateOffer', priceCurrency: 'IDR', lowPrice: mulai.harga,
+      offerCount: priced.length, availability: 'https://schema.org/InStock',
+      url: page + '#' + fam.slug, seller: { '@id': SITE.domain + '/#organization' },
+    };
+    // Prices per lusin are for twelve pieces, as the card says.
+    if (mulai.satuan === 'lusin') offer.eligibleQuantity = { '@type': 'QuantitativeValue', value: 12, unitText: 'lusin' };
+    items.push({
+      '@type': 'Product', name: fam.name, description: fam.desc,
+      image: images, url: page + '#' + fam.slug,
+      brand: { '@type': 'Brand', name: SITE.brand },
+      manufacturer: { '@id': SITE.domain + '/#organization' },
+      offers: offer,
+    });
+  }
+  if (items.length === 0) throw new Error('No product on /produk-standar/ has a starting price');
+  return {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: 'Map plastik grosir Agatha Felix',
+    itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, item })),
+  };
+}
+
+function jsonLdFor(page, rendered) {
   const blocks = [{ '@context': 'https://schema.org', ...organizationSchema() }];
   if (page.canonical === '/') {
     blocks.push({
@@ -320,6 +358,7 @@ function jsonLdFor(page) {
       ],
     });
     if (page.canonical === '/produk-custom/') blocks.push(faqSchema(CUSTOM_FAQ_ITEMS));
+    if (page.canonical === '/produk-standar/') blocks.push(productListSchema(rendered.window));
   }
   return blocks;
 }
@@ -380,7 +419,7 @@ function pageHtml(page, ogDim, mediaManifest, rendered, css) {
 <meta name="twitter:title" content="${esc(page.title)}"/>
 <meta name="twitter:description" content="${esc(page.description)}"/>
 <meta name="twitter:image" content="${ogImage}"/>
-${jsonLdFor(page).map(ldScript).join('\n')}
+${jsonLdFor(page, rendered).map(ldScript).join('\n')}
 ${FONT_PRELOADS}
 <style>${css}</style>
 <style>html { scroll-behavior: smooth; }</style>

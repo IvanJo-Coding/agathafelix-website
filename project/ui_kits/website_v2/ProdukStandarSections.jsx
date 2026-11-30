@@ -589,4 +589,6 @@ function ProdukStandarPage() {
   );
 }
 
-Object.assign(window, { ProdukStandarPage, AfStandar: { slugFromHash } });
+// The build reads KATALOG and mulaiDari for the Product structured data, so
+// the schema always shows the same products and "Mulai" prices as the cards.
+Object.assign(window, { ProdukStandarPage, AfStandar: { slugFromHash, KATALOG, mulaiDari } });

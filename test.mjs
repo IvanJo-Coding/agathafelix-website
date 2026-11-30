@@ -815,6 +815,30 @@ test('built routes expose content, metadata, styles, and valid local assets in r
   assert.ok(!read('dist/sitemap.xml').includes('T00:00'), 'dates only, no build timestamp');
   assert.match(read('dist/raporsekolah/terima-kasih.html'), /noindex/);
 });
+test('/produk-standar/ marks up each priced product with the same "Mulai" price its card shows, and nothing more', () => {
+  const html = read('dist/produk-standar/index.html');
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const list = blocks.find((b) => b['@type'] === 'ItemList');
+  assert.ok(list, 'no product list in the structured data');
+  const products = list.itemListElement.map((li) => li.item);
+  assert.ok(products.length >= 5, 'expected the priced catalogue products');
+  // Each visible card: product name, then its "Mulai RpX/unit" line.
+  const body = html.replace(/<script[\s\S]*?<\/script>/g, '');
+  for (const p of products) {
+    assert.equal(p['@type'], 'Product');
+    const o = p.offers;
+    assert.equal(o['@type'], 'AggregateOffer');
+    assert.equal(o.priceCurrency, 'IDR');
+    assert.ok(!('highPrice' in o) && !('price' in o), p.name + ' exposes more than the starting price');
+    const unit = o.eligibleQuantity ? 'lusin' : 'pcs';
+    const shown = 'Mulai Rp' + o.lowPrice.toLocaleString('id-ID') + '/' + unit;
+    assert.ok(body.includes(shown), `${p.name}: schema says "${shown}", the page does not`);
+    assert.ok(p.url.startsWith('https://agatha-felix.com/produk-standar/#'), p.name);
+    for (const img of p.image) assert.ok(fs.existsSync(path.join('dist', new URL(img).pathname)), p.name + ' image missing: ' + img);
+  }
+  // Every card with a starting price is marked up; "tanya harga" cards are not.
+  assert.equal(products.length, (body.match(/Mulai Rp[\d.]+\/(?:pcs|lusin)<\/span>/g) || []).length);
+});
 test('each page owns one search intent: unique short titles and descriptions, rapor only on the rapor page', () => {
   const unescape = (s) => s.replace(/&amp;/g, '&');
   const meta = (file) => {
