@@ -91,7 +91,7 @@ export async function responsiveVariants(dir, widths = [480, 800]) {
 // The kit uses window exports and injects a few style elements during render.
 // A fresh context per page captures those styles in the initial HTML. Effects
 // and browser event handlers never run here.
-export function prerender({ bundle, sections, glue, media }) {
+export function prerender({ bundle, sections, glue, media, ide = '' }) {
   const styles = [];
   const root = {};
   const document = {
@@ -103,7 +103,8 @@ export function prerender({ bundle, sections, glue, media }) {
     head: { appendChild: (style) => styles.push(style) },
   };
   let html;
-  const window = { React, AF_MEDIA: media };
+  // AF_IDE matches the page's own global, so the Ide Gila panel hydrates as rendered.
+  const window = { React, AF_MEDIA: media, AF_IDE: ide };
   const context = vm.createContext({ React, window, document, console,
     ReactDOM: { hydrateRoot: (_, element) => { html = renderToString(element); } },
   });

@@ -60,6 +60,9 @@ const SITE = {
   clarityId: 'ytbsysdvb4',
   // OpenAI Ads pixel (ads in ChatGPT). Empty means it stays off.
   openaiPixelId: 'VaTmStM36AKmtEDsVX11jV',
+  // Ide Gila worker (workers/ide-gila) for the simulator's AI concept images.
+  // Empty keeps the Ide Gila panel off.
+  ideGilaUrl: process.env.AF_IDE_URL || '',
 };
 
 // ---------------------------------------------------------------------------
@@ -426,7 +429,7 @@ ${FONT_PRELOADS}
 <style>${css}</style>
 <style>html { scroll-behavior: smooth; }</style>
 ${rendered.css}
-<script>window.AF_MEDIA=${JSON.stringify(mediaManifest)};</script>
+<script>window.AF_MEDIA=${JSON.stringify(mediaManifest)};window.AF_IDE=${JSON.stringify(SITE.ideGilaUrl)};</script>
 ${GTAG_HEAD}
 </head>
 <body>
@@ -890,7 +893,7 @@ async function build() {
     const key = page.canonical === '/' ? 'index' : page.canonical.replace(/\//g, '');
     const glue = await transpileSource(page.glue);
     await fs.writeFile(path.join(DIST, 'js', `page-${key}.js`), glue);
-    const rendered = prerender({ bundle, sections: page.sections.map((name) => sections[name]), glue, media: mediaManifest });
+    const rendered = prerender({ bundle, sections: page.sections.map((name) => sections[name]), glue, media: mediaManifest, ide: SITE.ideGilaUrl });
     if (page.canonical === '/produk-standar/') standarWindow = rendered.window;
     const outPath = path.join(DIST, page.out);
     await fs.mkdir(path.dirname(outPath), { recursive: true });

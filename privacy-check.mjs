@@ -195,7 +195,7 @@ checkOpened(await tracked(), [MARK.sekolah, MARK.kota, MARK.warna]);
 
 console.log('/produk-custom/ rapor simulator');
 await visit(`http://agatha-felix.com/produk-custom/#simulator`, `!!document.querySelector('#simulator')`);
-await type('#simulator input[aria-label="Nama sekolah atau tempat les"]', MARK.simulasi);
+await type('#simulator input[aria-label="Nama sekolah atau instansi"]', MARK.simulasi);
 const { root } = await send('DOM.getDocument', { depth: 0 });
 const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector: '#simulator input[type=file]' });
 await send('DOM.setFileInputFiles', { nodeId, files: [logoFile] });

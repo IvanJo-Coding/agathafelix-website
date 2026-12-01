@@ -1,0 +1,26 @@
+# Ide Gila: AI concept images for the simulator (see src/index.js).
+# Deploy from this folder:  npx wrangler login   then   npx wrangler deploy
+name = "ide-gila"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Served at ide.agatha-felix.com: on its own subdomain the Cache API works (it
+# does nothing on workers.dev), so a combination is generated once and then
+# served from cache for free. This adds one proxied DNS record for the
+# subdomain only; agatha-felix.com itself stays on GitHub Pages, DNS only.
+routes = [{ pattern = "ide.agatha-felix.com", custom_domain = true }]
+
+# Workers AI: the free plan has a daily allowance (10,000 neurons). When it is
+# used up, requests fail until the next day; nothing is billed on Workers Free.
+[ai]
+binding = "AI"
+
+# Per-visitor limit: 6 new images per minute per IP. Cached images do not count.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 6
+  period = 60

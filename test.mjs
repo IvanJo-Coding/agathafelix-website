@@ -860,6 +860,52 @@ test('the blog: each article and the index are indexable pages with article sche
   }
   assert.ok(read('dist/index.html').includes('href="/blog/"'), 'the site footer does not link the blog');
 });
+test('Ide Gila worker: only known ids reach the model, never typed text, and the same request gives the same image', async () => {
+  const w = await import('./workers/ide-gila/src/index.js');
+  const ok = { produk: 'ijazah', model: 'press', warna: 'navy', poly: 'emas', tema: 'batik' };
+  const prompt = w.buildPrompt(ok);
+  assert.match(prompt, /diploma certificate folder/);
+  assert.match(prompt, /heat-pressed/);
+  assert.match(prompt, /navy blue/);
+  assert.match(prompt, /gold foil/);
+  assert.match(prompt, /No lettering, no words, no logos/);
+  // Anything outside the lists is refused, so the endpoint is no general image generator.
+  for (const bad of [{ ...ok, tema: 'a cat' }, { ...ok, warna: 'navy, and a car' }, { ...ok, produk: 'poster' }, { ...ok, model: 'lipat' }, { ...ok, poly: '' }]) {
+    assert.equal(w.buildPrompt(bad), null, JSON.stringify(bad));
+  }
+  assert.ok(w.buildPrompt({ ...ok, produk: 'clear-holder', model: '' }), 'a clear holder has no jahit/press model');
+  const url = (q) => new URL('https://x.test/ide?' + new URLSearchParams(q));
+  const a = w.readQuery(url({ ...ok, v: '2' }));
+  assert.equal(a.seed, w.readQuery(url({ ...ok, v: '2' })).seed, 'same request, same seed');
+  assert.notEqual(a.seed, w.readQuery(url({ ...ok, v: '1' })).seed, 'another variation, another image');
+  assert.equal(w.readQuery(url({ ...ok, v: '4' })), null, 'at most three variations per design');
+  // The worker serves our own pages only.
+  const src = read('workers/ide-gila/src/index.js');
+  assert.match(src, /const ALLOWED_ORIGINS = \['https:\/\/agatha-felix\.com', 'https:\/\/www\.agatha-felix\.com', 'http:\/\/localhost:4173'\];/);
+  assert.match(src, /@cf\/black-forest-labs\/flux-1-schnell/);
+  // The simulator's lists use ids the worker knows.
+  const window = {};
+  const context = vm.createContext({ window, console, URLSearchParams });
+  for (const f of ['dist/js/CustomHarga.js', 'dist/js/CustomProduk.js', 'dist/js/Simulator.js']) vm.runInContext(read(f), context);
+  const sim = window.AfSimulator;
+  for (const [id] of sim.SIM_TEMA) assert.ok(w.TEMA[id], 'theme ' + id);
+  for (const id of sim.SIM_COLOR_AI) assert.ok(w.WARNA[id], 'colour ' + id);
+  for (const j of sim.SIM_JENIS) assert.ok(w.PRODUK[j.id], 'product ' + j.id);
+  const pp = window.AfCustom.CUSTOM_PRODUK.find((p) => p.slug === 'clear-holder-poly').fields.find((f) => f.id === 'warna-pp').options;
+  for (const op of pp) if (op.id !== 'lain') assert.ok(w.WARNA[{ 'abu-abu': 'abu', 'hijau-stabilo': 'hijau' }[op.id] || op.id], 'PP colour ' + op.id);
+  // Its request carries only those ids; its WhatsApp message no typed text.
+  const req = new URL(sim.ideUrl('https://ide.test/', { produk: 'rapor', model: 'jahit', warna: 'navy', poly: 'emas', tema: 'batik', v: 1 }));
+  assert.deepEqual([...req.searchParams.keys()].sort(), ['model', 'poly', 'produk', 'tema', 'v', 'warna']);
+  assert.equal(sim.ideUrl('', {}), null, 'no worker, no request');
+  assert.match(sim.pesanIde({ jenis: 'ijazah', model: 'Press', sampul: 'Navy', tulisan: 'Emas', tema: 'Batik' }), /- Produk: Map Ijazah \(Press\)\n- Warna sampul: Navy\n- Warna poly: Emas\n- Tema hiasan: Batik\n/);
+  // Every product type sends its own line, and clear holder names the PP colour.
+  const ij = sim.pesanSimulator({ sampul: 'Navy', tulisan: 'Emas', nama: '', jenis: 'ijazah', model: 'Press' });
+  assert.match(ij, /^Halo Agatha Felix! Saya mau pesan map ijazah custom sesuai simulator:\n- Untuk: Map ijazah\n- Model: Press\n- Warna sampul: Navy\n/);
+  const ch = sim.pesanSimulator({ sampul: 'Biru', tulisan: 'Silver', nama: '', jenis: 'clear-holder' });
+  assert.match(ch, /- Warna sampul PP: Biru\n- Warna poly tulisan & logo: Silver\n/);
+  // Without a worker URL the panel stays off, and the page still renders it the same way.
+  assert.ok(!read('dist/produk-custom/index.html').includes('class="af-ide"'), 'no Ide Gila panel while ideGilaUrl is empty');
+});
 test('robots.txt lets every crawler in, says AI may search, cite and train on the site, and names the sitemap', () => {
   const robots = read('dist/robots.txt');
   assert.match(robots, /^User-agent: \*\nContent-Signal: search=yes,ai-input=yes,ai-train=yes\nAllow: \/\n/);
@@ -1483,7 +1529,8 @@ test('product and portfolio photos open large; every zoom target exists and is r
   }
   // The simulator preview (typed name, uploaded logo) is never a zoom target and stays masked.
   const custom = read('dist/produk-custom/index.html');
-  const sim = custom.slice(custom.indexOf('id="simulator"'), custom.indexOf('id="simulator"') + 9000);
+  const simStart = custom.indexOf('id="simulator"');
+  const sim = custom.slice(simStart, custom.indexOf('</section>', simStart));
   assert.ok(!sim.includes('data-zoom='));
   assert.match(sim, /class="af-sim-preview" data-clarity-mask="true"/);
   const zoom = read('dist/js/af-zoom.js');

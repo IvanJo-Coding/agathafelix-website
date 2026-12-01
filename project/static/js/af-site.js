@@ -53,9 +53,11 @@
     quote_form_submit: { model: ['jahit', 'press', 'belum'] },
     model_select: { model: ['jahit', 'press'] },
     simulator_start: { sim_source: ['konfigurator', 'langsung'] },
+    // Ide Gila: the product and theme ids from the simulator's own lists, nothing typed.
+    ide_generate: { product_id: 'slug', ide_tema: 'slug' },
   };
   // Clarity tags for the values worth filtering recordings by.
-  var TAGS = { product_id: 'produk', model: 'model_rapor', error_type: 'form_error', sim_source: 'simulator_dari' };
+  var TAGS = { product_id: 'produk', model: 'model_rapor', error_type: 'form_error', sim_source: 'simulator_dari', ide_tema: 'ide_tema' };
   function noteStep(name, params) {
     var spec = STEPS[name];
     if (!spec) return false;
@@ -288,7 +290,7 @@
   // sticky bar, the header, the footer's contact line, or anywhere else on the page.
   var SOURCES = { form: 'formulir', simulator: 'simulator', 'sheet-detail': 'konfigurator', 'sheet-bantu': 'konfigurator',
     'sheet-standar': 'konfigurator', bubble: 'mengambang', sticky: 'mengambang', header: 'header', menu: 'header',
-    'kontak-footer': 'footer', zoom: 'foto_zoom' };
+    'kontak-footer': 'footer', zoom: 'foto_zoom', ide: 'ide_ai', artikel: 'artikel' };
   // The kind of page a contact button sits on, for GA4 reports per page.
   function pageType() {
     var p = location.pathname || '/';
