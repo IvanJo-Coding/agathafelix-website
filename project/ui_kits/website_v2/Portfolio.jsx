@@ -69,7 +69,7 @@ function PortfolioCard({ p, rot }) {
         <div className="af-pf-teknik" style={{ display: 'inline-flex', marginTop: 7, alignItems: 'center', gap: 6, fontSize: '0.72rem', fontWeight: 600, color: `var(--af-${p.color}-deep)`, background: `var(--af-${p.color}-tint)`, border: `1.5px solid var(--af-${p.color}-soft)`, padding: '3px 11px', borderRadius: 999 }}>
           {p.teknik}
         </div>
-        <a className="af-pf-more" data-wa="portofolio" href={window.waLink(pesan)} target="_blank" rel="noopener noreferrer" style={{ marginTop: 'auto', paddingTop: 10 }}>
+        <a className="af-pf-more" data-wa="portofolio" href={window.waLink(pesan)} target="_blank" rel="noopener noreferrer" style={{ marginTop: 'auto', display: 'inline-flex', alignItems: 'center', minHeight: 44, paddingTop: 4 }}>
           Pesan yang mirip <span aria-hidden="true">→</span>
         </a>
       </figcaption>

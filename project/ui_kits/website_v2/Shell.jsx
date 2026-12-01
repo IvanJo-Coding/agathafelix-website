@@ -69,6 +69,17 @@ const V2_RESPONSIVE_ID = 'af-v2-responsive-shell';
     header .af-desktop-cta .af-btn { padding: 8px 13px !important; font-size: 0.84rem !important; }
     header img[alt="Agatha Felix"] { height: 40px !important; }
   }
+  /* Header: logo + 4 nav pills (Blog added 2026-12-01) + CTA need about 760px,
+     so the hamburger takes over at 780px, ahead of the 680px phone layout. */
+  @media (max-width: 780px) {
+    header nav[aria-label="Navigasi"] { display: none !important; }
+    header .af-desktop-cta { display: none !important; }
+    header .af-burger { display: flex !important; }
+  }
+  /* Footer links stack on phones; 44px rows keep them tappable (were 30px). */
+  @media (max-width: 680px) {
+    footer .af-foot-link { display: flex !important; align-items: center; min-height: 44px; line-height: 1.3 !important; }
+  }
   /* Phone: single column everywhere, tighter rhythm */
   @media (max-width: 680px) {
     [style*="grid-template-columns: repeat(4, 1fr)"],
@@ -85,10 +96,6 @@ const V2_RESPONSIVE_ID = 'af-v2-responsive-shell';
     #pabrik [style*="grid-template-columns: repeat(3, 1fr)"] { grid-template-columns: 1fr !important; gap: 18px !important; }
     #pabrik figure { transform: none !important; }
     #pabrik figure img { height: 300px !important; }
-    /* swap desktop nav + CTA for the hamburger */
-    header nav[aria-label="Navigasi"] { display: none !important; }
-    header .af-desktop-cta { display: none !important; }
-    header .af-burger { display: flex !important; }
     /* giant hero map shrinks so it never clips */
     #hero [role="img"] { transform: scale(.8); transform-origin: top center; height: 460px !important; }
   }
@@ -127,6 +134,7 @@ const V2_LINKS = [
   ['index.html', 'Beranda'],
   ['produk-standar.html', 'Produk Standar'],
   ['produk-custom.html', 'Custom & Rapor'],
+  ['/blog/', 'Blog'],
 ];
 
 function HeaderV2({ active }) {
@@ -321,20 +329,20 @@ function FooterV2() {
         <div>
           <div style={head}>Produk</div>
           {/* Each opens that product's detail sheet in the catalogue. */}
-          <a href="produk-standar.html#clear-holder" style={link}>Clear Holder</a>
-          <a href="produk-standar.html#map-kancing" style={link}>Map Kancing</a>
-          <a href="produk-standar.html#clear-sleeves" style={link}>Map L (Clear Sleeves)</a>
-          <a href="produk-standar.html#dokumen-keeper" style={link}>Map Executive</a>
-          <a href="/raporsekolah/" style={link}>Sampul Raport &amp; Ijazah</a>
-          <a href="produk-custom.html" style={link}>Map Custom Logo</a>
+          <a href="produk-standar.html#clear-holder" className="af-foot-link" style={link}>Clear Holder</a>
+          <a href="produk-standar.html#map-kancing" className="af-foot-link" style={link}>Map Kancing</a>
+          <a href="produk-standar.html#clear-sleeves" className="af-foot-link" style={link}>Map L (Clear Sleeves)</a>
+          <a href="produk-standar.html#dokumen-keeper" className="af-foot-link" style={link}>Map Executive</a>
+          <a href="/raporsekolah/" className="af-foot-link" style={link}>Sampul Raport &amp; Ijazah</a>
+          <a href="produk-custom.html" className="af-foot-link" style={link}>Map Custom Logo</a>
         </div>
         <div>
           <div style={head}>Jelajahi</div>
-          <a href="index.html" style={link}>Beranda</a>
-          <a href="produk-custom.html#simulator" style={link}>Simulator Rapor</a>
-          <a href="index.html#cara-pesan" style={link}>Cara Pesan</a>
-          <a href="index.html#faq" style={link}>FAQ</a>
-          <a href="/blog/" style={link}>Blog &amp; Panduan</a>
+          <a href="index.html" className="af-foot-link" style={link}>Beranda</a>
+          <a href="produk-custom.html#simulator" className="af-foot-link" style={link}>Simulator Rapor</a>
+          <a href="index.html#cara-pesan" className="af-foot-link" style={link}>Cara Pesan</a>
+          <a href="index.html#faq" className="af-foot-link" style={link}>FAQ</a>
+          <a href="/blog/" className="af-foot-link" style={link}>Blog &amp; Panduan</a>
         </div>
         <div>
           <div style={head}>Hubungi Kami</div>

@@ -852,7 +852,9 @@ test('the blog: each article and the index are indexable pages with article sche
     assert.ok((html.match(/<a class="btn-wa" href="https:\/\/wa\.me\/6282219472613\?text=[^"]+" data-wa="artikel"/g) || []).length >= 2, file + ' needs a WhatsApp button mid-article and at the end');
     assert.match(html, /<a class="btn-wa" href="https:\/\/wa\.me\/6282219472613" data-wa="header"/, file);
     // Captions add to the alt text instead of repeating it to screen readers.
-    for (const [, alt, cap] of html.matchAll(/<img [^>]*alt="([^"]+)"[^>]*><figcaption>([^<]+)<\/figcaption>/g)) assert.notEqual(alt, cap, file + ' repeats alt as caption');
+    const captioned = [...html.matchAll(/<img [^>]*alt="([^"]+)"[^>]*>(?:<\/a>)?<figcaption>([^<]+)<\/figcaption>/g)];
+    if (file.includes('contoh-sampul')) assert.ok(captioned.length >= 5, 'captioned photos not found');
+    for (const [, alt, cap] of captioned) assert.notEqual(alt, cap, file + ' repeats alt as caption');
     // Any starting price an article shows is the one the product page shows.
     for (const [, price] of html.matchAll(/<td>(Rp[\d.]+\/(?:pcs|lusin))<\/td>/g)) assert.ok(standar.includes('Mulai ' + price), file + ' quotes ' + price);
   }

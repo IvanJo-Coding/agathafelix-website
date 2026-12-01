@@ -35,9 +35,10 @@ export const POSTS = [
     image: '/raporsekolah/img/jahit-red',
     imageAlt: 'Sampul raport SMA jahit maroon SMAK 1 Penabur Jakarta',
     body: (c) => `
-<p class="lead">Menjelang pembagian rapor, banyak sekolah mencari contoh sampul raport sebelum memesan. Di halaman ini kami kumpulkan foto asli sampul raport yang kami produksi untuk sekolah SD, SMP, dan SMA, lengkap dengan model, bahan, dan teknik logonya. Semua foto adalah hasil produksi pabrik kami di Bekasi Timur, bukan gambar ilustrasi.</p>
+<p class="lead">Menjelang pembagian rapor, banyak sekolah mencari contoh sampul raport sebelum memesan. Foto-foto di bawah ini adalah sampul raport yang kami produksi di pabrik kami di Bekasi Timur untuk sekolah SD, SMP, dan SMA, lengkap dengan model, bahan, dan teknik logonya.</p>
+${c.img('/raporsekolah/img/collection', 'Sampul raport dan map ijazah custom SMAK Penabur, SPH Lippo Cikarang, SMAK 1 Penabur Jakarta', 'Sebagian pesanan sekolah: SMAK Penabur, SPH Lippo Cikarang, SMAK 1 Penabur Jakarta')}
 
-<p>Sampul raport sering juga disebut <strong>map rapor</strong>, <strong>map raport</strong>, <strong>cover rapor</strong>, atau <strong>sampul rapot</strong>. Isinya sama: map tebal berlogo sekolah yang menyimpan lembar rapor siswa selama beberapa tahun.</p>
+<p>Sampul raport (ada juga yang menyebutnya map rapor atau cover rapor) adalah map tebal berlogo sekolah yang menyimpan lembar rapor siswa selama beberapa tahun.</p>
 
 <h2>Contoh sampul raport SD</h2>
 ${c.img('/raporsekolah/img/almasnuniyah', 'Sampul raport SD hijau tua hot print emas SDI Al Masnuniyah', 'SDI Al Masnuniyah · hijau tua · logo hot print emas')}
@@ -47,9 +48,10 @@ ${c.img('/raporsekolah/img/almasnuniyah', 'Sampul raport SD hijau tua hot print 
 ${c.gallery([
   ['/assets/portfolio/rapor-penabur-jahit-1', 'Sampul rapor jahit custom untuk SMPK Penabur Bintaro Jaya', 'SMPK Penabur Bintaro Jaya · jahit'],
   ['/assets/portfolio/rapor-press-bekasi', 'Map press custom untuk SMP Negeri 5 Kota Bekasi', 'SMP Negeri 5 Kota Bekasi · press'],
+  ['/assets/portfolio/rapor-press-evergreen', 'Map press foil emas custom untuk SMP Evergreen Education', 'SMP Evergreen Education · press, foil emas'],
   ['/assets/portfolio/rapor-penabur-cordura', 'Map cordura custom untuk SMPK Penabur Kota Modern', 'SMPK Penabur Kota Modern · cordura'],
 ])}
-<p><strong>SMPK Penabur Bintaro Jaya</strong> memakai model <strong>jahit</strong>: tepi sampul dijahit sehingga kokoh dipakai bertahun-tahun, dan warna benangnya bisa dipilih. <strong>SMP Negeri 5 Kota Bekasi</strong> memilih model <strong>press</strong>, tanpa jahitan, dengan tampilan lebih polos dan resmi; model press juga dipakai <strong>SMP Evergreen Education</strong> dengan logo foil emas. Untuk <strong>SMPK Penabur Kota Modern</strong> kami memakai bahan <strong>cordura</strong> dengan tekstur kain yang khas.</p>
+<p>SMPK Penabur Bintaro Jaya memakai model <strong>jahit</strong>. Tepi sampulnya dijahit sehingga kokoh dipakai bertahun-tahun, dan warna benangnya bisa dipilih. SMP Negeri 5 Kota Bekasi memilih model <strong>press</strong> yang tanpa jahitan, jadi tampilannya lebih polos dan resmi. SMP Evergreen Education juga memakai model press, dengan logo foil emas. Untuk SMPK Penabur Kota Modern kami memakai bahan cordura yang bertekstur kain.</p>
 
 <h2>Contoh sampul raport SMA</h2>
 ${c.gallery([
@@ -57,7 +59,7 @@ ${c.gallery([
   ['/raporsekolah/img/jahit-navy', 'Sampul rapor jahit navy SMAK 5 Penabur Jakarta dengan sudut logam', 'SMAK 5 Penabur Jakarta · jahit navy, sudut logam'],
   ['/raporsekolah/img/press-hero', 'Sampul rapor press navy SMAK Penabur Kota Tangerang, hot print emas', 'SMAK Penabur Kota Tangerang · press navy'],
 ])}
-<p><strong>SMAK 1 Penabur Jakarta</strong> memilih model jahit warna maroon. <strong>SMAK 5 Penabur Jakarta</strong> memakai jahit warna navy dengan <strong>sudut logam</strong> (siku besi) yang melindungi ujung sampul. <strong>SMAK Penabur Kota Tangerang</strong> memakai model press warna navy dengan logo hot print emas, kesan resmi tanpa jahitan.</p>
+<p>SMAK 1 Penabur Jakarta memilih model jahit warna maroon. SMAK 5 Penabur Jakarta juga jahit, warna navy, ditambah sudut logam (siku besi) supaya ujung sampul tidak cepat rusak. SMAK Penabur Kota Tangerang memakai model press warna navy dengan logo hot print emas.</p>
 
 <h2>Jahit atau press: mana yang cocok?</h2>
 <div class="tbl"><table>
@@ -80,14 +82,14 @@ ${c.ask('Masih ragu jahit atau press? Kirim foto sampul raport yang sekarang dip
 <li><strong>Tambahan</strong> (opsional): siku besi emas atau silver, jendela nama, dan kantong dalam.</li>
 <li><strong>Waktu</strong>: produksi 5–14 hari kerja setelah desain disetujui dan DP masuk, jadi pesan jauh sebelum hari pembagian rapor.</li>
 </ul>
-<p>Desain dan mockup sampul kami buatkan gratis sebelum produksi. Sekolah menyetujui tampilannya dulu, baru produksi berjalan.</p>
+<p>Desain dan mockup sampul kami buatkan gratis. Produksi baru jalan setelah sekolah menyetujui tampilannya.</p>
 
 <h2>Rapor dan ijazah bisa seragam</h2>
 ${c.img('/raporsekolah/img/stack-alazhar', 'Map ijazah custom Al-Azhar Kelapa Gading lima pilihan warna', 'Al-Azhar Kelapa Gading · map ijazah, lima warna')}
-<p>Map ijazah bisa dibuat dengan model, bahan, dan logo yang sama dengan sampul raport, seperti map ijazah <strong>Al-Azhar Kelapa Gading</strong> dalam lima pilihan warna di atas. Desain yang sudah disetujui untuk rapor tinggal dipakai lagi.</p>
+<p>Map ijazah bisa dibuat dengan model, bahan, dan logo yang sama dengan sampul raport. Map ijazah Al-Azhar Kelapa Gading di atas dibuat dalam lima pilihan warna. Kalau desain rapor sudah disetujui, desain itu tinggal dipakai lagi untuk ijazah.</p>
 
 <div class="cta">
-<p><strong>Ingin sampul raport seperti contoh di atas untuk sekolah Anda?</strong> Lihat pilihan model dan contoh lainnya di halaman <a href="/raporsekolah/">sampul raport &amp; map ijazah custom</a>, atau kirim foto contoh yang Anda punya lewat WhatsApp.</p>
+<p>Contoh model lain ada di halaman <a href="/raporsekolah/">sampul raport &amp; map ijazah custom</a>. Kalau sekolah Anda sudah punya sampul lama, kirim fotonya lewat WhatsApp dan kami bantu buatkan yang serupa.</p>
 ${c.wa('Halo Agatha Felix, saya lihat contoh sampul raport di blog. Saya mau tanya untuk sekolah kami.', 'Tanya sampul raport di WhatsApp')}
 </div>
 `,
@@ -107,7 +109,7 @@ ${c.wa('Halo Agatha Felix, saya lihat contoh sampul raport di blog. Saya mau tan
 ${c.img('/assets/products/clear-holder-spread', 'Map plastik Agatha Felix aneka warna', 'Map plastik aneka warna dari pabrik kami di Bekasi Timur')}
 
 <h2>Bahan map plastik</h2>
-<p>Hampir semua map plastik dibuat dari <strong>polypropylene (PP)</strong>: ringan, lentur, dan anti air, sehingga dokumen tetap aman saat hujan atau terkena tumpahan. Yang membedakan adalah <strong>ketebalannya</strong>. Map tipis (sekitar 0,12 cm) cocok untuk pemakaian sehari-hari yang ringan, sedangkan map tebal (sekitar 0,18 cm) lebih kaku dan tahan lama. Untuk dokumen penting seperti sertifikat dan akta, ada juga map dari kulit sintetis.</p>
+<p>Hampir semua map plastik dibuat dari polypropylene (PP). Bahan ini ringan, lentur, dan anti air, jadi dokumen tetap aman kalau kehujanan atau ketumpahan minum. Bedanya ada di ketebalan. Map tipis cocok untuk pemakaian sehari-hari yang ringan, sedangkan map tebal lebih kaku dan tahan lama. Untuk dokumen penting seperti sertifikat dan akta, ada juga map dari kulit sintetis.</p>
 
 <h2>Ukuran map: ikuti ukuran kertasnya</h2>
 <p>Ukuran map plastik mengikuti kertas yang akan disimpan, dan map selalu sedikit lebih besar dari kertasnya:</p>
@@ -119,16 +121,16 @@ ${c.img('/assets/products/clear-holder-spread', 'Map plastik Agatha Felix aneka 
 </ul>
 
 <h2>Jenis-jenis map plastik</h2>
-<p>Berikut jenis map yang kami produksi, dengan foto dari katalog. Clear holder adalah buku berisi kantong bening, map kancing dan map tali adalah map amplop, business file punya label di punggung, map L terbuka di dua sisi, dan zipper bag serta carry file berbentuk tas.</p>
+<p>Kami memproduksi sepuluh jenis map. Clear holder berbentuk buku berisi kantong bening. Map kancing dan map tali berbentuk amplop. Business file punya label di punggung, map L terbuka di dua sisi, sedangkan zipper bag dan carry file berbentuk tas.</p>
 ${c.jenisGrid()}
 
 <h2>Ringkasan ukuran dan harga mulai</h2>
-<p>Ukuran di bawah adalah ukuran map buatan pabrik kami, langsung dari katalog dan dalam urutan yang sama dengan daftar di atas. Harga yang tertera adalah harga <strong>mulai</strong>; harga per jumlah, ukuran, dan warna kami kirim lewat WhatsApp.</p>
+<p>Harga di tabel adalah harga termurah tiap jenis. Harga untuk jumlah, ukuran, dan warna tertentu kami kirim lewat WhatsApp.</p>
 ${c.katalogTable()}
 ${c.ask('Butuh harga untuk jumlah, ukuran, atau warna tertentu? Kami hitungkan langsung dari pabrik.', 'Halo Agatha Felix, saya baca artikel jenis map plastik di blog. Saya mau tanya harga untuk jumlah tertentu.', 'Tanya harga')}
 
 <h2>Satuan, lusin, atau grosir?</h2>
-<p>Sebagian map dijual <strong>per lusin (12 pcs)</strong>, misalnya map kancing, map tali, business file, dan map L, karena biasanya dibeli dalam jumlah banyak. Clear holder, zipper bag, carry file, dan map executive dijual <strong>per pcs</strong>. Untuk pembelian grosir, harga per pcs makin ekonomis.</p>
+<p>Map kancing, map tali, business file, dan map L kami jual per lusin (12 pcs), karena biasanya dibeli banyak sekaligus. Clear holder, zipper bag, carry file, dan dokumen keeper executive dijual per pcs. Makin banyak yang dibeli, makin murah harga per pcs-nya.</p>
 
 <h2>Pilih map sesuai kebutuhan</h2>
 <ul>
@@ -141,7 +143,7 @@ ${c.ask('Butuh harga untuk jumlah, ukuran, atau warna tertentu? Kami hitungkan l
 <p>Butuh map dengan logo sekolah atau perusahaan? Clear holder, business file, dan zipper bag bisa dicetak logo mulai 50 pcs. Lihat <a href="/produk-custom/">map custom logo</a>.</p>
 
 <div class="cta">
-<p><strong>Semua map di atas kami produksi sendiri</strong> dan bisa dibeli satuan, lusinan, atau grosir dengan pengiriman ke seluruh Indonesia. Lihat foto dan detailnya di <a href="/produk-standar/">katalog map plastik</a>.</p>
+<p>Semua map di atas kami produksi sendiri. Anda bisa beli satuan, lusinan, atau grosir, dan kami kirim ke seluruh Indonesia. Foto dan detail tiap map ada di <a href="/produk-standar/">katalog map plastik</a>.</p>
 ${c.wa('Halo Agatha Felix, saya baca artikel jenis map plastik di blog. Saya mau tanya harga map.', 'Tanya harga map di WhatsApp')}
 </div>
 `,
