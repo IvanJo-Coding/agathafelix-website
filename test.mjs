@@ -848,7 +848,11 @@ test('the blog: each article and the index are indexable pages with article sche
     const title = html.match(/<title>([^<]*)<\/title>/)[1].replace(/&amp;/g, '&');
     assert.ok(title.length <= 65, `${file}: title is ${title.length} characters`);
     assert.ok(html.match(/<meta name="description" content="([^"]*)"/)[1].length <= 155, file + ' description too long');
-    assert.match(html, /<a class="wa" href="https:\/\/wa\.me\/6282219472613\?text=[^"]+" data-wa="artikel"/, file);
+    // A WhatsApp button mid-article and one at the end, plus the header's.
+    assert.ok((html.match(/<a class="btn-wa" href="https:\/\/wa\.me\/6282219472613\?text=[^"]+" data-wa="artikel"/g) || []).length >= 2, file + ' needs a WhatsApp button mid-article and at the end');
+    assert.match(html, /<a class="btn-wa" href="https:\/\/wa\.me\/6282219472613" data-wa="header"/, file);
+    // Captions add to the alt text instead of repeating it to screen readers.
+    for (const [, alt, cap] of html.matchAll(/<img [^>]*alt="([^"]+)"[^>]*><figcaption>([^<]+)<\/figcaption>/g)) assert.notEqual(alt, cap, file + ' repeats alt as caption');
     // Any starting price an article shows is the one the product page shows.
     for (const [, price] of html.matchAll(/<td>(Rp[\d.]+\/(?:pcs|lusin))<\/td>/g)) assert.ok(standar.includes('Mulai ' + price), file + ' quotes ' + price);
   }

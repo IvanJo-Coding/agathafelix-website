@@ -448,54 +448,95 @@ function esc(s) {
 // "harga mulai" table comes from the rendered catalogue, so an article can
 // never quote a size or starting price the product page does not.
 const BLOG_CSS = `*{box-sizing:border-box}
-:root{--fd:"Baloo 2","Baloo 2 Fallback",sans-serif;--fb:"Plus Jakarta Sans","Plus Jakarta Sans Fallback",system-ui,sans-serif;--orange:#E8542D;--orange-deep:#C73E1D;--orange-tint:#FDF0EA;--ink:#2B2A28;--ink2:#5C574F;--line:#EADFD2;--paper:#FFF8EE;--green:#1E8F52}
-body{margin:0;background:var(--paper);color:var(--ink2);font-family:var(--fb);font-size:17px;line-height:1.75}
-h1,h2,h3{font-family:var(--fd);font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.2;margin:0}
-h1{font-size:clamp(30px,5vw,42px)}
-h2{font-size:24px;margin-top:40px}
-h3{font-size:19px;margin-top:24px}
-p,ul,table,figure{margin:14px 0 0}
+:root{--fd:"Baloo 2","Baloo 2 Fallback",sans-serif;--fb:"Plus Jakarta Sans","Plus Jakarta Sans Fallback",system-ui,sans-serif;--orange:#E8542D;--orange-deep:#C73E1D;--orange-tint:#FDF0EA;--ink:#2B2A28;--ink2:#5C574F;--line:#EADFD2;--paper:#FFF8EE;--wa:#25D366;--wa-deep:#1AAB50;--pop:cubic-bezier(.34,1.56,.64,1)}
+html{scroll-padding-top:86px}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink2);font-family:var(--fb);font-size:17px;line-height:1.75}
+::selection{background:var(--orange);color:#fff}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--fd);font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,44px)}
+h2{font-size:clamp(23px,3vw,27px);margin-top:52px}
+h3{font-size:19px}
+p,li{text-wrap:pretty}
+p,ul{margin:14px 0 0;max-width:35em}
 ul{padding-left:22px}
 li+li{margin-top:6px}
-a{color:var(--orange-deep)}
+li::marker{color:var(--orange)}
+a{color:var(--orange-deep);text-underline-offset:3px;text-decoration-thickness:1.5px}
 strong{color:var(--ink)}
-.lead{font-size:18px;color:var(--ink)}
+.lead{font-size:19px;line-height:1.65;color:var(--ink)}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px;width:100%}
-header{border-bottom:2px solid var(--ink);background:#fff}
-header .wrap{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-header img{height:44px;width:auto;display:block}
-header nav a{font:700 15px/1 var(--fb);color:var(--ink);text-decoration:none;margin-left:16px}
-main{padding:36px 0 64px;background:linear-gradient(180deg,var(--orange-tint),var(--paper) 320px)}
-.crumb{font-size:14px;margin:0 0 14px}
+header{position:sticky;top:0;z-index:60;background:rgba(255,248,238,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px solid var(--ink)}
+header .wrap,footer .wrap{max-width:1040px}
+header .wrap{height:70px;display:flex;align-items:center;gap:16px}
+header .logo{display:flex;flex-shrink:0}
+header .logo img{height:40px;width:auto;display:block}
+header nav{display:flex;gap:2px;margin-left:auto}
+header nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font:700 15px/1 var(--fb);color:var(--ink);text-decoration:none}
+header nav a:hover{background:var(--orange-tint)}
+header nav a[aria-current]{background:var(--orange-tint);color:var(--orange-deep);box-shadow:inset 0 0 0 2px var(--orange-deep)}
+.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid var(--ink);background:var(--wa);color:var(--ink);box-shadow:0 4px 0 var(--wa-deep);font:800 17px/1.2 var(--fd);text-decoration:none;text-align:center;transition:transform .14s var(--pop),box-shadow .14s var(--pop)}
+.btn-wa svg{width:22px;height:22px;flex-shrink:0}
+.btn-wa:hover{transform:translateY(-2px)}
+.btn-wa:active{transform:translateY(3px);box-shadow:0 1px 0 var(--wa-deep)}
+header .btn-wa{min-height:44px;padding:8px 18px;font-size:16px;flex-shrink:0}
+main{flex:1;padding:32px 0 72px}
+.crumb{font-size:14px;margin:0 0 16px}
 .crumb a{color:var(--ink2)}
-.meta{margin-top:10px;font-size:14px}
-figure img{width:100%;height:auto;display:block;border:2px solid var(--ink);border-radius:16px;background:#fff}
-figcaption{font-size:14px;margin-top:6px}
-table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border:2px solid var(--ink);border-radius:12px;overflow:hidden;display:block;overflow-x:auto}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-thead th{background:var(--ink);color:#fff;font-family:var(--fd)}
-tbody th{color:var(--ink)}
+.meta{margin-top:12px;font-size:14px}
+figure{margin:22px 0 0;display:flex;flex-direction:column;align-items:center}
+figure img{display:block;max-width:100%;width:auto;height:auto;max-height:min(72vh,560px);border:2px solid var(--ink);border-radius:16px;background:#fff}
+figcaption{align-self:stretch;text-align:center;font-size:14px;line-height:1.5;margin-top:8px;color:var(--ink)}
+.gallery{display:grid;gap:16px;margin-top:22px}
+.gallery figure{margin:0}
+.gallery img{width:100%;max-height:none;aspect-ratio:3/4;object-fit:contain}
+@media (min-width:600px){.gallery{grid-template-columns:repeat(3,1fr)}.gallery figcaption{font-size:13px}}
+.tbl{margin-top:22px;overflow-x:auto;background:#fff;border:2px solid var(--ink);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+tbody tr:last-child>*{border-bottom:0}
+thead th{background:var(--ink);color:#fff;font-family:var(--fd);font-size:16px}
+tbody th{color:var(--ink);font-weight:700}
+td{font-variant-numeric:tabular-nums}
 .katalog td:nth-child(2) span{display:block;white-space:nowrap}
 .katalog td:last-child{white-space:nowrap;font-weight:700;color:var(--ink)}
-.cta{margin-top:40px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:20px 22px;box-shadow:0 5px 0 var(--orange)}
-.cta p{margin:0}
-.wa{display:inline-block;margin-top:14px;min-height:48px;padding:13px 24px;border-radius:999px;border:2px solid var(--ink);background:var(--green);color:#fff;font:800 17px/1.2 var(--fd);text-decoration:none}
-.posts{display:grid;gap:18px;margin-top:24px}
-.post{display:grid;grid-template-columns:200px 1fr;gap:16px;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px;text-decoration:none;color:inherit}
-.post img{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block}
+.katalog td.ask{font-weight:400;color:var(--ink2)}
+.jenis{list-style:none;padding:0;margin:22px 0 0;max-width:none;display:grid;gap:14px}
+.jenis li{margin:0;display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:start;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px}
+.jenis .ph{width:92px;height:92px;overflow:hidden;border-radius:10px;background:var(--paper);border:1.5px solid var(--line)}
+.jenis .ph img{width:92px;height:92px;object-fit:cover;display:block}
+.jenis .ph.card img{width:184px;height:184px;max-width:none;margin:-66px 0 0 -9px}
+.jenis h3{font-size:18px}
+.jenis p{margin:4px 0 0;font-size:15px;line-height:1.6}
+.jenis a{display:inline-block;margin-top:6px;font-size:14px;font-weight:700}
+@media (min-width:640px){.jenis{grid-template-columns:repeat(2,1fr)}}
+.ask-inline{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:18px 20px;background:var(--orange-tint);border:2px solid var(--ink);border-radius:18px}
+.ask-inline p{margin:0;flex:1 1 260px;color:var(--ink);font-weight:600}
+.cta{margin-top:52px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:22px 24px;box-shadow:0 5px 0 var(--orange)}
+.cta p{margin:0;max-width:none}
+.cta .btn-wa{margin-top:18px}
+.posts{display:grid;gap:18px;margin-top:28px}
+.post{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px;text-decoration:none;color:inherit;box-shadow:0 4px 0 rgba(43,42,40,.16);transition:transform .14s var(--pop),box-shadow .14s var(--pop)}
+.post:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--orange)}
+.post img{width:100%;height:160px;object-fit:cover;border-radius:12px;display:block}
 .post h2{font-size:21px;margin:0}
 .post p{margin:6px 0 0;font-size:15px}
-@media (max-width:560px){.post{grid-template-columns:1fr}.post img{height:180px}header img{height:34px}header nav a{margin-left:10px;font-size:14px}
-.katalog thead{display:none}.katalog,.katalog tbody,.katalog tr,.katalog th,.katalog td{display:block}.katalog tr{border-bottom:1px solid var(--line);padding:10px 14px}.katalog th,.katalog td{border:0;padding:2px 0}.katalog td:last-child::before{content:"Harga mulai: ";font-weight:400;color:var(--ink2)}}
-footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:14px;padding:24px 0;text-align:center}
-footer a{color:#fff}`;
+.post .meta{margin-top:8px;font-size:13px}
+footer{background:var(--ink);color:rgba(255,255,255,.75);font-size:14px;line-height:1.7;padding:28px 0 32px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+footer a{color:#fff;white-space:nowrap}
+@media (max-width:640px){header .wrap{gap:10px}header .logo img{height:30px}header nav{display:none}header .btn-wa{margin-left:auto;padding:8px 14px;font-size:15px}header .btn-wa .long{display:none}
+.post{grid-template-columns:1fr}.post img{height:190px}
+.katalog thead{display:none}.katalog,.katalog tbody,.katalog tr,.katalog th,.katalog td{display:block}.katalog tr{border-bottom:1px solid var(--line);padding:10px 14px}.katalog tbody tr:last-child{border-bottom:0}.katalog th,.katalog td{border:0;padding:2px 0}.katalog td:last-child::before{content:"Harga mulai: ";font-weight:400;color:var(--ink2)}.katalog td.ask::before{content:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}`;
 
 const fmtTanggal = (iso) => new Date(iso + 'T00:00:00+07:00')
   .toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
 
 // Photos as <img> with the srcset copies that exist (name-480/-540/-800.webp)
 // and their true pixel size, so the layout never jumps.
-async function blogImage(base, alt, { cover = false } = {}) {
+async function blogImage(base, alt, { cover = false, sizes = '(max-width: 760px) 100vw, 720px' } = {}) {
   const variants = [];
   for (const suffix of ['-480', '-540', '-800', '']) {
     const file = path.join(DIST, base + suffix + '.webp');
@@ -506,7 +547,7 @@ async function blogImage(base, alt, { cover = false } = {}) {
   if (!variants.length) throw new Error(`Blog photo missing: ${base}(-800).webp`);
   variants.sort((a, b) => a.width - b.width);
   const main = variants.find((v) => v.width >= 760) || variants[variants.length - 1];
-  const srcset = variants.length > 1 ? ` srcset="${variants.map((v) => `${v.url} ${v.width}w`).join(', ')}" sizes="(max-width: 760px) 100vw, 720px"` : '';
+  const srcset = variants.length > 1 ? ` srcset="${variants.map((v) => `${v.url} ${v.width}w`).join(', ')}" sizes="${sizes}"` : '';
   const img = `<img src="${main.url}"${srcset} width="${main.width}" height="${main.height}" alt="${esc(alt)}" loading="${cover ? 'eager' : 'lazy'}" decoding="async">`;
   return { img, url: main.url };
 }
@@ -522,10 +563,34 @@ function katalogTable(win) {
       .filter(([, size]) => size)
       .map(([label, size]) => (label && !size.startsWith(label) ? `${label}: ${size}` : size));
     const mulai = af.mulaiDari(fam);
-    return `<tr><th><a href="/produk-standar/#${fam.slug}">${esc(fam.name)}</a></th><td>${sizes.map((s) => `<span>${esc(s)}</span>`).join('') || '–'}</td><td>${mulai ? `${rupiah(mulai.harga)}/${mulai.satuan}` : 'Tanya harga'}</td></tr>`;
+    const harga = mulai ? `<td>${rupiah(mulai.harga)}/${mulai.satuan}</td>` : '<td class="ask">Tanya harga</td>';
+    return `<tr><th><a href="/produk-standar/#${fam.slug}">${esc(fam.name)}</a></th><td>${sizes.map((s) => `<span>${esc(s)}</span>`).join('') || '<span>Tanya ukuran</span>'}</td>${harga}</tr>`;
   });
-  return `<table class="katalog">\n<thead><tr><th>Jenis</th><th>Ukuran</th><th>Harga mulai</th></tr></thead>\n<tbody>\n${rows.join('\n')}\n</tbody>\n</table>`;
+  return `<div class="tbl"><table class="katalog">\n<thead><tr><th>Jenis</th><th>Ukuran</th><th>Harga mulai</th></tr></thead>\n<tbody>\n${rows.join('\n')}\n</tbody>\n</table></div>`;
 }
+
+// One card per catalogue product, in the catalogue's order and with its own
+// name, photo and description, so the article and the table below it match.
+async function jenisGrid(win) {
+  const af = win && win.AfStandar;
+  if (!af) throw new Error('The blog needs the rendered /produk-standar/ catalogue');
+  const cards = [];
+  for (const fam of af.KATALOG) {
+    const thumb = fam.variants[0].thumb;
+    const file = path.join(DIST, thumb);
+    if (!(await exists(file))) throw new Error('Catalogue photo missing: ' + thumb);
+    const { width, height } = await sharp(file).metadata();
+    // Catalogue cards share one template with the product photo at the lower
+    // left; .card crops to it so the thumbnail shows the folder, not the text.
+    const card = thumb.includes('/katalog/') ? ' card' : '';
+    cards.push(`<li><span class="ph${card}"><img src="${thumb}" width="${width}" height="${height}" alt="${esc(fam.name)} Agatha Felix" loading="lazy" decoding="async"></span><div><h3>${esc(fam.name)}</h3><p>${esc(fam.desc)}</p><a href="/produk-standar/#${fam.slug}">Lihat di katalog</a></div></li>`);
+  }
+  return `<ul class="jenis">\n${cards.join('\n')}\n</ul>`;
+}
+
+const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
+const waButton = (text, label, where) =>
+  `<a class="btn-wa" href="https://wa.me/${SITE.whatsapp}${text ? '?text=' + encodeURIComponent(text) : ''}" data-wa="${where}" target="_blank" rel="noopener noreferrer">${WA_ICON}${label}</a>`;
 
 function blogDocument({ canonical, title, description, ogImage, jsonLd, body, fontHead }) {
   const url = SITE.domain + canonical;
@@ -553,11 +618,11 @@ ${GTAG_HEAD}
 <style>${BLOG_CSS}</style>
 </head>
 <body>
-<header><div class="wrap"><a href="/"><img src="/raporsekolah/img/logo.webp" width="420" height="94" alt="Agatha Felix Stationery, ke Beranda"></a><nav><a href="/produk-standar/">Katalog</a><a href="/raporsekolah/">Rapor</a><a href="/blog/">Blog</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="/"><img src="/raporsekolah/img/logo.webp" width="420" height="94" alt="Agatha Felix Stationery, ke Beranda"></a><nav aria-label="Menu utama"><a href="/produk-standar/">Katalog</a><a href="/produk-custom/">Map Custom</a><a href="/raporsekolah/">Rapor Sekolah</a><a href="/blog/" aria-current="${canonical === '/blog/' ? 'page' : 'true'}">Blog</a></nav>${waButton('', '<span><span class="long">Chat </span>WhatsApp</span>', 'header')}</div></header>
 <main><div class="wrap">
 ${body}
 </div></main>
-<footer><div class="wrap">Agatha Felix Stationery · Pabrik map plastik di Bekasi Timur · WhatsApp <a href="https://wa.me/${SITE.whatsapp}" data-wa="kontak-footer" target="_blank" rel="noopener noreferrer">0822-1947-2613</a> · <a href="/">Beranda</a> · <a href="/kebijakan-privasi/">Kebijakan Privasi</a></div></footer>
+<footer><div class="wrap"><div>Agatha Felix Stationery · Pabrik map plastik di Bekasi Timur<br>WhatsApp <a href="https://wa.me/${SITE.whatsapp}" data-wa="kontak-footer" target="_blank" rel="noopener noreferrer">0822-1947-2613</a> · Senin–Sabtu, 08.00–17.00 WIB</div><nav aria-label="Tautan situs"><a href="/">Beranda</a><a href="/produk-standar/">Katalog</a><a href="/produk-custom/">Map Custom</a><a href="/raporsekolah/">Rapor Sekolah</a><a href="/blog/">Blog</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a></nav></div></footer>
 </body></html>
 `;
 }
@@ -576,16 +641,32 @@ async function buildBlog({ standarWindow, fontHead }) {
     const canonical = `/blog/${post.slug}/`;
     const images = [];
     const pending = [];
+    // Photos and the catalogue grid need file reads, so the body leaves markers
+    // that are filled in below. A caption adds to the alt text, never repeats it.
+    const mark = (item) => { pending.push(item); return `<!--AF_IMG:${pending.length - 1}-->`; };
     const ctx = {
-      img: (base, alt) => { pending.push([base, alt]); return `<!--AF_IMG:${pending.length - 1}-->`; },
+      img: (base, alt, caption) => mark({ kind: 'figure', base, alt, caption }),
+      gallery: (photos) => mark({ kind: 'gallery', photos }),
+      jenisGrid: () => mark({ kind: 'jenis' }),
       katalogTable: () => katalogTable(standarWindow),
-      wa: (text, label) => `<p><a class="wa" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}" data-wa="artikel" target="_blank" rel="noopener noreferrer">${esc(label)}</a></p>`,
+      wa: (text, label) => `<p>${waButton(text, esc(label), 'artikel')}</p>`,
+      ask: (question, text, label) => `<div class="ask-inline"><p>${question}</p>${waButton(text, esc(label), 'artikel')}</div>`,
+    };
+    const figure = async ({ base, alt, caption }, sizes) => {
+      const { img, url } = await blogImage(base, alt, sizes ? { sizes } : {});
+      images.push(SITE.domain + url);
+      return `<figure>${img}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
     };
     let html = post.body(ctx);
-    for (const [i, [base, alt]] of pending.entries()) {
-      const { img, url } = await blogImage(base, alt);
-      images.push(SITE.domain + url);
-      html = html.replace(`<!--AF_IMG:${i}-->`, `<figure>${img}<figcaption>${esc(alt)}</figcaption></figure>`);
+    for (const [i, item] of pending.entries()) {
+      let out;
+      if (item.kind === 'figure') out = await figure(item);
+      else if (item.kind === 'gallery') {
+        const figs = [];
+        for (const [base, alt, caption] of item.photos) figs.push(await figure({ base, alt, caption }, '(min-width: 600px) 230px, 100vw'));
+        out = `<div class="gallery">${figs.join('')}</div>`;
+      } else out = await jenisGrid(standarWindow);
+      html = html.replace(`<!--AF_IMG:${i}-->`, out);
     }
     const cover = await blogImage(post.image, post.imageAlt, { cover: true });
     const tanggal = post.updated !== post.published
@@ -612,7 +693,7 @@ ${html}
     const out = path.join(DIST, 'blog', post.slug, 'index.html');
     await fs.mkdir(path.dirname(out), { recursive: true });
     await fs.writeFile(out, blogDocument({ canonical, title: post.title, description: post.description, ogImage: cover.url, jsonLd, body, fontHead }));
-    const thumb = await blogImage(post.image, post.imageAlt);
+    const thumb = await blogImage(post.image, post.imageAlt, { sizes: '(max-width: 640px) 100vw, 220px' });
     cards.push({ post, canonical, thumb });
   }
   cards.sort((a, b) => b.post.published.localeCompare(a.post.published));
@@ -623,7 +704,8 @@ ${html}
 <p class="lead">Panduan memilih map plastik, contoh sampul raport, dan tips memesan map custom, ditulis langsung oleh tim pabrik Agatha Felix di Bekasi Timur.</p>
 <div class="posts">
 ${list}
-</div>`;
+</div>
+<div class="ask-inline"><p>Punya pertanyaan soal map plastik, sampul raport, atau map custom logo? Tanya langsung ke pabrik.</p>${waButton('Halo Agatha Felix, saya dari blog. Saya mau bertanya soal map / rapor.', 'Tanya di WhatsApp', 'artikel')}</div>`;
   await fs.writeFile(path.join(DIST, 'blog', 'index.html'), blogDocument({
     canonical: '/blog/', title: 'Blog & Panduan Map Plastik | Agatha Felix',
     description: 'Panduan memilih map plastik, contoh sampul raport SD, SMP, SMA, dan tips memesan map custom langsung dari pabrik Agatha Felix di Bekasi.',
