@@ -140,7 +140,7 @@ ${c.ask('Butuh harga untuk jumlah, ukuran, atau warna tertentu? Kami hitungkan l
 <li><strong>Anak sekolah</strong>: zipper bag dan map L.</li>
 <li><strong>Dokumen penting</strong>: dokumen keeper executive (kulit sintetis beresleting).</li>
 </ul>
-<p>Butuh map dengan logo sekolah atau perusahaan? Clear holder, business file, dan zipper bag bisa dicetak logo mulai 50 pcs. Lihat <a href="/produk-custom/">map custom logo</a>.</p>
+<p>Butuh map dengan logo sekolah atau perusahaan? Clear holder, business file, dan zipper bag bisa dicetak logo mulai 50 pcs. Lihat <a href="/clear-holder-custom/">clear holder custom logo</a> dan <a href="/produk-custom/">map custom logo</a> lainnya.</p>
 
 <div class="cta">
 <p>Semua map di atas kami produksi sendiri. Anda bisa beli satuan, lusinan, atau grosir, dan kami kirim ke seluruh Indonesia. Foto dan detail tiap map ada di <a href="/produk-standar/">katalog map plastik</a>.</p>

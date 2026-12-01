@@ -557,10 +557,10 @@ test('/clear-holder/ forwards to the clear holder in the catalogue; the sitemap 
   assert.match(stub, /window\.location\.replace\('\/produk-standar\/' \+ window\.location\.search \+ '#clear-holder'\)/);
   assert.match(stub, /<meta http-equiv="refresh" content="0; url=https:\/\/agatha-felix\.com\/produk-standar\/#clear-holder">/);
   const sitemap = read('dist/sitemap.xml');
-  assert.ok(!sitemap.includes('clear-holder'), 'a forwarding page stays out of the sitemap');
+  assert.ok(!sitemap.includes('/clear-holder/<'), 'a forwarding page stays out of the sitemap');
   const entries = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]+)<\/lastmod>\s*)?<\/url>/g)];
-  // Five site pages, plus the blog index and its articles (checked in the blog test).
-  assert.equal(entries.filter(([, loc]) => !loc.includes('/blog/')).length, 5);
+  // Five site pages, plus the blog and the product landing pages (checked in their own tests).
+  assert.equal(entries.filter(([, loc]) => !loc.includes('/blog/') && !loc.includes('/clear-holder-custom/')).length, 5);
   for (const [, loc, lastmod] of entries) assert.match(lastmod || '', /^20\d\d-\d\d-\d\d$/, loc + ' has a lastmod');
 });
 test('client logos are square 240 px tiles, light, and all present', async () => {
@@ -915,6 +915,46 @@ test('Ide Gila worker: only known ids reach the model, never typed text, and a r
   const custom = read('dist/produk-custom/index.html');
   assert.ok(custom.includes('class="af-sim-mode"'), 'the Pratinjau | Inspirasi AI tabs are prerendered');
   assert.ok(custom.includes('window.AF_IDE="https://ide.agatha-felix.com";'), 'the page points the panel at the deployed worker');
+});
+test('product landing pages: indexable, real photos, FAQ schema that matches the page, and the catalogue\'s own starting price', async () => {
+  const { LANDINGS } = await import('./project/landing/pages.mjs');
+  assert.ok(LANDINGS.length >= 1);
+  const sitemap = read('dist/sitemap.xml');
+  const standar = read('dist/produk-standar/index.html').replace(/<script[\s\S]*?<\/script>/g, '');
+  const titles = new Set(['index.html', 'produk-standar/index.html', 'produk-custom/index.html', 'raporsekolah/index.html']
+    .map((f) => read('dist/' + f).match(/<title>([^<]*)<\/title>/)[1]));
+  for (const page of LANDINGS) {
+    const file = `dist/${page.slug}/index.html`;
+    const html = read(file);
+    const canonical = `https://agatha-felix.com/${page.slug}/`;
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), file);
+    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), file + ' is not in the sitemap');
+    assert.equal((html.match(/<h1\b/g) || []).length, 1);
+    const title = html.match(/<title>([^<]*)<\/title>/)[1].replace(/&amp;/g, '&');
+    assert.ok(title.length <= 65 && !titles.has(title), file + ' title');
+    assert.ok(!/rapor|raport|ijazah/i.test(title), 'rapor and ijazah belong to /raporsekolah/');
+    assert.ok(html.match(/<meta name="description" content="([^"]*)"/)[1].length <= 155);
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    assert.ok(blocks.some((b) => b['@type'] === 'Service' && b.provider['@id'] === 'https://agatha-felix.com/#organization'));
+    assert.ok(blocks.some((b) => b['@type'] === 'BreadcrumbList'));
+    // Google requires FAQ structured data to match the visible answers.
+    const faq = blocks.find((b) => b['@type'] === 'FAQPage');
+    assert.equal(faq.mainEntity.length, page.faq.length);
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/&amp;/g, '&');
+    for (const q of faq.mainEntity) {
+      assert.ok(text.includes('<h3>' + q.name + '</h3>'), 'question not on the page: ' + q.name);
+      assert.ok(text.includes('<p>' + q.acceptedAnswer.text + '</p>'), 'answer not on the page: ' + q.name);
+    }
+    for (const [, raw] of html.matchAll(/(?:href|src)="(\/[^"#]*)/g)) {
+      assert.ok(fs.existsSync(path.join('dist', decodeURIComponent(raw))), file + ' references missing ' + raw);
+    }
+    for (const [, price] of html.matchAll(/mulai (Rp[\d.]+\/(?:pcs|lusin))/g)) assert.ok(standar.includes('Mulai ' + price), file + ' quotes ' + price);
+    assert.match(html, /<a class="btn-wa" href="https:\/\/wa\.me\/6282219472613\?text=[^"]+" data-wa="landing"/);
+    assert.equal((html.match(/src="\/js\/af-site.js"/g) || []).length, 1, 'the shared tag');
+  }
+  // Reachable: the site footer and the blog link to it.
+  assert.ok(read('dist/index.html').includes('href="/clear-holder-custom/"'));
+  assert.ok(read('dist/blog/jenis-map-plastik-dan-ukurannya/index.html').includes('href="/clear-holder-custom/"'));
 });
 test('robots.txt lets every crawler in, says AI may search, cite and train on the site, and names the sitemap', () => {
   const robots = read('dist/robots.txt');

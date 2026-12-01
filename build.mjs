@@ -19,6 +19,7 @@ import { fileURLToPath } from 'url';
 import sharp from 'sharp';
 import { buildComponents, optimizePhotos, prerender, responsiveVariants } from './build-tools.mjs';
 import { POSTS } from './project/blog/posts.mjs';
+import { LANDINGS } from './project/landing/pages.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;                              // repo root
@@ -624,11 +625,11 @@ const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
 const waButton = (text, label, where) =>
   `<a class="btn-wa" href="https://wa.me/${SITE.whatsapp}${text ? '?text=' + encodeURIComponent(text) : ''}" data-wa="${where}" target="_blank" rel="noopener noreferrer">${WA_ICON}${label}</a>`;
 
-function blogDocument({ canonical, title, description, ogImage, jsonLd, body, fontHead }) {
+function blogDocument({ canonical, title, description, ogImage, jsonLd, body, fontHead, current = '/blog/', ogType }) {
   const url = SITE.domain + canonical;
   // Same links in the desktop bar and in the menu that replaces it below 900px.
   const links = [['/', 'Beranda'], ['/produk-standar/', 'Produk Standar'], ['/produk-custom/', 'Custom & Rapor'], ['/blog/', 'Blog']]
-    .map(([href, label]) => `<a href="${href}"${href === '/blog/' ? ` aria-current="${canonical === '/blog/' ? 'page' : 'true'}"` : ''}>${esc(label)}</a>`).join('');
+    .map(([href, label]) => `<a href="${href}"${href === current ? ` aria-current="${canonical === current ? 'page' : 'true'}"` : ''}>${esc(label)}</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="id"><head>
 <meta charset="utf-8">
@@ -639,7 +640,7 @@ function blogDocument({ canonical, title, description, ogImage, jsonLd, body, fo
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="${SITE.themeColor}">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
-<meta property="og:type" content="${canonical === '/blog/' ? 'website' : 'article'}">
+<meta property="og:type" content="${ogType || (canonical === '/blog/' ? 'website' : 'article')}">
 <meta property="og:site_name" content="${SITE.brand}">
 <meta property="og:locale" content="${SITE.locale}">
 <meta property="og:title" content="${esc(title)}">
@@ -657,7 +658,7 @@ ${GTAG_HEAD}
 <main><div class="wrap">
 ${body}
 </div></main>
-<footer><div class="wrap"><div>Agatha Felix Stationery · Pabrik map plastik di Bekasi Timur<br>WhatsApp <a href="https://wa.me/${SITE.whatsapp}" data-wa="kontak-footer" target="_blank" rel="noopener noreferrer">0822-1947-2613</a> · Senin–Sabtu, 08.00–17.00 WIB</div><nav aria-label="Tautan situs"><a href="/">Beranda</a><a href="/produk-standar/">Katalog</a><a href="/produk-custom/">Map Custom</a><a href="/raporsekolah/">Rapor Sekolah</a><a href="/blog/">Blog</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a></nav></div></footer>
+<footer><div class="wrap"><div>Agatha Felix Stationery · Pabrik map plastik di Bekasi Timur<br>WhatsApp <a href="https://wa.me/${SITE.whatsapp}" data-wa="kontak-footer" target="_blank" rel="noopener noreferrer">0822-1947-2613</a> · Senin–Sabtu, 08.00–17.00 WIB</div><nav aria-label="Tautan situs"><a href="/">Beranda</a><a href="/produk-standar/">Katalog</a><a href="/produk-custom/">Map Custom</a><a href="/clear-holder-custom/">Clear Holder Custom</a><a href="/raporsekolah/">Rapor Sekolah</a><a href="/blog/">Blog</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a></nav></div></footer>
 <a class="wabubble" href="https://wa.me/${SITE.whatsapp}" data-wa="bubble" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">${WA_ICON}</a>
 <script>(function(){var d=document.querySelector('details.menu');if(!d)return;var s=d.querySelector('summary');d.addEventListener('toggle',function(){s.setAttribute('aria-label',d.open?'Tutup menu':'Buka menu');});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus();}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});})();</script>
 </body></html>
@@ -669,6 +670,97 @@ function moreLinks(slug) {
   const others = POSTS.filter((p) => p.slug !== slug).sort((a, b) => b.published.localeCompare(a.published));
   if (!others.length) return '';
   return `<nav class="more" aria-label="Artikel lain"><h2>Artikel lain</h2><ul>${others.map((p) => `<li><a href="/blog/${p.slug}/">${esc(p.h1)}</a></li>`).join('')}</ul></nav>`;
+}
+
+// Renders an article or landing body: the body function gets helpers (photos,
+// galleries, catalogue grid and table, WhatsApp buttons); photos need file
+// reads, so they leave markers that are filled in here. A caption adds to the
+// alt text, never repeats it. Returns the HTML and every photo URL used.
+async function renderBody(bodyFn, standarWindow, where = 'artikel') {
+  const images = [];
+  const pending = [];
+  const mark = (item) => { pending.push(item); return `<!--AF_IMG:${pending.length - 1}-->`; };
+  const harga = standarWindow && standarWindow.AfStandar;
+  const ctx = {
+    img: (base, alt, caption) => mark({ kind: 'figure', base, alt, caption }),
+    gallery: (photos) => mark({ kind: 'gallery', photos }),
+    jenisGrid: () => mark({ kind: 'jenis' }),
+    katalogTable: () => katalogTable(standarWindow),
+    // "Mulai RpX/satuan" of a catalogue product, from the rendered catalogue.
+    mulai: (slug) => {
+      const fam = harga && harga.KATALOG.find((f) => f.slug === slug);
+      const m = fam && harga.mulaiDari(fam);
+      if (!m) throw new Error('No starting price for ' + slug);
+      return 'Rp' + m.harga.toLocaleString('id-ID') + '/' + m.satuan;
+    },
+    wa: (text, label) => `<p>${waButton(text, esc(label), where)}</p>`,
+    ask: (question, text, label) => `<div class="ask-inline"><p>${question}</p>${waButton(text, esc(label), where)}</div>`,
+  };
+  // Each photo opens full size, so a school can check the stitching and logo.
+  const figure = async ({ base, alt, caption }, sizes) => {
+    const { img, url } = await blogImage(base, alt, sizes ? { sizes } : {});
+    images.push(SITE.domain + url);
+    const full = (await exists(path.join(DIST, base + '.webp'))) ? base + '.webp' : url;
+    return `<figure><a href="${full}" aria-label="Lihat foto besar: ${esc(alt)}">${img}</a>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+  };
+  let html = bodyFn(ctx);
+  for (const [i, item] of pending.entries()) {
+    let out;
+    if (item.kind === 'figure') out = await figure(item);
+    else if (item.kind === 'gallery') {
+      const figs = [];
+      for (const [base, alt, caption] of item.photos) figs.push(await figure({ base, alt, caption }, '(min-width: 600px) 230px, 100vw'));
+      out = `<div class="gallery" style="--n:${figs.length}">${figs.join('')}</div>`;
+    } else out = await jenisGrid(standarWindow);
+    html = html.replace(`<!--AF_IMG:${i}-->`, out);
+  }
+  return { html, images };
+}
+
+// Product landing pages (project/landing/pages.mjs) at /<slug>/: the blog's
+// reading layout, with Service, FAQPage and BreadcrumbList structured data.
+async function buildLandings({ standarWindow, fontHead }) {
+  const urls = [];
+  const taken = new Set([...PAGES.map((p) => p.canonical), ...STATIC_PAGES.map((p) => p.canonical), '/blog/', '/clear-holder/']);
+  for (const page of LANDINGS) {
+    const canonical = '/' + page.slug + '/';
+    if (taken.has(canonical)) throw new Error('Landing page clashes with ' + canonical);
+    taken.add(canonical);
+    const { html, images } = await renderBody(page.body, standarWindow, 'landing');
+    const cover = await blogImage(page.image, page.imageAlt, { cover: true });
+    const faq = page.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n');
+    const body = `<p class="crumb"><a href="/">Beranda</a> › <a href="/produk-custom/">Custom &amp; Rapor</a></p>
+<article>
+<h1>${esc(page.h1)}</h1>
+${html}
+<h2>Pertanyaan yang sering ditanyakan</h2>
+${faq}
+<div class="cta">
+<p><strong>${esc(page.produk)} langsung dari pabrik kami di Bekasi Timur.</strong> Kirim logo atau contoh desain Anda, kami balas dengan mockup dan penawaran harga.</p>
+<p>${waButton('Halo Agatha Felix, saya mau tanya ' + page.produk.toLowerCase() + '.', 'Tanya lewat WhatsApp', 'landing')}</p>
+</div>
+</article>`;
+    const jsonLd = [
+      { '@context': 'https://schema.org', ...organizationSchema() },
+      {
+        '@context': 'https://schema.org', '@type': 'Service', name: page.h1, serviceType: page.produk, description: page.description,
+        provider: { '@id': SITE.domain + '/#organization' }, areaServed: { '@type': 'Country', name: 'Indonesia' },
+        url: SITE.domain + canonical, image: [SITE.domain + cover.url, ...images.filter((u) => u !== SITE.domain + cover.url)],
+      },
+      faqSchema(page.faq),
+      {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [['Beranda', '/'], ['Custom & Rapor', '/produk-custom/'], [page.h1, canonical]]
+          .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.domain + item })),
+      },
+    ];
+    const out = path.join(DIST, page.slug, 'index.html');
+    await fs.mkdir(path.dirname(out), { recursive: true });
+    await fs.writeFile(out, blogDocument({ canonical, title: page.title, description: page.description, ogImage: cover.url,
+      jsonLd, body, fontHead, current: '/produk-custom/', ogType: 'website' }));
+    urls.push([canonical, page.updated]);
+  }
+  return urls;
 }
 
 async function buildBlog({ standarWindow, fontHead }) {
@@ -683,37 +775,7 @@ async function buildBlog({ standarWindow, fontHead }) {
     if (seen.has(post.slug)) throw new Error('Duplicate blog slug ' + post.slug);
     seen.add(post.slug);
     const canonical = `/blog/${post.slug}/`;
-    const images = [];
-    const pending = [];
-    // Photos and the catalogue grid need file reads, so the body leaves markers
-    // that are filled in below. A caption adds to the alt text, never repeats it.
-    const mark = (item) => { pending.push(item); return `<!--AF_IMG:${pending.length - 1}-->`; };
-    const ctx = {
-      img: (base, alt, caption) => mark({ kind: 'figure', base, alt, caption }),
-      gallery: (photos) => mark({ kind: 'gallery', photos }),
-      jenisGrid: () => mark({ kind: 'jenis' }),
-      katalogTable: () => katalogTable(standarWindow),
-      wa: (text, label) => `<p>${waButton(text, esc(label), 'artikel')}</p>`,
-      ask: (question, text, label) => `<div class="ask-inline"><p>${question}</p>${waButton(text, esc(label), 'artikel')}</div>`,
-    };
-    // Each photo opens full size, so a school can check the stitching and logo.
-    const figure = async ({ base, alt, caption }, sizes) => {
-      const { img, url } = await blogImage(base, alt, sizes ? { sizes } : {});
-      images.push(SITE.domain + url);
-      const full = (await exists(path.join(DIST, base + '.webp'))) ? base + '.webp' : url;
-      return `<figure><a href="${full}" aria-label="Lihat foto besar: ${esc(alt)}">${img}</a>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
-    };
-    let html = post.body(ctx);
-    for (const [i, item] of pending.entries()) {
-      let out;
-      if (item.kind === 'figure') out = await figure(item);
-      else if (item.kind === 'gallery') {
-        const figs = [];
-        for (const [base, alt, caption] of item.photos) figs.push(await figure({ base, alt, caption }, '(min-width: 600px) 230px, 100vw'));
-        out = `<div class="gallery" style="--n:${figs.length}">${figs.join('')}</div>`;
-      } else out = await jenisGrid(standarWindow);
-      html = html.replace(`<!--AF_IMG:${i}-->`, out);
-    }
+    const { html, images } = await renderBody(post.body, standarWindow);
     const cover = await blogImage(post.image, post.imageAlt, { cover: true });
     const tanggal = post.updated !== post.published
       ? `Diterbitkan ${fmtTanggal(post.published)} · diperbarui ${fmtTanggal(post.updated)}`
@@ -910,6 +972,7 @@ async function build() {
 
   // 5c. Blog articles and their index.
   const blogUrls = await buildBlog({ standarWindow, fontHead });
+  const landingUrls = await buildLandings({ standarWindow, fontHead });
 
   // 6. SEO + host files
   // Content-Signal (contentsignals.org) tells crawlers how the content may be
@@ -929,6 +992,7 @@ async function build() {
   const urls = [
     ...sitemapPages.map(([canonical, sources]) => entry(canonical, lastModified(sources))),
     ...blogUrls.map(([canonical, lastmod]) => entry(canonical, lastmod)),
+    ...landingUrls.map(([canonical, lastmod]) => entry(canonical, lastmod)),
   ].join('\n');
   await fs.writeFile(path.join(DIST, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);

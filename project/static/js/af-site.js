@@ -290,7 +290,7 @@
   // sticky bar, the header, the footer's contact line, or anywhere else on the page.
   var SOURCES = { form: 'formulir', simulator: 'simulator', 'sheet-detail': 'konfigurator', 'sheet-bantu': 'konfigurator',
     'sheet-standar': 'konfigurator', bubble: 'mengambang', sticky: 'mengambang', header: 'header', menu: 'header',
-    'kontak-footer': 'footer', zoom: 'foto_zoom', ide: 'ide_ai', artikel: 'artikel' };
+    'kontak-footer': 'footer', zoom: 'foto_zoom', ide: 'ide_ai', artikel: 'artikel', landing: 'halaman' };
   // The kind of page a contact button sits on, for GA4 reports per page.
   function pageType() {
     var p = location.pathname || '/';
@@ -301,6 +301,7 @@
     if (p.indexOf('/raporsekolah') === 0) return 'rapor_sekolah';
     if (p.indexOf('/kebijakan-privasi') === 0) return 'kebijakan_privasi';
     if (p.indexOf('/blog') === 0) return 'blog';
+    if (p.indexOf('/clear-holder-custom') === 0) return 'landing_produk';
     return 'lainnya';
   }
   // The photo a zoom's "Tanya harga model ini" link asks about: the photo's
