@@ -74,7 +74,7 @@ function ProdukCustomPage() {
         <section style={{ background: 'var(--af-orange-tint)', position: 'relative', overflow: 'hidden' }}>
           <window.ConfettiV2 />
           <div style={wrapPC({ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, paddingBottom: 40 })}>
-            <Badge color="orange" dot>✏️ Custom Order</Badge>
+            <Badge color="orange" dot><window.AfLineIcon name="pencil" /> Custom Order</Badge>
             {/* This page owns "map custom / cetak map logo" for every kind of buyer;
                 rapor and ijazah searches belong to /raporsekolah/, linked below. */}
             <h1 style={{ fontSize: 'var(--text-2xl)', maxWidth: 820, textWrap: 'balance' }}>

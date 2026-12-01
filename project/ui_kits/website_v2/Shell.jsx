@@ -130,6 +130,30 @@ const WaGlyph2 = ({ size = 18 }) => (
   </svg>
 );
 
+// Line icons (24px grid, 2px stroke, round joins) replacing emoji: emoji render
+// differently per phone and screen readers read their names aloud.
+const AF_ICONS = {
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2a1.7 1.7 0 0 1 1.2-2.9H16a5 5 0 0 0 5-5C21 6.3 17 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="7.5" r="1.3" fill="currentColor" stroke="none"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  backpack: '<path d="M6 10a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9 5V4a3 3 0 0 1 6 0v1"/><path d="M9 14h6v4H9z"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/>',
+  sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+  pencil: '<path d="M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 7l3 3"/>',
+  needle: '<path d="M5 19L18 6"/><path d="M16.5 4.5a2 2 0 1 1 3 3"/><path d="M3 21l2-2"/>',
+  flame: '<path d="M12 21a6 6 0 0 0 6-6c0-3.5-2.5-5.5-3.5-8-1 2-2 3-3.5 3.5 0-2.5-1-4.5-3-7.5-.5 3.5-3 6-3 10A6 6 0 0 0 12 21z"/>',
+  spool: '<rect x="6" y="3" width="12" height="4" rx="1"/><rect x="6" y="17" width="12" height="4" rx="1"/><path d="M8 7v10M16 7v10M8 10l8 2M8 13.5l8 2"/>',
+  bag: '<path d="M4 9h16l-1.2 11H5.2z"/><path d="M4 9l1.5-4h13L20 9"/><path d="M8 13h8"/>',
+  factory: '<path d="M3 20V10l5 3v-3l5 3v-3l5 3V4h3v16z"/><path d="M7 16.5h2M12 16.5h2"/>',
+  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="currentColor"/>',
+};
+function AfLineIcon({ name, size = '1.1em', style }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"
+      style={{ flexShrink: 0, verticalAlign: '-0.18em', ...style }} dangerouslySetInnerHTML={{ __html: AF_ICONS[name] }} />
+  );
+}
+
 const V2_LINKS = [
   ['index.html', 'Beranda'],
   ['produk-standar.html', 'Produk Standar'],
@@ -367,10 +391,10 @@ function FooterV2() {
         }}
       >
         <span>© 2026 Agatha Felix Stationery · <a href="/kebijakan-privasi/" style={{ color: 'inherit' }}>Kebijakan Privasi</a></span>
-        <span>Langsung dari Pabrik — Bukan Reseller 🏭</span>
+        <span>Langsung dari Pabrik — Bukan Reseller <AfLineIcon name="factory" /></span>
       </div>
     </footer>
   );
 }
 
-Object.assign(window, { HeaderV2, FooterV2, FloatingWAV2, WaGlyph2, Wave, ConfettiV2, MarqueeV2, waLink, waPribadi, WA_NUMBER, afSrcSet });
+Object.assign(window, { AfLineIcon, HeaderV2, FooterV2, FloatingWAV2, WaGlyph2, Wave, ConfettiV2, MarqueeV2, waLink, waPribadi, WA_NUMBER, afSrcSet });

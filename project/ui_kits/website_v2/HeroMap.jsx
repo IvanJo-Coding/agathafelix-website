@@ -120,7 +120,7 @@ function GiantMap() {
           fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', whiteSpace: 'nowrap',
         }}
       >
-        ✨ sentuh map-nya untuk ulang
+        <window.AfLineIcon name="sparkle" /> sentuh map-nya untuk ulang
       </span>
     </div>
   );
@@ -139,7 +139,7 @@ function HeroV2() {
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 22 }}>
-          <Badge color="orange" dot>Halo! Kami Pabrik Map 🏭</Badge>
+          <Badge color="orange" dot>Halo! Kami Pabrik Map <window.AfLineIcon name="factory" /></Badge>
           <h1 style={{ fontSize: 'var(--text-3xl)' }}>
             Dokumen <span style={{ color: 'var(--af-purple)' }}>Penting</span>, Masuk Map Plastik yang <span style={{ color: 'var(--af-orange)' }}>Keren!</span>
           </h1>
@@ -149,7 +149,7 @@ function HeroV2() {
           </p>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
             <Button color="wa" data-wa="hero" size="lg" href={window.waLink('Halo Agatha Felix! Saya mau minta penawaran map / rapor custom.')} target="_blank" rel="noopener noreferrer"><window.WaGlyph2 /> Minta Penawaran Gratis</Button>
-            <Button color="purple" size="lg" href="produk-custom.html#simulator">🎨 Coba Simulator Rapor</Button>
+            <Button color="purple" size="lg" href="produk-custom.html#simulator"><window.AfLineIcon name="palette" /> Coba Simulator Rapor</Button>
           </div>
           <div style={{ display: 'flex', gap: 22, flexWrap: 'wrap', marginTop: 4 }}>
             {[['20 juta+', 'map sudah kami buat'], ['500+', 'sekolah & kantor'], ['50 pcs', 'minimal custom']].map(([v, l]) => (

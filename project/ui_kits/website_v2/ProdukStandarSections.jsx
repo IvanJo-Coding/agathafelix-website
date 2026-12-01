@@ -57,8 +57,8 @@ const KATALOG = [
     slug: 'business-file', name: 'Business File', color: 'blue', aud: ['sekolah', 'kantor'], badge: 'Favorit',
     desc: 'Map dengan kantong depan dan label di punggung. Bahan PP tebal, anti air, bisa dicetak logo.',
     variants: [
-      tipe('business-file-a4', 'A4', 'Tipe A4', [['Ukuran', '21 × 29,7 cm'], ['Tebal', '0,18 cm'], ...PP, ['Cetak logo', 'Bisa custom logo']]),
-      tipe('business-file-folio', 'Folio', 'Tipe Folio', [['Ukuran', '23 × 35 cm'], ['Tebal', '0,18 cm'], ...PP, ['Cetak logo', 'Bisa custom logo']], {
+      tipe('business-file-a4', 'A4', 'Tipe A4', [['Ukuran', '21 × 29,7 cm'], ['Tebal', '0,18 mm'], ...PP, ['Cetak logo', 'Bisa custom logo']]),
+      tipe('business-file-folio', 'Folio', 'Tipe Folio', [['Ukuran', '23 × 35 cm'], ['Tebal', '0,18 mm'], ...PP, ['Cetak logo', 'Bisa custom logo']], {
         colours: warna('business-file-folio', 'abu-abu biru hijau hitam kuning merah orange pink putih-susu transparan ungu'),
         extras: [[K + 'business-file-foto-1.webp', 'Business File berbagai warna di meja belajar'], [P + 'clear-holder-spread.png', 'Deretan Business File berbagai warna']],
       }),
@@ -68,10 +68,10 @@ const KATALOG = [
     slug: 'map-kancing', name: 'Map Kancing', color: 'green', aud: ['sekolah', 'kantor'], badge: null,
     desc: 'Map amplop dengan kancing jepret. Bahan PP, anti air, muat kertas F4 dan A4.',
     variants: [
-      tipe('map-kancing-tipis', 'Tipis', 'Tipe Folio Tipis', [['Ukuran', '25 × 36,3 cm'], ['Tebal', '0,12 cm · ringan'], ...PP, ['Muat', 'Kertas F4 & A4']], {
+      tipe('map-kancing-tipis', 'Tipis', 'Tipe Folio Tipis', [['Ukuran', '25 × 36,3 cm'], ['Tebal', '0,12 mm · ringan'], ...PP, ['Muat', 'Kertas F4 & A4']], {
         colours: warna('map-kancing-tipis', 'bening biru hijau-tosca kuning pink'),
       }),
-      tipe('map-kancing-tebal', 'Tebal', 'Tipe Folio Tebal', [['Ukuran', '25 × 36,3 cm'], ['Tebal', '0,18 cm'], ...PP, ['Penutup', 'Kancing jepret']], {
+      tipe('map-kancing-tebal', 'Tebal', 'Tipe Folio Tebal', [['Ukuran', '25 × 36,3 cm'], ['Tebal', '0,18 mm'], ...PP, ['Penutup', 'Kancing jepret']], {
         colours: warna('map-kancing-tebal', 'biru hijau-tosca kuning pink transparan'),
         extras: [[P + 'business-file.png', 'Tumpukan Map Kancing berbagai warna']],
       }),
@@ -84,10 +84,10 @@ const KATALOG = [
       tipe('zipper-bag-setengah-jaring', 'Jaring ½', 'Tipe Jaring ½', [['Ukuran', 'F4 · 39,4 × 27 × 3 cm'], ...PP, ['Model', 'Setengah jaring, isi terlihat'], ['Muat', 'Kertas F4 & alat tulis']], {
         colours: warna('zipper-bag-setengah-jaring', 'biru hijau hitam kuning merah orange pink ungu'),
       }),
-      tipe('zipper-bag-tali-f4', 'Tali · F4', 'Tipe Jaring ½ + Tali 2 (F4)', [['Ukuran', '24 × 34,5 cm'], ['Tebal', '0,18 cm'], ...PP, ['Muat', 'Kertas F4 & buku tulis']], {
+      tipe('zipper-bag-tali-f4', 'Tali · F4', 'Tipe Jaring ½ + Tali 2 (F4)', [['Ukuran', '24 × 34,5 cm'], ['Tebal', '0,18 mm'], ...PP, ['Muat', 'Kertas F4 & buku tulis']], {
         colours: warna('zipper-bag-tali-f4', 'biru hijau-1 hijau-2 hitam kuning merah-maroon orange pink ungu'),
       }),
-      tipe('zipper-bag-tali-a5', 'Tali · A5', 'Tipe Jaring ½ + Tali 2 (A5)', [['Ukuran', '21 × 14,8 cm'], ['Tebal', '0,18 cm'], ...PP, ['Pas untuk', 'Alat tulis & buku kecil']]),
+      tipe('zipper-bag-tali-a5', 'Tali · A5', 'Tipe Jaring ½ + Tali 2 (A5)', [['Ukuran', '21 × 14,8 cm'], ['Tebal', '0,18 mm'], ...PP, ['Pas untuk', 'Alat tulis & buku kecil']]),
       tipe('zipper-bag-namecard', 'Name Card', 'Tipe Kancing + Name Card', [['Ukuran', 'Folio · 28 × 39,3 cm'], ['Lebar', '5 cm'], ...PP, ['Penutup', 'Kancing jepret & name card'], ['Muat', 'Kertas F4 & buku tulis']], {
         colours: warna('zipper-bag-namecard', 'biru hijau hijau-stabilo hitam merah orange pink ungu'),
       }),
@@ -104,7 +104,7 @@ const KATALOG = [
         colours: warna('carry-file-capslock', 'biru hijau kuning merah transparan'),
         extras: [[P + 'carry-file-capslock.png', 'Carry File Caps Lock biru'], [P + 'carry-file-capslock-open.png', 'Carry File Caps Lock dalam keadaan terbuka']],
       }),
-      tipe('carry-file-kancing', 'Kancing', 'Tipe Kancing', [['Ukuran', '26 × 36,5 cm'], ['Tebal', '0,18 cm'], ...PP, ['Penutup', 'Kancing jepret'], ['Muat', 'Kertas F4 & A4']]),
+      tipe('carry-file-kancing', 'Kancing', 'Tipe Kancing', [['Ukuran', '26 × 36,5 cm'], ['Tebal', '0,18 mm'], ...PP, ['Penutup', 'Kancing jepret'], ['Muat', 'Kertas F4 & A4']]),
     ],
   },
   {
@@ -145,7 +145,7 @@ const KATALOG = [
     slug: 'map-tali', name: 'Map Tali', color: 'yellow', aud: ['kantor', 'sekolah'], badge: null,
     desc: 'Map amplop dengan tutup tali lilit dan bukaan atas. Aman untuk dokumen penting.',
     variants: [
-      tipe('map-tali', 'Folio', 'Tipe Folio', [['Ukuran', '26 × 36,4 cm'], ['Tebal', '0,18 cm'], ...PP, ['Penutup', 'Tali lilit, bukaan atas']], {
+      tipe('map-tali', 'Folio', 'Tipe Folio', [['Ukuran', '26 × 36,4 cm'], ['Tebal', '0,18 mm'], ...PP, ['Penutup', 'Tali lilit, bukaan atas']], {
         colours: warna('map-tali', 'bening biru hijau-toska kuning merah'),
       }),
     ],
@@ -203,10 +203,10 @@ function mulaiDari(fam) {
 }
 
 const FILTERS = [
-  ['semua', 'Semua 🗂️'],
-  ['sekolah', 'Buat Sekolah 🎒'],
-  ['kantor', 'Buat Kantor 💼'],
-  ['premium', 'Premium ✨'],
+  ['semua', 'Semua', 'folder'],
+  ['sekolah', 'Buat Sekolah', 'backpack'],
+  ['kantor', 'Buat Kantor', 'briefcase'],
+  ['premium', 'Premium', 'sparkle'],
 ];
 
 const AUD_LABEL = { sekolah: ['Sekolah', 'purple'], kantor: ['Kantor', 'blue'], premium: ['Premium', 'yellow'] };
@@ -525,7 +525,7 @@ function ProdukStandarPage() {
               Daftar Produk Map Plastik
             </h2>
             <div className="af-ps-filters" role="group" aria-label="Filter produk">
-              {FILTERS.map(([key, label]) => {
+              {FILTERS.map(([key, label, icon]) => {
                 const isOn = filter === key;
                 return (
                   <button
@@ -541,7 +541,7 @@ function ProdukStandarPage() {
                       transition: 'all 160ms var(--ease-pop)',
                     }}
                   >
-                    {label}
+                    <window.AfLineIcon name={icon} /> {label}
                   </button>
                 );
               })}
@@ -553,7 +553,7 @@ function ProdukStandarPage() {
               {shown.map((f, i) => <KatalogCard key={f.slug} fam={f} eager={i < 4} priority={i < 2} onOpen={() => openProduct(f.slug)} />)}
             </div>
             <p style={{ textAlign: 'center', fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 28 }}>
-              Harga di atas harga mulai. Untuk harga grosir per jumlah atau cek stok warna, chat kami dan sebutkan produk serta jumlahnya 👇
+              Harga di atas harga mulai. Untuk harga grosir per jumlah atau cek stok warna, chat kami dan sebutkan produk serta jumlahnya.
             </p>
             <div style={{ display: 'flex', justifyContent: 'center' }}>
               <Button color="wa" size="lg" data-wa="penutup" href={window.waLink('Halo Agatha Felix! Saya mau tanya katalog & daftar harga grosir.')} target="_blank" rel="noopener noreferrer"><window.WaGlyph2 /> Tanya Katalog &amp; Harga</Button>

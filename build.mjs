@@ -543,11 +543,15 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);font-size:14px;line-hei
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 footer a{color:#fff;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
-@media (max-width:899.98px){header .links{display:none}header .btn-wa{margin-left:auto}.menu{display:block}}
-@media (max-width:640.98px){header .wrap{gap:10px}header .logo img{height:30px}header .btn-wa{padding:8px 14px;font-size:15px}header .btn-wa .long{display:none}
+.wabubble{display:none}
+@media (max-width:899.98px){header .links{display:none}header .btn-wa{margin-left:auto}.menu{display:block}
+.wabubble{display:grid;place-items:center;position:fixed;right:16px;bottom:20px;z-index:65;width:58px;height:58px;border-radius:999px;background:var(--wa);border:2px solid var(--ink);box-shadow:0 4px 0 var(--wa-deep);color:var(--ink)}
+.wabubble svg{width:28px;height:28px}
+footer{padding-bottom:100px}}
+@media (max-width:640.98px){header .wrap{gap:10px}header .logo img{height:30px}header .btn-wa{width:44px;height:44px;min-height:44px;padding:0}header .btn-wa>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .post{grid-template-columns:1fr}.post img{height:190px}
 .katalog thead{display:none}.katalog,.katalog tbody,.katalog tr,.katalog th,.katalog td{display:block}.katalog tr{border-bottom:1px solid var(--line);padding:10px 14px}.katalog tbody tr:last-child{border-bottom:0}.katalog th,.katalog td{border:0;padding:2px 0}.katalog td:last-child::before{content:"Harga mulai: ";font-weight:400;color:var(--ink2)}.katalog td.ask::before{content:none}}
-@media (max-width:374.98px){header .wrap{padding:0 14px;gap:8px}header .logo{flex-shrink:1;min-width:0}header .logo img{height:auto;max-height:26px;max-width:100%}header .btn-wa{padding:8px 12px;font-size:14px}}
+@media (max-width:374.98px){header .wrap{padding:0 14px;gap:8px}header .logo{flex-shrink:1;min-width:0}header .logo img{height:auto;max-height:26px;max-width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}`;
 
 const fmtTanggal = (iso) => new Date(iso + 'T00:00:00+07:00')
@@ -651,6 +655,7 @@ ${GTAG_HEAD}
 ${body}
 </div></main>
 <footer><div class="wrap"><div>Agatha Felix Stationery · Pabrik map plastik di Bekasi Timur<br>WhatsApp <a href="https://wa.me/${SITE.whatsapp}" data-wa="kontak-footer" target="_blank" rel="noopener noreferrer">0822-1947-2613</a> · Senin–Sabtu, 08.00–17.00 WIB</div><nav aria-label="Tautan situs"><a href="/">Beranda</a><a href="/produk-standar/">Katalog</a><a href="/produk-custom/">Map Custom</a><a href="/raporsekolah/">Rapor Sekolah</a><a href="/blog/">Blog</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a></nav></div></footer>
+<a class="wabubble" href="https://wa.me/${SITE.whatsapp}" data-wa="bubble" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">${WA_ICON}</a>
 <script>(function(){var d=document.querySelector('details.menu');if(!d)return;var s=d.querySelector('summary');d.addEventListener('toggle',function(){s.setAttribute('aria-label',d.open?'Tutup menu':'Buka menu');});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus();}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});})();</script>
 </body></html>
 `;

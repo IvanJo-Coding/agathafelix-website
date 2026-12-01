@@ -109,7 +109,7 @@ ${c.wa('Halo Agatha Felix, saya lihat contoh sampul raport di blog. Saya mau tan
 ${c.img('/assets/products/clear-holder-spread', 'Map plastik Agatha Felix aneka warna', 'Map plastik aneka warna dari pabrik kami di Bekasi Timur')}
 
 <h2>Bahan map plastik</h2>
-<p>Hampir semua map plastik dibuat dari polypropylene (PP). Bahan ini ringan, lentur, dan anti air, jadi dokumen tetap aman kalau kehujanan atau ketumpahan minum. Bedanya ada di ketebalan. Map tipis cocok untuk pemakaian sehari-hari yang ringan, sedangkan map tebal lebih kaku dan tahan lama. Untuk dokumen penting seperti sertifikat dan akta, ada juga map dari kulit sintetis.</p>
+<p>Hampir semua map plastik dibuat dari polypropylene (PP). Bahan ini ringan, lentur, dan anti air, jadi dokumen tetap aman kalau kehujanan atau ketumpahan minum. Bedanya ada di ketebalan. Map tipis (0,12 mm atau 120 mikron) cocok untuk pemakaian sehari-hari yang ringan, sedangkan map tebal (0,18 mm atau 180 mikron) lebih kaku dan tahan lama. Untuk dokumen penting seperti sertifikat dan akta, ada juga map dari kulit sintetis.</p>
 
 <h2>Ukuran map: ikuti ukuran kertasnya</h2>
 <p>Ukuran map plastik mengikuti kertas yang akan disimpan, dan map selalu sedikit lebih besar dari kertasnya:</p>

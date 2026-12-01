@@ -52,7 +52,7 @@ function TeaserCard({ t }) {
           </svg>
         )}
         {t.featured ? (
-          <span style={{ position: 'absolute', top: 10, right: 10, background: 'var(--af-yellow)', border: '2px solid var(--af-ink)', borderRadius: 999, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 11, padding: '3px 10px', color: 'var(--af-ink)' }}>PALING LARIS ⭐</span>
+          <span style={{ position: 'absolute', top: 10, right: 10, background: 'var(--af-yellow)', border: '2px solid var(--af-ink)', borderRadius: 999, fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 11, padding: '3px 10px', color: 'var(--af-ink)' }}>PALING LARIS <window.AfLineIcon name="star" /></span>
         ) : null}
       </div>
       <div style={{ padding: '16px 18px 18px' }}>
@@ -120,7 +120,7 @@ function SekolahV2() {
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <Button color="wa" data-wa="sekolah" size="lg" href={window.waLink('Halo Agatha Felix! Saya mau konsultasi rapor / map custom untuk sekolah / les.')} target="_blank" rel="noopener noreferrer"><window.WaGlyph2 /> Konsultasi Gratis</Button>
-            <Button color="orange" size="lg" href="produk-custom.html#simulator">🎨 Desain Sendiri di Simulator</Button>
+            <Button color="orange" size="lg" href="produk-custom.html#simulator"><window.AfLineIcon name="palette" /> Desain Sendiri di Simulator</Button>
           </div>
           {/* A plain content link: the school page is where rapor and ijazah searches should land. */}
           <a href="/raporsekolah/" style={{ color: '#fff', fontWeight: 700, fontSize: '0.95rem', textDecorationColor: 'var(--af-yellow)', textDecorationThickness: 2, textUnderlineOffset: 4 }}>
@@ -301,7 +301,7 @@ function CTAV2() {
         </p>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
           <Button color="wa" data-wa="penutup" size="lg" href={window.waLink('Halo Agatha Felix! Saya mau bikin map / rapor versi saya.')} target="_blank" rel="noopener noreferrer"><window.WaGlyph2 /> Chat WhatsApp Sekarang</Button>
-          <Button color="purple" size="lg" href="produk-custom.html#simulator">🎨 Main ke Simulator Rapor</Button>
+          <Button color="purple" size="lg" href="produk-custom.html#simulator"><window.AfLineIcon name="palette" /> Main ke Simulator Rapor</Button>
         </div>
       </div>
     </section>

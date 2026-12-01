@@ -148,7 +148,7 @@ function SimulatorRapor({ order }) {
       <window.ConfettiV2 />
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', position: 'relative', zIndex: 1, padding: '72px var(--container-pad)' }}>
         <div style={{ textAlign: 'center', maxWidth: 620, margin: '0 auto 40px', display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center' }}>
-          <span style={{ display: 'inline-flex', background: 'var(--af-yellow)', border: '2px solid var(--af-ink)', color: 'var(--af-ink)', fontFamily: 'var(--font-display)', fontSize: '0.8rem', fontWeight: 800, padding: '6px 16px', borderRadius: 999 }}>🎨 SIMULATOR RAPOR</span>
+          <span style={{ display: 'inline-flex', background: 'var(--af-yellow)', border: '2px solid var(--af-ink)', color: 'var(--af-ink)', fontFamily: 'var(--font-display)', fontSize: '0.8rem', fontWeight: 800, padding: '6px 16px', borderRadius: 999 }}><window.AfLineIcon name="palette" style={{ marginRight: 6 }} />SIMULATOR RAPOR</span>
           <h2 style={{ fontSize: 'var(--text-xl)' }}>Coba Desain Custom Rapor Sekolahmu di Sini!</h2>
           <p style={{ margin: 0, fontSize: '0.9rem' }}>Pilih warna, tulis nama sekolah, pasang logo — langsung kelihatan jadinya. Suka? Kirim ke kami lewat WhatsApp.</p>
         </div>

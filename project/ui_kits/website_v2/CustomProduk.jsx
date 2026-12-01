@@ -738,7 +738,7 @@ function CustomSheet({ p, pos, total, onClose, onStep, onLeaveTo, draft, onDraft
           {p.simulator ? (
             // onDraft({}) links the simulator to this draft even if nothing was changed yet.
             <a href="#simulator" onClick={(e) => { e.preventDefault(); onDraft({}); onLeaveTo('simulator'); }} style={{ fontSize: '.86rem', fontWeight: 700, color: 'var(--af-purple-deep)' }}>
-              🎨 Mau lihat dulu warna dan logonya? Coba simulator rapor, pilihan ini ikut terbawa
+              <window.AfLineIcon name="palette" /> Mau lihat dulu warna dan logonya? Coba simulator rapor, pilihan ini ikut terbawa
             </a>
           ) : null}
 

@@ -101,7 +101,7 @@ function PortfolioCustom() {
           <span>Teknik yang kami kerjakan:</span>
           {['Jahit', 'Press', 'Cordura', 'Clear Holder Custom', 'Zipper Bag'].map((t, i) => (
             <span key={t} style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-body)', background: 'var(--af-paper-2)', borderRadius: 999, padding: '5px 12px' }}>
-              {['🪡', '🔥', '🧵', '🎨', '👜'][i]} {t}
+              <window.AfLineIcon name={['needle', 'flame', 'spool', 'palette', 'bag'][i]} /> {t}
             </span>
           ))}
         </p>
@@ -125,7 +125,7 @@ function FactoryBand() {
       <window.Wave fill="var(--af-paper)" flip />
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', position: 'relative', zIndex: 1, padding: '72px var(--container-pad)', display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: 44, alignItems: 'center' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 16 }}>
-          <Badge color="yellow" dot>🏭 Bukan Reseller</Badge>
+          <Badge color="yellow" dot><window.AfLineIcon name="factory" /> Bukan Reseller</Badge>
           <h2 style={{ fontSize: 'var(--text-xl)', color: '#fff' }}>
             Semua Dibuat di <span style={{ color: 'var(--af-yellow)' }}>Pabrik Kami Sendiri</span>
           </h2>
