@@ -61,8 +61,8 @@ const SITE = {
   // OpenAI Ads pixel (ads in ChatGPT). Empty means it stays off.
   openaiPixelId: 'VaTmStM36AKmtEDsVX11jV',
   // Ide Gila worker (workers/ide-gila) for the simulator's AI concept images.
-  // Empty keeps the Ide Gila panel off.
-  ideGilaUrl: process.env.AF_IDE_URL || '',
+  // Deployed 2026-12-01 on the owner's Cloudflare account. Empty turns the panel off.
+  ideGilaUrl: process.env.AF_IDE_URL || 'https://ide.agatha-felix.com',
 };
 
 // ---------------------------------------------------------------------------

@@ -7,8 +7,8 @@
 //  The visitor never sends text: only ids from the lists below. The prompt is
 //  built here from those ids, so nothing typed (school name, logo) reaches the
 //  model, and nobody can use this endpoint as a general image generator.
-//  The same ids with the same variation always give the same image (fixed
-//  seed), and responses are cached, so repeat requests cost nothing.
+//  Every combination of ids and variation is generated once and then served
+//  from cache, so repeat requests show the same image and cost nothing.
 // =============================================================================
 
 // Products the factory makes, described for the model.
@@ -71,7 +71,7 @@ export function readQuery(url) {
   if (!Number.isInteger(variasi) || variasi < 1 || variasi > MAX_VARIASI) return null;
   const prompt = buildPrompt(q);
   if (!prompt) return null;
-  // A stable seed per combination and variation: same request, same image.
+  // One cache entry per combination and variation (Workers AI's FLUX takes no seed).
   const key = [q.produk, q.model, q.warna, q.poly, q.tema, variasi].join('|');
   let seed = 0;
   for (const ch of key) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
@@ -117,9 +117,10 @@ export default {
 
     let out;
     try {
-      out = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', { prompt: q.prompt, steps: 4, seed: q.seed });
+      out = await env.AI.run('@cf/black-forest-labs/flux-1-schnell', { prompt: q.prompt, steps: 4 });
     } catch (err) {
-      // The free daily allowance is used up, or the model is busy.
+      // The free daily allowance is used up, or the model is busy. Logged for `wrangler tail`.
+      console.log('ide-gila AI error', err && (err.message || String(err)));
       return teks(503, 'Generator ide sedang penuh. Coba lagi nanti, atau langsung chat kami.', origin);
     }
     if (!out || !out.image) return teks(502, 'Gambar tidak berhasil dibuat', origin);

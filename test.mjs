@@ -860,7 +860,7 @@ test('the blog: each article and the index are indexable pages with article sche
   }
   assert.ok(read('dist/index.html').includes('href="/blog/"'), 'the site footer does not link the blog');
 });
-test('Ide Gila worker: only known ids reach the model, never typed text, and the same request gives the same image', async () => {
+test('Ide Gila worker: only known ids reach the model, never typed text, and a repeated request is served from cache', async () => {
   const w = await import('./workers/ide-gila/src/index.js');
   const ok = { produk: 'ijazah', model: 'press', warna: 'navy', poly: 'emas', tema: 'batik' };
   const prompt = w.buildPrompt(ok);
@@ -876,8 +876,9 @@ test('Ide Gila worker: only known ids reach the model, never typed text, and the
   assert.ok(w.buildPrompt({ ...ok, produk: 'clear-holder', model: '' }), 'a clear holder has no jahit/press model');
   const url = (q) => new URL('https://x.test/ide?' + new URLSearchParams(q));
   const a = w.readQuery(url({ ...ok, v: '2' }));
-  assert.equal(a.seed, w.readQuery(url({ ...ok, v: '2' })).seed, 'same request, same seed');
-  assert.notEqual(a.seed, w.readQuery(url({ ...ok, v: '1' })).seed, 'another variation, another image');
+  assert.equal(a.key, w.readQuery(url({ ...ok, v: '2' })).key, 'same request, same cached image');
+  assert.notEqual(a.key, w.readQuery(url({ ...ok, v: '1' })).key, 'another variation, another image');
+  assert.ok(!/seed: q.seed/.test(read('workers/ide-gila/src/index.js')), 'Workers AI FLUX rejects a seed');
   assert.equal(w.readQuery(url({ ...ok, v: '4' })), null, 'at most three variations per design');
   // The worker serves our own pages only.
   const src = read('workers/ide-gila/src/index.js');
@@ -903,8 +904,10 @@ test('Ide Gila worker: only known ids reach the model, never typed text, and the
   assert.match(ij, /^Halo Agatha Felix! Saya mau pesan map ijazah custom sesuai simulator:\n- Untuk: Map ijazah\n- Model: Press\n- Warna sampul: Navy\n/);
   const ch = sim.pesanSimulator({ sampul: 'Biru', tulisan: 'Silver', nama: '', jenis: 'clear-holder' });
   assert.match(ch, /- Warna sampul PP: Biru\n- Warna poly tulisan & logo: Silver\n/);
-  // Without a worker URL the panel stays off, and the page still renders it the same way.
-  assert.ok(!read('dist/produk-custom/index.html').includes('class="af-ide"'), 'no Ide Gila panel while ideGilaUrl is empty');
+  // The page renders the panel and points it at the deployed worker, the same value the prerender saw.
+  const custom = read('dist/produk-custom/index.html');
+  assert.ok(custom.includes('class="af-ide"'), 'the Ide Gila panel is prerendered');
+  assert.ok(custom.includes('window.AF_IDE="https://ide.agatha-felix.com";'), 'the page points the panel at the deployed worker');
 });
 test('robots.txt lets every crawler in, says AI may search, cite and train on the site, and names the sitemap', () => {
   const robots = read('dist/robots.txt');
