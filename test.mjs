@@ -868,7 +868,8 @@ test('Ide Gila worker: only known ids reach the model, never typed text, and a r
   assert.match(prompt, /heat-pressed/);
   assert.match(prompt, /navy blue/);
   assert.match(prompt, /gold foil/);
-  assert.match(prompt, /No lettering, no words, no logos/);
+  assert.match(prompt, /no lettering, no words, no logos/);
+  assert.match(w.buildPrompt({ ...ok, tema: 'batik' }), /not European filigree/, 'batik stays batik');
   // Anything outside the lists is refused, so the endpoint is no general image generator.
   for (const bad of [{ ...ok, tema: 'a cat' }, { ...ok, warna: 'navy, and a car' }, { ...ok, produk: 'poster' }, { ...ok, model: 'lipat' }, { ...ok, poly: '' }]) {
     assert.equal(w.buildPrompt(bad), null, JSON.stringify(bad));
@@ -898,15 +899,21 @@ test('Ide Gila worker: only known ids reach the model, never typed text, and a r
   const req = new URL(sim.ideUrl('https://ide.test/', { produk: 'rapor', model: 'jahit', warna: 'navy', poly: 'emas', tema: 'batik', v: 1 }));
   assert.deepEqual([...req.searchParams.keys()].sort(), ['model', 'poly', 'produk', 'tema', 'v', 'warna']);
   assert.equal(sim.ideUrl('', {}), null, 'no worker, no request');
-  assert.match(sim.pesanIde({ jenis: 'ijazah', model: 'Press', sampul: 'Navy', tulisan: 'Emas', tema: 'Batik' }), /- Produk: Map Ijazah \(Press\)\n- Warna sampul: Navy\n- Warna poly: Emas\n- Tema hiasan: Batik\n/);
+  const ideMsg = sim.pesanIde({ jenis: 'ijazah', model: 'Press', sampul: 'Navy', tulisan: 'Emas', tema: 'Batik', gambar: 'https://ide.agatha-felix.com/ide?produk=ijazah&v=1' });
+  assert.match(ideMsg, /- Produk: Map Ijazah \(Press\)\n- Warna sampul: Navy\n- Warna poly: Emas\n- Gaya hiasan: Batik\n\nGambar konsep: https:\/\/ide\.agatha-felix\.com\/ide\?produk=ijazah&v=1\n/);
+  assert.ok(!/Ide Gila/.test(read('project/ui_kits/website_v2/Simulator.jsx')), 'the visible name is Inspirasi Desain AI');
+  // Lettering that would vanish on its cover is flagged: biru tua poly on navy, not emas.
+  assert.ok(sim.kontras('#1F2F57', '#1F3A6E') < 1.8);
+  assert.ok(sim.kontras('#1F2F57', '#D4A93C') >= 1.8);
   // Every product type sends its own line, and clear holder names the PP colour.
   const ij = sim.pesanSimulator({ sampul: 'Navy', tulisan: 'Emas', nama: '', jenis: 'ijazah', model: 'Press' });
-  assert.match(ij, /^Halo Agatha Felix! Saya mau pesan map ijazah custom sesuai simulator:\n- Untuk: Map ijazah\n- Model: Press\n- Warna sampul: Navy\n/);
+  assert.match(ij, /^Halo Agatha Felix! Saya mau pesan map ijazah custom sesuai simulator:\n- Model: Press\n- Warna sampul: Navy\n/);
+  assert.match(sim.pesanSimulator({ sampul: 'Navy', tulisan: 'Emas', nama: '', jenis: 'rapor', model: 'Jahit', jumlah: 100 }), /\nJumlah: 100 pcs\n/, 'the picked quantity replaces "..."');
   const ch = sim.pesanSimulator({ sampul: 'Biru', tulisan: 'Silver', nama: '', jenis: 'clear-holder' });
   assert.match(ch, /- Warna sampul PP: Biru\n- Warna poly tulisan & logo: Silver\n/);
   // The page renders the panel and points it at the deployed worker, the same value the prerender saw.
   const custom = read('dist/produk-custom/index.html');
-  assert.ok(custom.includes('class="af-ide"'), 'the Ide Gila panel is prerendered');
+  assert.ok(custom.includes('class="af-sim-mode"'), 'the Pratinjau | Inspirasi AI tabs are prerendered');
   assert.ok(custom.includes('window.AF_IDE="https://ide.agatha-felix.com";'), 'the page points the panel at the deployed worker');
 });
 test('robots.txt lets every crawler in, says AI may search, cite and train on the site, and names the sitemap', () => {

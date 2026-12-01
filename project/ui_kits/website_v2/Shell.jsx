@@ -321,7 +321,7 @@ function MarqueeV2() {
 function FloatingWAV2() {
   return (
     <a
-      href={waLink('Halo Agatha Felix! Saya mau bertanya soal map / rapor custom.')} target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp" data-wa="bubble"
+      href={waLink('Halo Agatha Felix! Saya mau bertanya soal map / rapor custom.')} target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp" data-wa="bubble" className="af-fab"
       style={{
         position: 'fixed', right: 22, bottom: 22, zIndex: 60, width: 60, height: 60, borderRadius: '50%',
         background: 'var(--af-wa)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',

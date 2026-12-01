@@ -34,16 +34,21 @@ export const WARNA = {
 export const POLY = { emas: 'gold foil', silver: 'silver foil', 'biru-tua': 'dark blue foil' };
 
 // Decoration themes. Neutral motifs only: no flags, emblems or insignia.
+// Written to steer the model away from its default (Victorian filigree): each
+// names the motif's shape, where it sits, and what to avoid.
 export const TEMA = {
-  minimalis: 'a minimalist modern layout with thin geometric lines and generous empty space',
-  batik: 'a refined Indonesian batik parang pattern border',
-  ceria: 'playful cheerful shapes for young children: stars, clouds and pencils',
-  klasik: 'an elegant classic ornamental frame with fine filigree corners',
-  alam: 'botanical leaves and branches drawn as fine line art',
-  geometris: 'an interlocking geometric arabesque pattern',
-  sains: 'subtle science and technology motifs: circuit lines and atoms',
-  nusantara: 'traditional Indonesian floral ornaments in the corners',
+  minimalis: 'a minimalist modern layout: one thin straight rule line and small corner brackets, lots of empty space, no ornaments',
+  batik: 'an authentic Indonesian batik parang motif: rows of diagonal interlocking S-shaped wave bands, as a wide band along the bottom edge of the cover, not floral, not European filigree',
+  ceria: 'playful flat shapes for primary school children along the edges: small stars, clouds, pencils and rulers, cheerful and simple',
+  klasik: 'an elegant classic double-line rectangular frame with small ornamental corner pieces',
+  alam: 'fine line-art leaves and branches growing from one bottom corner',
+  geometris: 'an interlocking Islamic geometric star pattern as a band across the top and bottom of the cover',
+  sains: 'subtle science and technology line motifs in one corner: circuit board traces, an atom and a gear',
+  nusantara: 'Indonesian kawung motif (four-petal circles in a grid) as a narrow border around the cover',
 };
+
+// Bumped whenever a prompt changes, so cached images of the old prompt are not reused.
+export const PROMPT_VERSI = 3;
 
 export const MAX_VARIASI = 3;
 
@@ -58,7 +63,7 @@ export function buildPrompt(q) {
   return [
     `Professional product photo of ${produk}${model ? ', ' + model : ''}.`,
     `The cover is ${warna}, decorated with ${tema}, printed in ${poly}.`,
-    'A blank emblem area in the upper centre of the cover. No lettering, no words, no logos.',
+    'Portrait orientation, standing upright. The whole cover is the solid coloured material; leave only a small plain space in the upper centre where a school logo would go. No white panels, no lettering, no words, no logos.',
     'Soft studio lighting, light neutral background, sharp focus, photorealistic.',
   ].join(' ');
 }
@@ -72,7 +77,7 @@ export function readQuery(url) {
   const prompt = buildPrompt(q);
   if (!prompt) return null;
   // One cache entry per combination and variation (Workers AI's FLUX takes no seed).
-  const key = [q.produk, q.model, q.warna, q.poly, q.tema, variasi].join('|');
+  const key = ['p' + PROMPT_VERSI, q.produk, q.model, q.warna, q.poly, q.tema, variasi].join('|');
   let seed = 0;
   for (const ch of key) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
   return { ...q, variasi, prompt, seed, key };
