@@ -16,7 +16,9 @@ import { promises as fs } from 'fs';
 import { execFileSync } from 'child_process';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import sharp from 'sharp';
 import { buildComponents, optimizePhotos, prerender, responsiveVariants } from './build-tools.mjs';
+import { POSTS } from './project/blog/posts.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;                              // repo root
@@ -440,6 +442,210 @@ function esc(s) {
 }
 
 // ---------------------------------------------------------------------------
+//  Blog (/blog/ and /blog/<slug>/) from project/blog/posts.mjs
+// ---------------------------------------------------------------------------
+// Plain HTML like the privacy page: no React, light and fast. The size and
+// "harga mulai" table comes from the rendered catalogue, so an article can
+// never quote a size or starting price the product page does not.
+const BLOG_CSS = `*{box-sizing:border-box}
+:root{--fd:"Baloo 2","Baloo 2 Fallback",sans-serif;--fb:"Plus Jakarta Sans","Plus Jakarta Sans Fallback",system-ui,sans-serif;--orange:#E8542D;--orange-deep:#C73E1D;--orange-tint:#FDF0EA;--ink:#2B2A28;--ink2:#5C574F;--line:#EADFD2;--paper:#FFF8EE;--green:#1E8F52}
+body{margin:0;background:var(--paper);color:var(--ink2);font-family:var(--fb);font-size:17px;line-height:1.75}
+h1,h2,h3{font-family:var(--fd);font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,5vw,42px)}
+h2{font-size:24px;margin-top:40px}
+h3{font-size:19px;margin-top:24px}
+p,ul,table,figure{margin:14px 0 0}
+ul{padding-left:22px}
+li+li{margin-top:6px}
+a{color:var(--orange-deep)}
+strong{color:var(--ink)}
+.lead{font-size:18px;color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px;width:100%}
+header{border-bottom:2px solid var(--ink);background:#fff}
+header .wrap{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:44px;width:auto;display:block}
+header nav a{font:700 15px/1 var(--fb);color:var(--ink);text-decoration:none;margin-left:16px}
+main{padding:36px 0 64px;background:linear-gradient(180deg,var(--orange-tint),var(--paper) 320px)}
+.crumb{font-size:14px;margin:0 0 14px}
+.crumb a{color:var(--ink2)}
+.meta{margin-top:10px;font-size:14px}
+figure img{width:100%;height:auto;display:block;border:2px solid var(--ink);border-radius:16px;background:#fff}
+figcaption{font-size:14px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border:2px solid var(--ink);border-radius:12px;overflow:hidden;display:block;overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--ink);color:#fff;font-family:var(--fd)}
+tbody th{color:var(--ink)}
+.katalog td:nth-child(2) span{display:block;white-space:nowrap}
+.katalog td:last-child{white-space:nowrap;font-weight:700;color:var(--ink)}
+.cta{margin-top:40px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:20px 22px;box-shadow:0 5px 0 var(--orange)}
+.cta p{margin:0}
+.wa{display:inline-block;margin-top:14px;min-height:48px;padding:13px 24px;border-radius:999px;border:2px solid var(--ink);background:var(--green);color:#fff;font:800 17px/1.2 var(--fd);text-decoration:none}
+.posts{display:grid;gap:18px;margin-top:24px}
+.post{display:grid;grid-template-columns:200px 1fr;gap:16px;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px;text-decoration:none;color:inherit}
+.post img{width:100%;height:150px;object-fit:cover;border-radius:12px;display:block}
+.post h2{font-size:21px;margin:0}
+.post p{margin:6px 0 0;font-size:15px}
+@media (max-width:560px){.post{grid-template-columns:1fr}.post img{height:180px}header img{height:34px}header nav a{margin-left:10px;font-size:14px}
+.katalog thead{display:none}.katalog,.katalog tbody,.katalog tr,.katalog th,.katalog td{display:block}.katalog tr{border-bottom:1px solid var(--line);padding:10px 14px}.katalog th,.katalog td{border:0;padding:2px 0}.katalog td:last-child::before{content:"Harga mulai: ";font-weight:400;color:var(--ink2)}}
+footer{background:var(--ink);color:rgba(255,255,255,.7);font-size:14px;padding:24px 0;text-align:center}
+footer a{color:#fff}`;
+
+const fmtTanggal = (iso) => new Date(iso + 'T00:00:00+07:00')
+  .toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
+
+// Photos as <img> with the srcset copies that exist (name-480/-540/-800.webp)
+// and their true pixel size, so the layout never jumps.
+async function blogImage(base, alt, { cover = false } = {}) {
+  const variants = [];
+  for (const suffix of ['-480', '-540', '-800', '']) {
+    const file = path.join(DIST, base + suffix + '.webp');
+    if (!(await exists(file))) continue;
+    const { width, height } = await sharp(file).metadata();
+    variants.push({ url: base + suffix + '.webp', width, height });
+  }
+  if (!variants.length) throw new Error(`Blog photo missing: ${base}(-800).webp`);
+  variants.sort((a, b) => a.width - b.width);
+  const main = variants.find((v) => v.width >= 760) || variants[variants.length - 1];
+  const srcset = variants.length > 1 ? ` srcset="${variants.map((v) => `${v.url} ${v.width}w`).join(', ')}" sizes="(max-width: 760px) 100vw, 720px"` : '';
+  const img = `<img src="${main.url}"${srcset} width="${main.width}" height="${main.height}" alt="${esc(alt)}" loading="${cover ? 'eager' : 'lazy'}" decoding="async">`;
+  return { img, url: main.url };
+}
+
+function katalogTable(win) {
+  const af = win && win.AfStandar;
+  const harga = win && win.HARGA_STANDAR && win.HARGA_STANDAR.mulai;
+  if (!af || !harga) throw new Error('The blog needs the rendered /produk-standar/ catalogue');
+  const rupiah = (n) => 'Rp' + n.toLocaleString('id-ID');
+  const rows = af.KATALOG.map((fam) => {
+    const sizes = fam.variants
+      .map((v) => [v.label, (v.specs.find(([k]) => k === 'Ukuran') || [])[1]])
+      .filter(([, size]) => size)
+      .map(([label, size]) => (label && !size.startsWith(label) ? `${label}: ${size}` : size));
+    const mulai = af.mulaiDari(fam);
+    return `<tr><th><a href="/produk-standar/#${fam.slug}">${esc(fam.name)}</a></th><td>${sizes.map((s) => `<span>${esc(s)}</span>`).join('') || '–'}</td><td>${mulai ? `${rupiah(mulai.harga)}/${mulai.satuan}` : 'Tanya harga'}</td></tr>`;
+  });
+  return `<table class="katalog">\n<thead><tr><th>Jenis</th><th>Ukuran</th><th>Harga mulai</th></tr></thead>\n<tbody>\n${rows.join('\n')}\n</tbody>\n</table>`;
+}
+
+function blogDocument({ canonical, title, description, ogImage, jsonLd, body, fontHead }) {
+  const url = SITE.domain + canonical;
+  return `<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${url}">
+<meta name="theme-color" content="${SITE.themeColor}">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<meta property="og:type" content="${canonical === '/blog/' ? 'website' : 'article'}">
+<meta property="og:site_name" content="${SITE.brand}">
+<meta property="og:locale" content="${SITE.locale}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE.domain + ogImage}">
+<meta name="twitter:card" content="summary_large_image">
+${jsonLd.map(ldScript).join('\n')}
+${fontHead}
+${GTAG_HEAD}
+<style>${BLOG_CSS}</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/"><img src="/raporsekolah/img/logo.webp" width="420" height="94" alt="Agatha Felix Stationery, ke Beranda"></a><nav><a href="/produk-standar/">Katalog</a><a href="/raporsekolah/">Rapor</a><a href="/blog/">Blog</a></nav></div></header>
+<main><div class="wrap">
+${body}
+</div></main>
+<footer><div class="wrap">Agatha Felix Stationery · Pabrik map plastik di Bekasi Timur · WhatsApp <a href="https://wa.me/${SITE.whatsapp}" data-wa="kontak-footer" target="_blank" rel="noopener noreferrer">0822-1947-2613</a> · <a href="/">Beranda</a> · <a href="/kebijakan-privasi/">Kebijakan Privasi</a></div></footer>
+</body></html>
+`;
+}
+
+async function buildBlog({ standarWindow, fontHead }) {
+  const breadcrumb = (items) => ({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.domain + item })),
+  });
+  const org = { '@id': SITE.domain + '/#organization' };
+  const seen = new Set();
+  const cards = [];
+  for (const post of POSTS) {
+    if (seen.has(post.slug)) throw new Error('Duplicate blog slug ' + post.slug);
+    seen.add(post.slug);
+    const canonical = `/blog/${post.slug}/`;
+    const images = [];
+    const pending = [];
+    const ctx = {
+      img: (base, alt) => { pending.push([base, alt]); return `<!--AF_IMG:${pending.length - 1}-->`; },
+      katalogTable: () => katalogTable(standarWindow),
+      wa: (text, label) => `<p><a class="wa" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}" data-wa="artikel" target="_blank" rel="noopener noreferrer">${esc(label)}</a></p>`,
+    };
+    let html = post.body(ctx);
+    for (const [i, [base, alt]] of pending.entries()) {
+      const { img, url } = await blogImage(base, alt);
+      images.push(SITE.domain + url);
+      html = html.replace(`<!--AF_IMG:${i}-->`, `<figure>${img}<figcaption>${esc(alt)}</figcaption></figure>`);
+    }
+    const cover = await blogImage(post.image, post.imageAlt, { cover: true });
+    const tanggal = post.updated !== post.published
+      ? `Diterbitkan ${fmtTanggal(post.published)} · diperbarui ${fmtTanggal(post.updated)}`
+      : `Diterbitkan ${fmtTanggal(post.published)}`;
+    const body = `<p class="crumb"><a href="/">Beranda</a> › <a href="/blog/">Blog</a></p>
+<article>
+<h1>${esc(post.h1)}</h1>
+<p class="meta">Oleh tim pabrik ${SITE.legalName} · <time datetime="${post.published}">${tanggal}</time></p>
+${html}
+</article>`;
+    const jsonLd = [
+      { '@context': 'https://schema.org', ...organizationSchema() },
+      {
+        '@context': 'https://schema.org', '@type': 'BlogPosting',
+        headline: post.h1, description: post.description,
+        image: [SITE.domain + cover.url, ...images.filter((u) => u !== SITE.domain + cover.url)],
+        datePublished: post.published + 'T08:00:00+07:00', dateModified: post.updated + 'T08:00:00+07:00',
+        author: { '@type': 'Organization', name: SITE.legalName, url: SITE.domain + '/' },
+        publisher: org, mainEntityOfPage: SITE.domain + canonical, inLanguage: 'id-ID',
+      },
+      breadcrumb([['Beranda', '/'], ['Blog', '/blog/'], [post.h1, canonical]]),
+    ];
+    const out = path.join(DIST, 'blog', post.slug, 'index.html');
+    await fs.mkdir(path.dirname(out), { recursive: true });
+    await fs.writeFile(out, blogDocument({ canonical, title: post.title, description: post.description, ogImage: cover.url, jsonLd, body, fontHead }));
+    const thumb = await blogImage(post.image, post.imageAlt);
+    cards.push({ post, canonical, thumb });
+  }
+  cards.sort((a, b) => b.post.published.localeCompare(a.post.published));
+  const list = cards.map(({ post, canonical, thumb }) =>
+    `<a class="post" href="${canonical}">${thumb.img}<div><h2>${esc(post.h1)}</h2><p>${esc(post.description)}</p><p class="meta">${fmtTanggal(post.published)}</p></div></a>`).join('\n');
+  const indexBody = `<p class="crumb"><a href="/">Beranda</a> › Blog</p>
+<h1>Blog &amp; Panduan Map Plastik</h1>
+<p class="lead">Panduan memilih map plastik, contoh sampul raport, dan tips memesan map custom, ditulis langsung oleh tim pabrik Agatha Felix di Bekasi Timur.</p>
+<div class="posts">
+${list}
+</div>`;
+  await fs.writeFile(path.join(DIST, 'blog', 'index.html'), blogDocument({
+    canonical: '/blog/', title: 'Blog & Panduan Map Plastik | Agatha Felix',
+    description: 'Panduan memilih map plastik, contoh sampul raport SD, SMP, SMA, dan tips memesan map custom langsung dari pabrik Agatha Felix di Bekasi.',
+    ogImage: cards[0].thumb.url, fontHead, body: indexBody,
+    jsonLd: [
+      { '@context': 'https://schema.org', ...organizationSchema() },
+      {
+        '@context': 'https://schema.org', '@type': 'Blog', name: 'Blog Agatha Felix', url: SITE.domain + '/blog/',
+        publisher: org, inLanguage: 'id-ID',
+        blogPost: cards.map(({ post, canonical }) => ({ '@type': 'BlogPosting', headline: post.h1, url: SITE.domain + canonical, datePublished: post.published + 'T08:00:00+07:00' })),
+      },
+      breadcrumb([['Beranda', '/'], ['Blog', '/blog/']]),
+    ],
+  }));
+  // [canonical, lastmod] for the sitemap.
+  return [
+    ['/blog/', cards.map((c) => c.post.updated).sort().pop()],
+    ...cards.map(({ post, canonical }) => [canonical, post.updated]),
+  ];
+}
+
+// ---------------------------------------------------------------------------
 //  Build
 // ---------------------------------------------------------------------------
 // Wipe dist/ contents but KEEP the .git folder, so dist/ can stay a persistent
@@ -553,11 +759,13 @@ async function build() {
   const ogDim = await imageSize(path.join(DIST, SITE.ogImage.replace(/^\//, '')));
   const mediaManifest = await testimoniManifest();
   const css = await siteCss();
+  let standarWindow = null;
   for (const page of PAGES) {
     const key = page.canonical === '/' ? 'index' : page.canonical.replace(/\//g, '');
     const glue = await transpileSource(page.glue);
     await fs.writeFile(path.join(DIST, 'js', `page-${key}.js`), glue);
     const rendered = prerender({ bundle, sections: page.sections.map((name) => sections[name]), glue, media: mediaManifest });
+    if (page.canonical === '/produk-standar/') standarWindow = rendered.window;
     const outPath = path.join(DIST, page.out);
     await fs.mkdir(path.dirname(outPath), { recursive: true });
     await fs.writeFile(outPath, pageHtml(page, ogDim, mediaManifest, rendered, css));
@@ -570,6 +778,9 @@ async function build() {
     const index = path.join(dir, 'index.html');
     if (await exists(index)) pruned += await pruneEmptyMediaSlots(index, dir);
   }
+
+  // 5c. Blog articles and their index.
+  const blogUrls = await buildBlog({ standarWindow, fontHead });
 
   // 6. SEO + host files
   // Content-Signal (contentsignals.org) tells crawlers how the content may be
@@ -584,10 +795,12 @@ async function build() {
     ...PAGES.map((p) => [p.canonical, p.sections.map((name) => path.join(KIT, `${name}.jsx`))]),
     ...STATIC_PAGES.filter((p) => p.inSitemap).map((p) => [p.canonical, [path.join(SRC, 'static', p.canonical.replace(/^\/|\/$/g, ''))]]),
   ];
-  const urls = sitemapPages.map(([canonical, sources]) => {
-    const lastmod = lastModified(sources);
-    return `  <url>\n    <loc>${SITE.domain}${canonical}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}  </url>`;
-  }).join('\n');
+  const entry = (canonical, lastmod) => `  <url>\n    <loc>${SITE.domain}${canonical}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}  </url>`;
+  // Blog URLs carry the article's own "updated" date, not the build's.
+  const urls = [
+    ...sitemapPages.map(([canonical, sources]) => entry(canonical, lastModified(sources))),
+    ...blogUrls.map(([canonical, lastmod]) => entry(canonical, lastmod)),
+  ].join('\n');
   await fs.writeFile(path.join(DIST, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 

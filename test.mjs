@@ -309,7 +309,7 @@ test('GA4 shares the Google loader and contact events never carry the WhatsApp m
 test('a WhatsApp click is a GA4 lead with its page type and button location; a zoomed photo names itself', () => {
   const ga4 = withAnalytics.googleAnalyticsId;
   const events = (live, name) => googleCalls(live.window).filter((e) => e[0] === 'event' && e[1] === name).map((e) => e[2]);
-  for (const [pathname, type] of [['/', 'beranda'], ['/produk-standar/', 'produk_standar'], ['/raporsekolah/', 'rapor_sekolah'], ['/kebijakan-privasi/', 'kebijakan_privasi']]) {
+  for (const [pathname, type] of [['/', 'beranda'], ['/produk-standar/', 'produk_standar'], ['/raporsekolah/', 'rapor_sekolah'], ['/kebijakan-privasi/', 'kebijakan_privasi'], ['/blog/jenis-map-plastik-dan-ukurannya/', 'blog']]) {
     const live = tracking('agatha-felix.com', pathname, {}, withAnalytics);
     live.click(wa, '_blank', { 'data-wa': 'bubble' });
     assert.deepEqual(events(live, 'generate_lead'), [{ send_to: ga4, method: 'whatsapp_klik', page_type: type, button_location: 'mengambang' }], pathname);
@@ -559,7 +559,8 @@ test('/clear-holder/ forwards to the clear holder in the catalogue; the sitemap 
   const sitemap = read('dist/sitemap.xml');
   assert.ok(!sitemap.includes('clear-holder'), 'a forwarding page stays out of the sitemap');
   const entries = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]+)<\/lastmod>\s*)?<\/url>/g)];
-  assert.equal(entries.length, 5);
+  // Five site pages, plus the blog index and its articles (checked in the blog test).
+  assert.equal(entries.filter(([, loc]) => !loc.includes('/blog/')).length, 5);
   for (const [, loc, lastmod] of entries) assert.match(lastmod || '', /^20\d\d-\d\d-\d\d$/, loc + ' has a lastmod');
 });
 test('client logos are square 240 px tiles, light, and all present', async () => {
@@ -814,6 +815,44 @@ test('built routes expose content, metadata, styles, and valid local assets in r
   // each URL now carries the day its own source last changed (see the /clear-holder/ test).
   assert.ok(!read('dist/sitemap.xml').includes('T00:00'), 'dates only, no build timestamp');
   assert.match(read('dist/raporsekolah/terima-kasih.html'), /noindex/);
+});
+test('the blog: each article and the index are indexable pages with article schema, real photos, tracking and a WhatsApp button', async () => {
+  const { POSTS } = await import('./project/blog/posts.mjs');
+  assert.ok(POSTS.length >= 2);
+  const sitemap = read('dist/sitemap.xml');
+  const standar = read('dist/produk-standar/index.html').replace(/<script[\s\S]*?<\/script>/g, '');
+  for (const file of ['blog/index.html', ...POSTS.map((p) => `blog/${p.slug}/index.html`)]) {
+    const html = read('dist/' + file);
+    const canonical = '/' + file.replace(/index\.html$/, '');
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, file);
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://agatha-felix\\.com${canonical.replace(/\//g, '\\/')}">`), file);
+    assert.ok(sitemap.includes(`<loc>https://agatha-felix.com${canonical}</loc>`), file + ' is not in the sitemap');
+    assert.equal((html.match(/src="\/js\/af-site.js"/g) || []).length, 1, file + ' lacks the shared tag');
+    assert.ok(html.includes('plus-jakarta-sans-latin.woff2'), file + ' lacks the self-hosted fonts');
+    assert.ok(!html.includes('<!-- AF_'), file + ' kept a build marker');
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    assert.ok(blocks.some((b) => b['@type'] === 'BreadcrumbList'), file);
+    for (const [, raw] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+      assert.ok(fs.existsSync(path.join('dist', decodeURIComponent(new URL(raw, 'https://x.test').pathname))), file + ' references missing ' + raw);
+    }
+    for (const [, set] of html.matchAll(/srcset="([^"]+)"/g)) {
+      for (const cand of set.split(',')) assert.ok(fs.existsSync(path.join('dist', cand.trim().split(' ')[0])), file + ' srcset ' + cand);
+    }
+    for (const img of html.match(/<img\b[^>]*>/g) || []) assert.match(img, /width="\d+" height="\d+"[^>]*alt="[^"]+"/, file + ': ' + img.slice(0, 80));
+    if (file === 'blog/index.html') continue;
+    const post = blocks.find((b) => b['@type'] === 'BlogPosting');
+    assert.ok(post, file + ' has no BlogPosting');
+    assert.match(post.datePublished, /^\d{4}-\d{2}-\d{2}T08:00:00\+07:00$/);
+    assert.equal(post.mainEntityOfPage, 'https://agatha-felix.com' + canonical);
+    for (const u of post.image) assert.ok(fs.existsSync(path.join('dist', new URL(u).pathname)), u);
+    const title = html.match(/<title>([^<]*)<\/title>/)[1].replace(/&amp;/g, '&');
+    assert.ok(title.length <= 65, `${file}: title is ${title.length} characters`);
+    assert.ok(html.match(/<meta name="description" content="([^"]*)"/)[1].length <= 155, file + ' description too long');
+    assert.match(html, /<a class="wa" href="https:\/\/wa\.me\/6282219472613\?text=[^"]+" data-wa="artikel"/, file);
+    // Any starting price an article shows is the one the product page shows.
+    for (const [, price] of html.matchAll(/<td>(Rp[\d.]+\/(?:pcs|lusin))<\/td>/g)) assert.ok(standar.includes('Mulai ' + price), file + ' quotes ' + price);
+  }
+  assert.ok(read('dist/index.html').includes('href="/blog/"'), 'the site footer does not link the blog');
 });
 test('robots.txt lets every crawler in, says AI may search, cite and train on the site, and names the sitemap', () => {
   const robots = read('dist/robots.txt');

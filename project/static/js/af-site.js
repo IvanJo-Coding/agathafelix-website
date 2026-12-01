@@ -298,6 +298,7 @@
     if (p.indexOf('/raporsekolah/terima-kasih') === 0) return 'terima_kasih';
     if (p.indexOf('/raporsekolah') === 0) return 'rapor_sekolah';
     if (p.indexOf('/kebijakan-privasi') === 0) return 'kebijakan_privasi';
+    if (p.indexOf('/blog') === 0) return 'blog';
     return 'lainnya';
   }
   // The photo a zoom's "Tanya harga model ini" link asks about: the photo's

@@ -334,6 +334,7 @@ function FooterV2() {
           <a href="produk-custom.html#simulator" style={link}>Simulator Rapor</a>
           <a href="index.html#cara-pesan" style={link}>Cara Pesan</a>
           <a href="index.html#faq" style={link}>FAQ</a>
+          <a href="/blog/" style={link}>Blog &amp; Panduan</a>
         </div>
         <div>
           <div style={head}>Hubungi Kami</div>
