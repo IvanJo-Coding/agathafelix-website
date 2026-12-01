@@ -43,6 +43,12 @@ const SIM_MODEL = [['jahit', 'Jahit'], ['press', 'Press']];
 const SIM_JUMLAH = [50, 100, 200, 300];
 const AI_PP = { 'abu-abu': 'abu', 'hijau-stabilo': 'hijau' };
 const NAMA_MAX = 60;
+// Below this cover/poly contrast the lettering is hard to read in the preview
+// (biru tua on dark covers, emas/silver on light blue). Emas on oranye (1.66)
+// stays above it: real foil catches the light.
+const KONTRAS_MIN = 1.5;
+// Starting design: navy cover with gold poly, the most common real rapor.
+const AWAL_SAMPUL = 6;
 
 // Inspirasi Desain AI styles: ids match TEMA in workers/ide-gila/src/index.js (test.mjs checks).
 const SIM_TEMA = [
@@ -86,15 +92,17 @@ const SIM_CSS_ID = 'af-simulator';
   @media (max-width: 680px) {
     .af-sim-stage.is-preview { position: sticky; top: 74px; z-index: 5; background: var(--af-yellow-tint);
       margin: 0 calc(-1 * var(--container-pad)); padding: 10px var(--container-pad) 12px; border-bottom: 2px solid var(--af-ink); }
-    .af-sim-stage.is-preview .af-sim-preview { height: 238px; align-items: flex-start; }
-    .af-sim-stage.is-preview .af-sim-book { transform: scale(.55) rotate(1.5deg) !important; transform-origin: top center; }
+    .af-sim-stage.is-preview .af-sim-preview { height: 270px; align-items: flex-start; }
+    .af-sim-stage.is-preview .af-sim-book { transform: scale(.64) rotate(1.5deg) !important; transform-origin: top center; }
+    /* Focus and scrollIntoView keep fields below the pinned stage, never under it. */
+    #simulator .af-sim-controls :is(button, input, a, label) { scroll-margin-top: 400px; scroll-margin-bottom: 24px; }
     .af-sim-controls { padding: 20px !important; gap: 18px !important; }
     body[data-sim-aktif] .af-fab { opacity: 0; visibility: hidden; }
   }
   .af-fab { transition: opacity .2s, visibility .2s; }
   .af-sim-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 28px; }
   .af-sim-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #fff; border: 2px solid var(--af-ink); border-radius: 999px; }
-  .af-sim-mode button { min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--af-ink); cursor: pointer;
+  .af-sim-mode button { min-height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--af-ink); cursor: pointer;
     font-family: var(--font-display); font-weight: 800; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
   .af-sim-mode button[aria-pressed="true"] { background: var(--af-ink); color: #fff; }
   .af-sim-chip { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--af-ink); background: #fff; color: var(--af-ink);
@@ -109,6 +117,7 @@ const SIM_CSS_ID = 'af-simulator';
   .af-sim-label { font-family: var(--font-display); font-weight: 800; font-size: .95rem; color: var(--text-heading); margin-bottom: 10px; }
   .af-sim-label small { color: var(--text-muted); font-weight: 700; font-size: inherit; }
   .af-sim-help { margin: -4px 0 10px; font-size: .8rem; line-height: 1.45; color: var(--text-body); }
+  .af-sim-link { border: 0; padding: 0; background: none; font: inherit; font-weight: 800; color: var(--af-purple-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 0; }
   .af-sim-warn { margin: 10px 0 0; font-size: .82rem; line-height: 1.45; color: var(--af-ink); background: var(--af-yellow-tint);
     border: 1.5px solid var(--af-ink); border-radius: 10px; padding: 8px 10px; }
   .af-sim-konfig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 10px 12px; border-radius: 12px;
@@ -153,7 +162,8 @@ const jenisOf = (id) => SIM_JENIS.find((j) => j.id === id) || SIM_JENIS[0];
 // written into the sheet), otherwise the simulator's. The lettering colour is
 // the poly colour, also named once: the sheet's "Warna poly logo" line when it
 // has one (again, a swatch picked here is written into the sheet).
-// desain: { sampul, tulisan, nama, jenis (SIM_JENIS id, default rapor), model, jumlah }.
+// desain: { sampul, tulisan, nama, jenis (SIM_JENIS id, default rapor), model, jumlah,
+//           konsep: { tema, link } of an Inspirasi Desain AI image the visitor made }.
 function pesanSimulator(desain, p, d) {
   const j = jenisOf(desain.jenis);
   const ch = j.id === 'clear-holder';
@@ -166,6 +176,7 @@ function pesanSimulator(desain, p, d) {
   if (!sampulSheet) lines.push('- Warna sampul' + (ch ? ' PP' : '') + ': ' + desain.sampul);
   if (!polySheet) lines.push('- Warna poly tulisan & logo: ' + desain.tulisan);
   if (desain.nama) lines.push('- Nama ' + (j.id === 'sertifikat' ? 'instansi' : 'sekolah') + ' di sampul: ' + desain.nama);
+  if (desain.konsep) lines.push('- Konsep AI yang saya suka (gaya ' + desain.konsep.tema.toLowerCase() + '): ' + desain.konsep.link);
   if (!p) {
     const apa = j.id === 'rapor' ? 'rapor' : j.label.toLowerCase();
     const jumlah = desain.jumlah ? 'Jumlah: ' + desain.jumlah + ' pcs' + (desain.jumlah >= 300 ? ' atau lebih' : '') : 'Jumlah: ... pcs (minimal 50 pcs per warna)';
@@ -181,11 +192,12 @@ function pesanSimulator(desain, p, d) {
 
 // The message for an AI concept: only ids picked from our lists, never typed
 // text, plus the concept's own link (it holds nothing but those ids).
-function pesanIde({ jenis, model, sampul, tulisan, tema, gambar }) {
+function pesanIde({ jenis, model, sampul, tulisan, tema, gambar, jumlah }) {
   const j = jenisOf(jenis);
   return ['Halo Agatha Felix! Saya tertarik dengan konsep dari Inspirasi Desain AI di website:',
     '- Produk: ' + j.label + (model ? ' (' + model + ')' : ''),
     '- Warna sampul: ' + sampul, '- Warna poly: ' + tulisan, '- Gaya hiasan: ' + tema,
+    ...(jumlah ? ['- Perkiraan jumlah: ' + jumlah + ' pcs' + (jumlah >= 300 ? ' atau lebih' : '')] : []),
     ...(gambar ? ['', 'Gambar konsep: ' + gambar] : []),
     '', 'Mohon dibantu desain final dan penawarannya.'].join('\n');
 }
@@ -198,7 +210,7 @@ function ideUrl(base, q) {
   return base.replace(/\/$/, '') + '/ide?' + params;
 }
 
-function InspirasiAI({ base, jenis, model, modelLabel, warnaAi, polyId, sampul, tulisan }) {
+function InspirasiAI({ base, jenis, model, modelLabel, warnaAi, polyId, sampul, tulisan, jumlah, onKonsep }) {
   const { Button } = DS2s;
   const [tema, setTema] = React.useState('klasik');
   const [v, setV] = React.useState(1);
@@ -226,6 +238,7 @@ function InspirasiAI({ base, jenis, model, modelLabel, warnaAi, polyId, sampul, 
       // names the style shown even after another style chip is tapped.
       setState({ status: 'done', src: lastUrl.current, blob, link: url, temaLabel, sampul, tulisan, modelLabel: isCh ? '' : modelLabel,
         alt: 'Konsep AI ' + j.label.toLowerCase() + ' warna ' + sampul.toLowerCase() + ', gaya ' + temaLabel.toLowerCase() });
+      if (onKonsep) onKonsep({ tema: temaLabel, link: url });
     } catch (err) {
       setState({ status: 'error', message: err && err.message && !/fetch/i.test(err.message) ? err.message : 'Tidak tersambung ke layanan AI. Periksa koneksi, lalu coba lagi.' });
     }
@@ -242,7 +255,7 @@ function InspirasiAI({ base, jenis, model, modelLabel, warnaAi, polyId, sampul, 
 
   const dibuat = state.status === 'done' ? state : null;
   const pesan = pesanIde({ jenis, model: dibuat ? dibuat.modelLabel : isCh ? '' : modelLabel, sampul: dibuat ? dibuat.sampul : sampul,
-    tulisan: dibuat ? dibuat.tulisan : tulisan, tema: dibuat ? dibuat.temaLabel : temaLabel, gambar: dibuat ? dibuat.link : '' });
+    tulisan: dibuat ? dibuat.tulisan : tulisan, tema: dibuat ? dibuat.temaLabel : temaLabel, gambar: dibuat ? dibuat.link : '', jumlah });
   return (
     <div className="af-ide" aria-labelledby="af-ide-judul">
       <div style={{ display: 'grid', gap: 6 }}>
@@ -291,10 +304,12 @@ function SimulatorRapor({ order }) {
   const [jenis, setJenis] = React.useState('rapor');
   const [model, setModel] = React.useState('jahit');
   const [mode, setMode] = React.useState('pratinjau');
-  const [color, setColor] = React.useState(0);
+  const [color, setColor] = React.useState(AWAL_SAMPUL);
   const [accent, setAccent] = React.useState(0);
   const [pp, setPp] = React.useState('biru');
   const [jumlah, setJumlah] = React.useState(null);
+  // The latest Inspirasi Desain AI concept, sent with the main button as well.
+  const [konsep, setKonsep] = React.useState(null);
   // Empty by default: a prefilled sample name used to travel into real enquiries.
   const [nama, setNama] = React.useState('');
   const [logo, setLogo] = React.useState(null);
@@ -361,7 +376,9 @@ function SimulatorRapor({ order }) {
   const sampulNama = isCh ? ppOp.label : SIM_COLORS[shown][0];
   const coverHex = isCh ? (ppOp.hex || '#F4F6F8') : base;
   // Lettering a buyer could not read on the cover they picked.
-  const kurangTerbaca = /^#[0-9A-F]{6}$/i.test(accentColor) && kontras(coverHex, accentColor) < 1.8;
+  const kurangTerbaca = /^#[0-9A-F]{6}$/i.test(accentColor) && kontras(coverHex, accentColor) < KONTRAS_MIN;
+  // Advice that works: the other poly colours readable on this cover.
+  const polyCocok = SIM_POLY.filter(([, hex], i) => i !== tulisanIdx && kontras(coverHex, hex) >= KONTRAS_MIN);
 
   // simulator_start, once: the first change to the design.
   function mulai() {
@@ -394,7 +411,7 @@ function SimulatorRapor({ order }) {
     reader.readAsDataURL(f);
   };
 
-  const pesanWA = pesanSimulator({ sampul: sampulNama, tulisan, nama: nama.trim(), jenis, model: isCh ? '' : modelLabel, jumlah }, dari, draft);
+  const pesanWA = pesanSimulator({ sampul: sampulNama, tulisan, nama: nama.trim(), jenis, model: isCh ? '' : modelLabel, jumlah, konsep }, dari, draft);
   const kisaran = !isCh && (jenis === 'rapor' || jenis === 'ijazah') ? C.CUSTOM_PRODUK.find((x) => x.slug === 'map-jahit').kisaran100 : null;
 
   const centang = (dark) => (
@@ -462,7 +479,9 @@ function SimulatorRapor({ order }) {
                 ))}
               </div>
               {kurangTerbaca ? (
-                <p className="af-sim-warn" role="status">Poly {tulisan.toLowerCase()} kurang terlihat di sampul {sampulNama.toLowerCase()}. Coba Emas atau Silver.</p>
+                <p className="af-sim-warn" role="status">Poly {tulisan.toLowerCase()} kurang terlihat di sampul {sampulNama.toLowerCase()}. {polyCocok.length
+                    ? <>Coba {polyCocok.map(([label, , id], k) => <React.Fragment key={id}>{k ? ' atau ' : ''}<button type="button" className="af-sim-link" onClick={() => pilihTulisan(SIM_POLY.findIndex((x) => x[2] === id))}>{label}</button></React.Fragment>)}.</>
+                    : 'Coba sampul yang lebih gelap, seperti Navy atau Maroon.'}</p>
               ) : null}
             </div>
             <div>
@@ -513,6 +532,7 @@ function SimulatorRapor({ order }) {
             <Button color="wa" size="lg" data-wa="simulator" {...window.waPribadi(pesanWA)} target="_blank" rel="noopener noreferrer">
               <window.WaGlyph2 /> Pesan Desain Ini via WA
             </Button>
+            {konsep ? <p className="af-sim-hint" style={{ marginTop: -10 }}>Konsep AI gaya {konsep.tema.toLowerCase()} ikut terkirim sebagai link.</p> : null}
             {logo ? <p className="af-sim-hint" style={{ marginTop: -10 }}>Setelah chat terbuka, lampirkan logo Anda supaya kami buatkan mockup-nya.</p> : null}
           </div>
 
@@ -571,13 +591,13 @@ function SimulatorRapor({ order }) {
                     </div>
                   ) : null}
                   <div style={{ width: 130, height: 2, background: foil || accentColor, opacity: .8 }}></div>
-                  <div style={huruf({ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: panjang ? 13 : 17, textAlign: 'center', lineHeight: 1.3, minHeight: 44, overflowWrap: 'anywhere' })}>{nama || (jenis === 'sertifikat' ? 'Nama Instansimu' : 'Nama Sekolahmu')}</div>
+                  <div style={huruf({ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: panjang ? 15 : 20, textAlign: 'center', lineHeight: 1.3, minHeight: 44, overflowWrap: 'anywhere' })}>{nama || (jenis === 'sertifikat' ? 'Nama Instansimu' : 'Nama Sekolahmu')}</div>
                 </div>
               </div>
             </div>
             {window.AF_IDE && mode === 'ai' ? (
               <InspirasiAI base={window.AF_IDE} jenis={jenis} model={modelShown} modelLabel={modelLabel} sampul={sampulNama} tulisan={tulisan}
-                warnaAi={isCh ? (AI_PP[ppOp.id] || ppOp.id) : SIM_COLOR_AI[shown]} polyId={polyId || 'emas'} />
+                warnaAi={isCh ? (AI_PP[ppOp.id] || ppOp.id) : SIM_COLOR_AI[shown]} polyId={polyId || 'emas'} jumlah={dari ? null : jumlah} onKonsep={setKonsep} />
             ) : null}
           </div>
         </div>
@@ -587,4 +607,4 @@ function SimulatorRapor({ order }) {
   );
 }
 
-Object.assign(window, { SimulatorRapor, AfSimulator: { pesanSimulator, pesanIde, ideUrl, kontras, SIM_TEMA, SIM_COLOR_AI, SIM_JENIS } });
+Object.assign(window, { SimulatorRapor, AfSimulator: { pesanSimulator, pesanIde, ideUrl, kontras, KONTRAS_MIN, SIM_TEMA, SIM_COLOR_AI, SIM_JENIS } });

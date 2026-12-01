@@ -905,6 +905,17 @@ test('Ide Gila worker: only known ids reach the model, never typed text, and a r
   // Lettering that would vanish on its cover is flagged: biru tua poly on navy, not emas.
   assert.ok(sim.kontras('#1F2F57', '#1F3A6E') < 1.8);
   assert.ok(sim.kontras('#1F2F57', '#D4A93C') >= 1.8);
+  // Review 2026-12-01: the warning fired on the default (emas on oranye) and looped
+  // ("Coba Emas" while Emas was picked). Emas on oranye passes; its advice is computed.
+  assert.ok(sim.kontras('#E8542D', '#D4A93C') >= sim.KONTRAS_MIN, 'gold on orange is not flagged');
+  assert.ok(sim.kontras('#38AEE8', '#D4A93C') < sim.KONTRAS_MIN && sim.kontras('#38AEE8', '#C3C7CC') < sim.KONTRAS_MIN, 'light blue flags gold and silver');
+  const simSrc2 = read('project/ui_kits/website_v2/Simulator.jsx');
+  assert.ok(!/Coba Emas atau Silver/.test(simSrc2), 'no fixed advice');
+  assert.ok(simSrc2.includes('const polyCocok = SIM_POLY.filter('), 'computed advice');
+  // One payload: a concept the visitor made rides along with the main button too.
+  const withKonsep = sim.pesanSimulator({ sampul: 'Navy', tulisan: 'Emas', nama: '', jenis: 'rapor', model: 'Jahit', jumlah: 100, konsep: { tema: 'Batik', link: 'https://ide.agatha-felix.com/ide?produk=rapor&v=1' } });
+  assert.ok(withKonsep.includes('- Konsep AI yang saya suka (gaya batik): https://ide.agatha-felix.com/ide?produk=rapor&v=1'), 'the concept link rides along');
+  assert.ok(sim.pesanIde({ jenis: 'rapor', model: 'Jahit', sampul: 'Navy', tulisan: 'Emas', tema: 'Batik', jumlah: 100 }).includes('- Perkiraan jumlah: 100 pcs'));
   // Every product type sends its own line, and clear holder names the PP colour.
   const ij = sim.pesanSimulator({ sampul: 'Navy', tulisan: 'Emas', nama: '', jenis: 'ijazah', model: 'Press' });
   assert.match(ij, /^Halo Agatha Felix! Saya mau pesan map ijazah custom sesuai simulator:\n- Model: Press\n- Warna sampul: Navy\n/);
