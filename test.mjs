@@ -107,10 +107,11 @@ test('WhatsApp clicks are measured once; ordinary and lookalike links are ignore
   assert.equal(result.window.dataLayer[0][1], 'conversion');
   assert.equal(result.window.dataLayer[0][2].send_to, config.waConversionLabel);
 });
-test('Clarity starts after load, cookieless, only in production and never on the thank-you page', () => {
+test('Clarity starts after load with analytics cookies (opt-out), only in production and never on the thank-you page', () => {
   const live = tracking('agatha-felix.com', '/', {}, withClarity);
   assert.equal(live.scripts.length, 0, 'nothing loads before the page has loaded');
-  assert.deepEqual(clarityCalls(live.window)[0], ['consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }]);
+  // No choice yet: analytics granted so a visit stays one session; ads never.
+  assert.deepEqual(clarityCalls(live.window)[0], ['consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' }]);
   assert.equal(live.loads.length, 1);
   assert.equal(live.bars.length, 0, 'the consent bar waits for the page too');
   live.loads[0]();
@@ -130,14 +131,14 @@ const consentClick = (live, value) => live.listeners[0]({ target: { closest: (se
   ? { getAttribute: (name) => (name === 'data-af-consent' ? value : null) } : null) }, preventDefault() {} });
 // The visitor scrolls (after the page has loaded).
 const scroll = (live) => { for (const fn of live.windowListeners.scroll || []) fn(); };
-test('Clarity consent: a bar until the visitor chooses; only "Izinkan" lets Clarity set its analytics cookies', () => {
+test('Clarity consent: a bar until the visitor chooses; "Tolak" turns the Clarity analytics cookies off', () => {
   const live = tracking('agatha-felix.com', '/produk-custom/', {}, withClarity);
   live.loads[0]();
   assert.equal(live.bars.length, 0, 'the first screen stays clear');
   scroll(live);
   assert.equal(live.bars.length, 1, 'a first visit shows the bar once the visitor scrolls');
   assert.equal(live.bars[0].id, 'af-consent');
-  assert.match(live.bars[0].innerHTML, /data-af-consent="granted">Izinkan<[\s\S]*data-af-consent="denied">Tidak</);
+  assert.match(live.bars[0].innerHTML, /data-af-consent="granted">Oke<[\s\S]*data-af-consent="denied">Tolak</);
   assert.match(live.bars[0].innerHTML, /href="\/kebijakan-privasi\/#izin-clarity"/);
   assert.ok(!/position:fixed;[^}]*(top|inset):/.test(live.bars[0].innerHTML), 'a bottom bar, never a full-screen pop-up');
   // Text and buttons share one row (156px tall at 360px before), and the bar steps aside while a field has the keyboard.
@@ -161,23 +162,23 @@ test('Clarity consent: a bar until the visitor chooses; only "Izinkan" lets Clar
   const refused = tracking('agatha-felix.com', '/', {}, withClarity, 'denied');
   refused.loads[0]();
   scroll(refused);
-  assert.equal(refused.bars.length, 0, '"Tidak" is remembered too');
+  assert.equal(refused.bars.length, 0, '"Tolak" is remembered too');
   assert.deepEqual(clarityCalls(refused.window)[0], ['consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }]);
   // An element with id="clarity" is window.clarity in a browser; the queue must still be made.
   const named = tracking('agatha-felix.com', '/kebijakan-privasi/', { clarity: { tagName: 'H2' } }, withClarity);
-  assert.deepEqual(clarityCalls(named.window)[0], ['consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }]);
-  // Storage blocked: no choice can be kept, so Clarity stays cookieless.
+  assert.deepEqual(clarityCalls(named.window)[0], ['consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' }]);
+  // Storage blocked: no choice can be kept, but a Tolak still holds for this page.
   const blocked = tracking('agatha-felix.com', '/', {}, withClarity);
   blocked.context.localStorage = { getItem() { throw Error('blocked'); }, setItem() { throw Error('blocked'); } };
-  consentClick(blocked, 'granted');
-  assert.deepEqual(clarityCalls(blocked.window).at(-1), ['consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' }], 'this page still follows the choice');
+  consentClick(blocked, 'denied');
+  assert.deepEqual(clarityCalls(blocked.window).at(-1), ['consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }], 'this page still follows the choice');
 });
 test('the privacy page offers the Clarity choice and the bar explains it', () => {
   const html = read('dist/kebijakan-privasi/index.html');
-  assert.match(html, /<h2 id="izin-clarity">Izin cookie Microsoft Clarity<\/h2>/);
+  assert.match(html, /<h2 id="izin-clarity">Cookie Microsoft Clarity<\/h2>/);
   assert.match(html, /data-af-consent-status/);
   assert.match(html, /<button type="button" data-af-consent="granted"[^>]*>Izinkan<\/button><button type="button" data-af-consent="denied"[^>]*>Tolak<\/button>/);
-  assert.match(html, /<h3>Microsoft Clarity<\/h3>[\s\S]*?Cookie hanya dengan izin Anda/);
+  assert.match(html, /<h3>Microsoft Clarity<\/h3>[\s\S]*?Cookie analitik, bisa Anda tolak/);
   assert.ok(!html.includes('Tanpa cookie</span>'), 'Clarity is no longer described as always cookieless');
   assert.match(read('dist/raporsekolah/index.html'), /id="privasi"[\s\S]*Clarity hanya memakai cookie bila Anda mengizinkannya/);
   // Browsers expose an element's id as a window property, and Clarity's own loader reads window.clarity.
