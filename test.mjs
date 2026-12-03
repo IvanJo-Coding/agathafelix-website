@@ -551,6 +551,20 @@ test('map ijazah has its own #ijazah section with real ijazah photos and its own
   assert.match(more, /href="\/produk-custom\/"><img /);
   for (const [, src] of more.matchAll(/src="([^"]+)"/g)) assert.ok(fs.existsSync(path.join('dist', src)), src);
 });
+test('old .html addresses forward to their clean URL (Search Console duplicates)', () => {
+  for (const [file, to] of [['produk-standar.html', '/produk-standar/'], ['produk-custom.html', '/produk-custom/']]) {
+    const stub = read(path.join('dist', file));
+    assert.ok(stub.includes(`<link rel="canonical" href="https://agatha-felix.com${to}">`), file);
+    assert.ok(stub.includes(`window.location.replace('${to}' + window.location.search + window.location.hash)`), file);
+    assert.ok(stub.includes(`<meta http-equiv="refresh" content="0; url=https://agatha-felix.com${to}">`), file);
+  }
+  // /index.html is the home page file itself, so it moves itself to / (and only there).
+  const home = read('dist/index.html');
+  const redirect = "if (location.pathname === '/index.html') location.replace('/' + location.search + location.hash);";
+  assert.ok(home.indexOf(redirect) > 0 && home.indexOf(redirect) < home.indexOf('<title>'), 'before anything renders');
+  assert.ok(!read('dist/produk-standar/index.html').includes(redirect));
+  assert.ok(!read('dist/sitemap.xml').includes('.html<'), 'no .html address in the sitemap');
+});
 test('/clear-holder/ forwards to the clear holder in the catalogue; the sitemap dates each page by its own source', () => {
   const stub = read('dist/clear-holder/index.html');
   assert.match(stub, /<link rel="canonical" href="https:\/\/agatha-felix\.com\/produk-standar\/">/);

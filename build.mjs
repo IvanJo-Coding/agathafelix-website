@@ -404,7 +404,13 @@ function pageHtml(page, ogDim, mediaManifest, rendered, css) {
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="format-detection" content="telephone=no"/>
+<meta name="format-detection" content="telephone=no"/>${page.canonical === '/' ? `
+<script>
+// GitHub Pages serves this same file at /index.html and cannot answer with a
+// 301 (the Cloudflare proxy is off). Search Console listed /index.html beside /,
+// so that address moves to /, keeping ad parameters and the section.
+if (location.pathname === '/index.html') location.replace('/' + location.search + location.hash);
+</script>` : ''}
 <title>${page.title}</title>
 <meta name="description" content="${esc(page.description)}"/>
 <link rel="canonical" href="${url}"/>
