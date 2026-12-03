@@ -157,12 +157,13 @@
   // WhatsApp link carries the visitor's message, and waits for the load event
   // so it never competes with the first paint.
   //
-  // Consent (Clarity Consent API v2): the project keeps Cookies OFF, which is
-  // Microsoft's consent mode, so without a "granted" signal Clarity sets no
-  // cookie and every page view is its own session. A visitor who taps Izinkan
-  // in the bar below, or on /kebijakan-privasi/, grants analytics storage only:
-  // Clarity's first-party cookies then join their pages into one session. Ads
-  // storage stays denied. The choice lives in this browser's localStorage.
+  // Consent (Clarity Consent API v2). Until 3 Dec 2026 Clarity waited for an
+  // "Izinkan" tap, so most visits ran cookieless and every page view became its
+  // own session (Clarity's own diagnosis). The owner chose opt-out instead:
+  // analytics storage is granted unless the visitor taps Tolak in the bar below
+  // or on /kebijakan-privasi/, which makes Clarity delete its cookies. Clarity's
+  // first-party cookies join a visitor's pages into one session. Ads storage
+  // always stays denied. The choice lives in this browser's localStorage.
   var CONSENT_KEY = 'af-clarity-consent';
   var useClarity = production && !!config.clarityId && !thankYou;
   var bar = null;
@@ -187,7 +188,7 @@
   // The privacy page shows the current choice next to its buttons.
   function showChoice() {
     var value = readConsent();
-    var text = value === 'granted' ? 'Diizinkan' : value === 'denied' ? 'Ditolak (tanpa cookie)' : 'Belum dipilih (tanpa cookie)';
+    var text = value === 'granted' ? 'Diizinkan' : value === 'denied' ? 'Ditolak (tanpa cookie)' : 'Aktif (belum dipilih)';
     document.querySelectorAll('[data-af-consent-status]').forEach(function (el) { el.textContent = text; });
     document.querySelectorAll('button[data-af-consent]').forEach(function (el) {
       el.setAttribute('aria-pressed', String(el.getAttribute('data-af-consent') === value));
@@ -216,16 +217,16 @@
     bar = document.createElement('div');
     bar.id = 'af-consent';
     bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', 'Izin cookie Microsoft Clarity');
-    bar.innerHTML = '<style>' + BAR_CSS + '</style><p>Izinkan cookie analisis Microsoft Clarity? ' +
+    bar.setAttribute('aria-label', 'Cookie Microsoft Clarity');
+    bar.innerHTML = '<style>' + BAR_CSS + '</style><p>Kami memakai cookie analisis Microsoft Clarity. ' +
       '<a href="/kebijakan-privasi/#izin-clarity">Detail</a></p>' +
-      '<div><button type="button" data-af-consent="granted">Izinkan</button><button type="button" data-af-consent="denied">Tidak</button></div>';
+      '<div><button type="button" data-af-consent="granted">Oke</button><button type="button" data-af-consent="denied">Tolak</button></div>';
     document.body.appendChild(bar);
   }
   if (useClarity) {
     // typeof, not ||: an element with id="clarity" is also window.clarity.
     if (typeof window.clarity !== 'function') window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-    sendConsent(readConsent() === 'granted');
+    sendConsent(readConsent() !== 'denied');
     later.push(function () {
       var clarity = document.createElement('script');
       clarity.async = true;

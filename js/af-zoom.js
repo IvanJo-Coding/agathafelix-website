@@ -6,8 +6,10 @@
 // it, and focus returns to the photo that opened it. Triggers carry
 // role="button" and tabindex="0" in the markup, so Enter and Space open them.
 // Under each photo, "Tanya harga model ini" opens WhatsApp with a message that
-// names that photo; af-site.js counts the click as klik_whatsapp (data-wa="zoom")
-// with the photo as item_name (data-item). The name is the photo's alt text
+// names that photo. This file sends no events itself: af-site.js listens for every
+// WhatsApp link click and sends klik_whatsapp, generate_lead (method whatsapp_klik,
+// button_location foto_zoom) and the Ads conversion, with the photo as item_name
+// (data-item); test.mjs checks it. The name is the photo's alt text
 // from our own markup, never anything a visitor typed.
 (function () {
   if (window.AFZoom || typeof HTMLDialogElement === 'undefined') return;

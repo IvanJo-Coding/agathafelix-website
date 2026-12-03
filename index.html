@@ -4,6 +4,12 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="format-detection" content="telephone=no"/>
+<script>
+// GitHub Pages serves this same file at /index.html and cannot answer with a
+// 301 (the Cloudflare proxy is off). Search Console listed /index.html beside /,
+// so that address moves to /, keeping ad parameters and the section.
+if (location.pathname === '/index.html') location.replace('/' + location.search + location.hash);
+</script>
 <title>Pabrik Map Plastik di Bekasi — Grosir & Custom | Agatha Felix</title>
 <meta name="description" content="Pabrik map plastik di Bekasi Timur: clear holder, map kancing, business file grosir, plus map custom logo &amp; sampul raport sekolah. Bukan reseller."/>
 <link rel="canonical" href="https://agatha-felix.com/"/>
