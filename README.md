@@ -182,7 +182,12 @@ fails if any of them, or the logo, would be uploaded.
 **Load order (mobile speed).** The Google tag and Clarity start after the
 `load` event, once a frame is painted and the browser is idle, or at the first
 tap or key press, whichever comes first; a WhatsApp click loads the Google tag
-at once, and anything sent earlier waits in `dataLayer`. The thank-you page
+at once, and anything sent earlier waits in `dataLayer`. If the load event
+is later than 2.5 s after `af-site.js` runs (a slow phone still fetching
+images), they start then anyway, so a visitor who leaves early is still
+counted. On 5 Dec 2026 GA4 had 149 paid sessions for about 200 valid website
+ad clicks; the Shopee campaign's clicks land on shopee.co.id and never reach
+GA4, so compare GA4 with the website campaign only. The thank-you page
 still loads it immediately (its page view is the form conversion). The React
 pages start their hydration scripts after the first paint, in order, from one
 inline loader (`afterPaintScripts` in `build.mjs`). In the mobile lab
@@ -223,8 +228,9 @@ conversion.
 **Photo zoom.** `project/static/js/af-zoom.js` opens any `[data-zoom]` photo in
 a `<dialog>`, fetching the large file only then; `[data-zoom-group]` adds
 prev/next, arrow keys and swipes. Escape stays inside it, so a product sheet
-underneath stays open. Product sheet photos, the portfolio and the landing
-page photos use it; the simulator preview never does. On the React pages it
+underneath stays open. Product sheet photos, the portfolio, the homepage
+factory photos and the landing page photos use it; `data-zoom-ask="off"`
+(the factory photos) hides the "Tanya harga model ini" button; the simulator preview never does. On the React pages it
 starts with the hydration scripts but runs on its own as soon as it arrives
 (`afterPaintScripts(scripts, alone)` in `build.mjs`), so a photo tapped
 before React is up still opens. The React pages and `/raporsekolah/` carry

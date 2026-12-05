@@ -135,11 +135,12 @@ function FactoryBand() {
           </p>
           <Button color="wa" data-wa="kapasitas" size="lg" href={window.waLink('Halo Agatha Felix! Saya mau bertanya tentang kapasitas produksi map / rapor custom.')} target="_blank" rel="noopener noreferrer"><window.WaGlyph2 /> Tanya Kapasitas Produksi</Button>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14 }}>
+        <div data-zoom-group style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14 }}>
           {FACTORY.map((f, i) => (
             <figure key={f.cap} style={{ margin: 0, transform: `rotate(${(i - 1) * 1.5}deg)` }}>
               <div style={{ border: '2px solid rgba(255,255,255,.3)', borderRadius: 'var(--radius-md)', overflow: 'hidden', boxShadow: '0 5px 0 rgba(0,0,0,.4)' }}>
-                <img src={f.img} srcSet={window.afSrcSet(f.img)} sizes="(max-width: 680px) 100vw, 260px" alt={f.cap} loading="lazy" decoding="async" style={{ width: '100%', height: 200, objectFit: 'cover', display: 'block' }} />
+                <img src={f.img} srcSet={window.afSrcSet(f.img)} sizes="(max-width: 680px) 100vw, 260px" alt={f.cap} loading="lazy" decoding="async"
+                  data-zoom={f.img} data-zoom-ask="off" role="button" tabIndex={0} aria-label={'Perbesar foto: ' + f.cap} style={{ cursor: 'zoom-in', width: '100%', height: 200, objectFit: 'cover', display: 'block' }} />
               </div>
               <figcaption style={{ color: 'rgba(255,255,255,.7)', fontSize: '0.74rem', fontWeight: 600, textAlign: 'center', marginTop: 8 }}>{f.cap}</figcaption>
             </figure>

@@ -68,6 +68,15 @@ test('the Google tag waits for the page, but the first tap or a WhatsApp click l
   assert.equal(thanks.scripts.length, 1, 'the thank-you page loads it at once');
 });
 
+test('a slow page still starts the Google tag 2.5 s in, without waiting for the load event, and only once', () => {
+  const slow = tracking('agatha-felix.com', '/raporsekolah/');
+  assert.equal(slow.scripts.length, 0);
+  slow.timers.splice(0).forEach((fn) => fn());
+  assert.equal(slow.scripts.length, 1, 'the fallback timer starts the tag when load is late');
+  slow.loads[0]();
+  slow.timers.splice(0).forEach((fn) => fn());
+  assert.equal(slow.scripts.length, 1, 'load after the fallback adds no second loader');
+});
 test('a failed Google download retries from a later interaction, retaining the original event queue', () => {
   const live = tracking('agatha-felix.com');
   live.click('https://wa.me/6282219472613');
@@ -1650,6 +1659,24 @@ test('a zoomed photo offers "Tanya harga model ini": a WhatsApp message naming t
   assert.equal(decodeURIComponent(ask.href.split('?text=')[1]),
     'Halo Agatha Felix, saya mau tanya harga model ini: Sampul raport SMA jahit maroon SMAK 1 Penabur Jakarta. Saya lihat fotonya di website agatha-felix.com.');
   assert.ok(ask.href.startsWith('https://wa.me/6282219472613?text='));
+  assert.equal(ask.style.display, '');
+  // A factory photo is not a product: it zooms without the price button.
+  const factory = el('img');
+  factory.setAttribute('data-zoom', '/assets/factory/factory-press.png');
+  factory.setAttribute('data-zoom-ask', 'off');
+  factory.setAttribute('alt', 'Mesin press foil');
+  factory.closest = (sel) => (sel === '[data-zoom]' ? factory : null);
+  docListeners.click({ target: factory, preventDefault() {} });
+  assert.equal(ask.style.display, 'none');
+});
+test('the homepage factory photos zoom as one group, without a price button', () => {
+  const html = read('dist/index.html');
+  const start = html.indexOf('id="pabrik"');
+  const band = html.slice(start, html.indexOf('</section>', start));
+  const photos = [...band.matchAll(/<img [^>]*data-zoom="[^"]+"[^>]*>/g)].map((m) => m[0]);
+  assert.equal(photos.length, 3);
+  for (const tag of photos) assert.match(tag, /data-zoom-ask="off"/);
+  assert.match(band, /data-zoom-group/);
 });
 
 test('every WhatsApp button carries a fixed data-wa label', () => {

@@ -266,8 +266,16 @@
   // Tags that wait for the page: started together after the load event, once
   // a frame has been painted (so never ahead of the hero text, even where the
   // first frame is late) and the browser is idle (at most 2 s later).
+  //
+  // A visitor on a slow phone connection may leave before the load event (it
+  // waits for every image), and then GA4 never counted the visit: on 5 Dec
+  // 2026 GA4 had 149 paid sessions for about 200 valid website ad clicks. So
+  // the tags also start 2.5 s after this script runs if load is later than that.
   if (later.length) {
+    var started = false;
     var startLater = function () {
+      if (started) return;
+      started = true;
       var start = function () { later.forEach(function (fn) { fn(); }); };
       var idle = function () {
         if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 2000 });
@@ -277,7 +285,10 @@
       else idle();
     };
     if (document.readyState === 'complete') startLater();
-    else window.addEventListener('load', startLater);
+    else {
+      window.addEventListener('load', startLater);
+      setTimeout(startLater, 2500);
+    }
   }
 
   // The landing page names its buttons in data-wa; elsewhere the visible text
