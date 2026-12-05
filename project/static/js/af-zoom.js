@@ -5,7 +5,7 @@
 // group's photos. The close button, Escape, or a tap beside the photo close
 // it, and focus returns to the photo that opened it. Triggers carry
 // role="button" and tabindex="0" in the markup, so Enter and Space open them.
-// Under each photo, "Tanya harga model ini" opens WhatsApp with a message that
+// Under each photo (except data-zoom-ask="off"), "Tanya harga model ini" opens WhatsApp with a message that
 // names that photo. This file sends no events itself: af-site.js listens for every
 // WhatsApp link click and sends klik_whatsapp, generate_lead (method whatsapp_klik,
 // button_location foto_zoom) and the Ads conversion, with the photo as item_name
@@ -117,6 +117,8 @@
       (item || 'foto di website') + '. Saya lihat fotonya di website agatha-felix.com.');
     if (item) ask.setAttribute('data-item', item);
     else ask.removeAttribute('data-item');
+    // Photos that are not a product (the factory) zoom without a price button.
+    ask.style.display = el.getAttribute('data-zoom-ask') === 'off' ? 'none' : '';
     var many = items.length > 1;
     prev.hidden = !many;
     next.hidden = !many;
