@@ -531,9 +531,11 @@ function landingPage({ cards = [] } = {}) {
 }
 test('the landing page matches the "Rapor & Ijazah" campaign, and a missing clip is no empty box', () => {
   const html = read('dist/raporsekolah/index.html');
-  // The title covers both spellings schools search with and the custom school-logo offer.
-  assert.match(html, /<title>Map Rapor, Sampul Raport &amp; Ijazah Custom [^<]*<\/title>/);
-  assert.match(html, /<span class="eyebrow">Mulai 50 pcs · [^<]*<\/span>\s*<h1 [^>]*>Map Rapor &amp; Ijazah Custom <em>Logo Sekolah Anda<\/em><\/h1>/);
+  // Title and H1 use the Ads keywords word for word ("map raport", "sampul raport", "map ijazah") for Quality Score (2026-12-11).
+  assert.match(html, /<title>Map Raport, Sampul Raport &amp; Map Ijazah Custom [^<]*<\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]*map raport, sampul raport \(cover raport\) &amp; map ijazah[^"]*">/);
+  assert.match(html, /<span class="eyebrow">Mulai 50 pcs · [^<]*<\/span>\s*<h1 [^>]*>Map Raport &amp; Map Ijazah Custom <em>Logo Sekolah Anda<\/em><\/h1>/);
+  assert.match(html, /<summary>Map raport, sampul raport, dan cover raport itu beda\?<\/summary>/);
   for (const target of ['model', 'spesifikasi', 'ijazah', 'hasil']) {
     assert.match(html, new RegExp('href="#' + target + '"'));
     assert.equal([...html.matchAll(new RegExp('id="' + target + '"', 'g'))].length, 1);
@@ -549,7 +551,7 @@ test('the landing page matches the "Rapor & Ijazah" campaign, and a missing clip
 test('map ijazah has its own #ijazah section with real ijazah photos and its own WhatsApp message', () => {
   const html = read('dist/raporsekolah/index.html');
   const section = html.slice(html.indexOf('<section class="sec" id="ijazah"'), html.indexOf('</section>', html.indexOf('id="ijazah"')));
-  assert.match(section, /<h2[^>]*>Map &amp; Sampul Ijazah Custom Logo Sekolah<\/h2>/);
+  assert.match(section, /<h2[^>]*>Map Ijazah &amp; Sampul Ijazah Custom Logo Sekolah<\/h2>/);
   assert.equal((section.match(/data-zoom="img\/stack-(alazhar|cikeas)\.webp"/g) || []).length, 2);
   assert.match(section, /data-wa="ijazah" data-msg="ijazah">Minta Harga Map Ijazah<\/a>/);
   assert.ok(html.indexOf('id="spesifikasi"') < html.indexOf('id="ijazah"') && html.indexOf('id="ijazah"') < html.indexOf('id="hasil"'));
@@ -1039,7 +1041,7 @@ test('each page owns one search intent: unique short titles and descriptions, ra
   for (const file of ['index.html', 'produk-custom/index.html']) assert.ok(!/rapor/i.test(meta(file).title), file);
   const rapor = meta('raporsekolah/index.html');
   assert.match(rapor.desc, /raport/);
-  assert.match(rapor.html, /<h2[^>]*>Ukuran, Bahan, dan Harga Sampul Raport<\/h2>/);
+  assert.match(rapor.html, /<h2[^>]*>Ukuran, Bahan, dan Harga Map Raport &amp; Sampul Raport<\/h2>/);
 });
 test('the rapor page is linked from page content, not only the footer, and the custom page sends schools there', () => {
   const home = read('dist/index.html');
