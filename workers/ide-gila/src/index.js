@@ -85,9 +85,15 @@ export function readQuery(url) {
 
 const ALLOWED_ORIGINS = ['https://agatha-felix.com', 'https://www.agatha-felix.com', 'http://localhost:4173'];
 
+// Search Console listed https://ide.agatha-felix.com/ as a 404 (4 Dec 2026).
+// This host is an API, not a page: every answer says noindex, and robots.txt
+// keeps crawlers off it.
+const NOINDEX = { 'X-Robots-Tag': 'noindex, nofollow' };
+export const ROBOTS = 'User-agent: *\nDisallow: /\n';
+
 function cors(origin) {
   const allow = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
-  return { 'Access-Control-Allow-Origin': allow, 'Access-Control-Allow-Methods': 'GET, OPTIONS', Vary: 'Origin' };
+  return { 'Access-Control-Allow-Origin': allow, 'Access-Control-Allow-Methods': 'GET, OPTIONS', Vary: 'Origin', ...NOINDEX };
 }
 
 function teks(status, message, origin) {
@@ -100,6 +106,9 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
     if (request.method !== 'GET') return teks(405, 'Metode tidak didukung', origin);
     const url = new URL(request.url);
+    if (url.pathname === '/robots.txt') {
+      return new Response(ROBOTS, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400', ...NOINDEX } });
+    }
     if (url.pathname !== '/ide') return teks(404, 'Tidak ditemukan', origin);
     // Only our own pages may embed the images.
     if (origin && !ALLOWED_ORIGINS.includes(origin)) return teks(403, 'Tidak diizinkan', origin);

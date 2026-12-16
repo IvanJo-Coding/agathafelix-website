@@ -561,7 +561,12 @@ test('map ijazah has its own #ijazah section with real ijazah photos and its own
   const more = html.slice(html.indexOf('id="lihatJuga"'), html.indexOf('</section>', html.indexOf('id="lihatJuga"')));
   assert.match(more, /href="\/produk-standar\/#clear-holder"><img [^>]*src="\/assets\/products\/clear-holder-480\.webp"/);
   assert.match(more, /href="\/produk-custom\/"><img /);
+  // Search Console (16 Dec): the article had no referring page. This one is the most visited.
+  assert.match(more, /href="\/blog\/contoh-sampul-raport-sd-smp-sma\/"><img /);
   for (const [, src] of more.matchAll(/src="([^"]+)"/g)) assert.ok(fs.existsSync(path.join('dist', src)), src);
+  // A quiet way into the simulator, after the WhatsApp button of the model cards.
+  const model = html.slice(html.indexOf('id="model"'), html.indexOf('id="leadForm"'));
+  assert.ok(model.indexOf('id="hargaModel"') < model.indexOf('<a href="/produk-custom/#simulator">Coba simulator map raport</a>'));
 });
 test('old .html addresses forward to their clean URL (Search Console duplicates)', () => {
   for (const [file, to] of [['produk-standar.html', '/produk-standar/'], ['produk-custom.html', '/produk-custom/']]) {
@@ -907,6 +912,12 @@ test('Ide Gila worker: only known ids reach the model, never typed text, and a r
   assert.notEqual(a.key, w.readQuery(url({ ...ok, v: '1' })).key, 'another variation, another image');
   assert.ok(!/seed: q.seed/.test(read('workers/ide-gila/src/index.js')), 'Workers AI FLUX rejects a seed');
   assert.equal(w.readQuery(url({ ...ok, v: '4' })), null, 'at most three variations per design');
+  // An API host, not a page: crawlers are kept off and nothing it answers is indexed.
+  const robots = await w.default.fetch(new Request('https://ide.agatha-felix.com/robots.txt'), {}, {});
+  assert.equal(await robots.text(), 'User-agent: *\nDisallow: /\n');
+  const root = await w.default.fetch(new Request('https://ide.agatha-felix.com/'), {}, {});
+  assert.equal(root.status, 404);
+  assert.equal(root.headers.get('X-Robots-Tag'), 'noindex, nofollow');
   // The worker serves our own pages only.
   const src = read('workers/ide-gila/src/index.js');
   assert.match(src, /const ALLOWED_ORIGINS = \['https:\/\/agatha-felix\.com', 'https:\/\/www\.agatha-felix\.com', 'http:\/\/localhost:4173'\];/);

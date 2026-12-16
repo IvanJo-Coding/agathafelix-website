@@ -29,9 +29,9 @@ export const POSTS = [
     title: 'Contoh Sampul Raport SD, SMP, dan SMA (Foto Asli) | Agatha Felix',
     h1: 'Contoh Sampul Raport SD, SMP, dan SMA dari Pabrik Kami',
     description:
-      'Foto asli sampul raport SD, SMP, dan SMA buatan pabrik kami: model jahit dan press, warna, logo poly emas, plus spesifikasi yang perlu disiapkan sekolah.',
+      'Foto asli sampul raport dan map raport SD, SMP, SMA buatan pabrik kami: model jahit dan press, warna, logo poly emas, dan yang perlu disiapkan sekolah.',
     published: '2026-12-01',
-    updated: '2026-12-01',
+    updated: '2026-12-16',
     image: '/raporsekolah/img/jahit-red',
     imageAlt: 'Sampul raport SMA jahit maroon SMAK 1 Penabur Jakarta',
     body: (c) => `
@@ -44,13 +44,14 @@ ${c.img('/raporsekolah/img/collection', 'Sampul raport dan map ijazah custom SMA
 ${c.img('/raporsekolah/img/almasnuniyah', 'Sampul raport SD hijau tua hot print emas SDI Al Masnuniyah', 'SDI Al Masnuniyah · hijau tua · logo hot print emas')}
 <p>Untuk SDI Al Masnuniyah kami membuat sampul raport warna hijau tua dengan logo sekolah di-<em>hot print</em> (poly) emas. Warna sampul bebas mengikuti warna identitas sekolah. Untuk SD, nama sekolah dan logo yang besar dan jelas di bagian depan membantu orang tua mengenali rapor anaknya.</p>
 
-<h2>Contoh sampul raport SMP</h2>
+<h2>Contoh sampul raport dan map raport SMP</h2>
 ${c.gallery([
   ['/assets/portfolio/rapor-penabur-jahit-1', 'Sampul rapor jahit custom untuk SMPK Penabur Bintaro Jaya', 'SMPK Penabur Bintaro Jaya · jahit'],
   ['/assets/portfolio/rapor-press-bekasi', 'Map press custom untuk SMP Negeri 5 Kota Bekasi', 'SMP Negeri 5 Kota Bekasi · press'],
   ['/assets/portfolio/rapor-press-evergreen', 'Map press foil emas custom untuk SMP Evergreen Education', 'SMP Evergreen Education · press, foil emas'],
   ['/assets/portfolio/rapor-penabur-cordura', 'Map cordura custom untuk SMPK Penabur Kota Modern', 'SMPK Penabur Kota Modern · cordura'],
 ])}
+<p>Di SMP, sampul raport sering disebut map raport SMP. Siswa memakainya tiga tahun, dari kelas 7 sampai kelas 9, jadi bahan dan jahitannya perlu kuat. Empat contoh di atas semuanya pesanan SMP.</p>
 <p>SMPK Penabur Bintaro Jaya memakai model <strong>jahit</strong>. Tepi sampulnya dijahit sehingga kokoh dipakai bertahun-tahun, dan warna benangnya bisa dipilih. SMP Negeri 5 Kota Bekasi memilih model <strong>press</strong> yang tanpa jahitan, jadi tampilannya lebih polos dan resmi. SMP Evergreen Education juga memakai model press, dengan logo foil emas. Untuk SMPK Penabur Kota Modern kami memakai bahan cordura yang bertekstur kain.</p>
 
 <h2>Contoh sampul raport SMA</h2>
