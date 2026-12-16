@@ -223,13 +223,15 @@ fieldset.f .f-row label{margin-top:0;padding:10px;font-size:14px}
 @media (max-width:960px){.ijz{grid-template-columns:1fr;gap:24px}}
 /* --- "Lihat juga": picture links to the other pages, so a school that also needs
    stock folders or office maps finds them (1.02 pages per session, 2026-11). */
-.lj{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.lj{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:20px}
 .lj a{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;text-decoration:none;color:var(--ink2);transition:transform .16s var(--pop)}
 .lj a:hover{transform:translateY(-3px);color:var(--ink2)}
 .lj img{width:96px;height:96px;flex:none;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#f8f4ee}
 .lj b{display:block;font-family:var(--fd);font-weight:800;font-size:17px;color:var(--ink);line-height:1.25}
 .lj span{display:block;font-size:14px;line-height:1.45}
 .lj em{display:block;margin-top:6px;font-style:normal;font-size:13.5px;font-weight:700;color:var(--blue-deep)}
+.sim-link{margin-top:14px;font-size:15px;color:var(--ink2)}
+.sim-link a{font-weight:700;color:var(--blue-deep)}
 @media (max-width:700px){.lj{grid-template-columns:1fr;gap:12px}.lj img{width:80px;height:80px}.lj b{font-size:16px}}
 /* --- Specs and price factors: the options the owner confirmed for the custom
    configurator (2026-09-24), no prices beyond the published 100-pcs average. */
@@ -412,6 +414,8 @@ footer details p{color:rgba(255,255,255,.72)}
 <a class="btn btn-wa" id="hargaModel" href="https://wa.me/6282219472613" target="_blank" rel="noopener noreferrer" data-wa="model">Minta Harga per Pcs</a>
 <button class="btn btn-ghost btn-form" type="button" id="formToggle" aria-expanded="false" aria-controls="leadForm">Isi detail pesanan (opsional)</button>
 </div>
+<!-- GA4 (16 Des 2026): 86 of 98 sessions land here, almost none reach the simulator. A quiet link, below the WhatsApp button. -->
+<p class="sim-link">Ingin lihat dulu warna dan poly-nya? <a href="/produk-custom/#simulator">Coba simulator map raport</a>, lalu kirim desainnya lewat WhatsApp.</p>
 <!-- Optional route. No phone field: the reply goes to the WhatsApp the visitor sends from.
      No autocomplete tokens (name, organization, address-level2): the OpenAI Ads pixel
      reads fields by those tokens and sends their values with its events (2026-11-24). -->
@@ -608,6 +612,7 @@ Lanjut ke WhatsApp</button>
 <div class="lj">
 <a class="card" href="/produk-standar/#clear-holder"><img loading="lazy" decoding="async" src="/assets/products/clear-holder-480.webp" width="480" height="480" alt="Clear holder Agatha Felix"><span><b>Clear holder &amp; map plastik grosir</b>Katalog siap kirim, satuan sampai grosir, langsung dari pabrik.<em>Lihat katalog &rarr;</em></span></a>
 <a class="card" href="/produk-custom/"><img loading="lazy" decoding="async" src="/assets/portfolio/clearholder-symphonia-480.webp" width="480" height="480" alt="Clear holder custom cetak penuh warna"><span><b>Map custom logo kantor &amp; instansi</b>Map seminar, sertifikat, dan clear holder berlogo. Mulai 50 pcs.<em>Lihat map custom &rarr;</em></span></a>
+<a class="card" href="/blog/contoh-sampul-raport-sd-smp-sma/"><img loading="lazy" decoding="async" src="/raporsekolah/img/jahit-red-480.webp" width="480" height="590" alt="Sampul raport jahit merah dengan logo sekolah"><span><b>Contoh sampul raport SD, SMP, SMA</b>Foto asli pesanan sekolah, model jahit dan press, plus cara memilih.<em>Baca artikel &rarr;</em></span></a>
 </div>
 </div></section>
 
