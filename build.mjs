@@ -48,7 +48,13 @@ const SITE = {
   street: 'Jl. Mahoni Raya No.75, RT.001/RW.008, Bekasi Jaya, Kec. Bekasi Timur',
   postalCode: '17112',
   mapsUrl: 'https://maps.app.goo.gl/GA1jHXYczEmmMN136',
-  sameAs: ['https://www.instagram.com/agathafelix_indonesia/'],
+  // The company's own store pages on the two government procurement systems
+  // schools buy through with Dana BOS (owner, 16 Dec 2026). Both name the
+  // company as PT Agatha Felix Wijaya, which the schema gives as legalName.
+  company: 'PT Agatha Felix Wijaya',
+  siplah: 'https://siplah.eurekabookhouse.co.id/mitra/1007443',
+  inaproc: 'https://katalog.inaproc.id/agatha-felix-wijaya',
+  sameAs: ['https://www.instagram.com/agathafelix_indonesia/', 'https://siplah.eurekabookhouse.co.id/mitra/1007443', 'https://katalog.inaproc.id/agatha-felix-wijaya'],
   openingHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:00', closes: '17:00' },
   minify: true,
   // Google Ads conversion tracking, injected into every generated page.
@@ -280,6 +286,7 @@ function organizationSchema() {
     '@type': ['Organization', 'LocalBusiness'],
     '@id': SITE.domain + '/#organization',
     name: SITE.legalName,
+    legalName: SITE.company,
     alternateName: SITE.brand,
     url: SITE.domain + '/',
     logo: SITE.domain + SITE.logo,
@@ -664,7 +671,7 @@ ${GTAG_HEAD}
 <main><div class="wrap">
 ${body}
 </div></main>
-<footer><div class="wrap"><div>Agatha Felix Stationery · Pabrik map plastik di Bekasi Timur<br>WhatsApp <a href="https://wa.me/${SITE.whatsapp}" data-wa="kontak-footer" target="_blank" rel="noopener noreferrer">0822-1947-2613</a> · Senin–Sabtu, 08.00–17.00 WIB</div><nav aria-label="Tautan situs"><a href="/">Beranda</a><a href="/produk-standar/">Katalog</a><a href="/produk-custom/">Map Custom</a><a href="/clear-holder-custom/">Clear Holder Custom</a><a href="/raporsekolah/">Rapor Sekolah</a><a href="/blog/">Blog</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a></nav></div></footer>
+<footer><div class="wrap"><div>Agatha Felix Stationery · Pabrik map plastik di Bekasi Timur<br>WhatsApp <a href="https://wa.me/${SITE.whatsapp}" data-wa="kontak-footer" target="_blank" rel="noopener noreferrer">0822-1947-2613</a> · Senin–Sabtu, 08.00–17.00 WIB<br>Belanja Dana BOS: <a href="${SITE.siplah}" target="_blank" rel="noopener">SIPLah Eureka</a> · <a href="${SITE.inaproc}" target="_blank" rel="noopener">Katalog INAPROC</a></div><nav aria-label="Tautan situs"><a href="/">Beranda</a><a href="/produk-standar/">Katalog</a><a href="/produk-custom/">Map Custom</a><a href="/clear-holder-custom/">Clear Holder Custom</a><a href="/raporsekolah/">Rapor Sekolah</a><a href="/blog/">Blog</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a></nav></div></footer>
 <a class="wabubble" href="https://wa.me/${SITE.whatsapp}" data-wa="bubble" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">${WA_ICON}</a>
 <script>(function(){var d=document.querySelector('details.menu');if(!d)return;var s=d.querySelector('summary');d.addEventListener('toggle',function(){s.setAttribute('aria-label',d.open?'Tutup menu':'Buka menu');});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus();}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});})();</script>
 </body></html>

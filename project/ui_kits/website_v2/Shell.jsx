@@ -368,6 +368,9 @@ function FooterV2() {
           <a href="index.html#cara-pesan" className="af-foot-link" style={link}>Cara Pesan</a>
           <a href="index.html#faq" className="af-foot-link" style={link}>FAQ</a>
           <a href="/blog/" className="af-foot-link" style={link}>Blog &amp; Panduan</a>
+          {/* Our stores on the procurement systems schools pay through with Dana BOS. */}
+          <a href="https://siplah.eurekabookhouse.co.id/mitra/1007443" target="_blank" rel="noopener" className="af-foot-link" style={link}>SIPLah (Dana BOS)</a>
+          <a href="https://katalog.inaproc.id/agatha-felix-wijaya" target="_blank" rel="noopener" className="af-foot-link" style={link}>Katalog INAPROC</a>
         </div>
         <div>
           <div style={head}>Hubungi Kami</div>

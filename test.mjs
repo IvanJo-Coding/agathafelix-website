@@ -1804,3 +1804,58 @@ test('a malformed URL gets 400 and the preview keeps serving the requests after 
     assert.equal(server.child.exitCode, null, 'the process is still running');
   } finally { server.stop(); }
 });
+
+test('Dana BOS: both pages show the SIPLah and INAPROC stores, every footer links them, the schema names the company', () => {
+  const siplah = 'https://siplah.eurekabookhouse.co.id/mitra/1007443';
+  const inaproc = 'https://katalog.inaproc.id/agatha-felix-wijaya';
+  for (const file of ['raporsekolah/index.html', 'produk-standar/index.html']) {
+    const html = read('dist/' + file);
+    const start = html.indexOf('id="dana-bos"');
+    assert.ok(start > 0, file + ' has the #dana-bos section');
+    const section = html.slice(start, html.indexOf('</section>', start));
+    for (const url of [siplah, inaproc]) {
+      assert.match(section, new RegExp('<a [^>]*href="' + url.replace(/[.\/]/g, '\\$&') + '"[^>]*target="_blank"[^>]*rel="noopener"'), file + ' links ' + url);
+    }
+    assert.match(section, /PT Agatha Felix Wijaya/, file);
+    assert.match(section, /data-wa="pengadaan"/, file + ' asks about ordering through SIPLah on WhatsApp');
+    // The stamp is decoration: hidden from screen readers, and visible without JavaScript.
+    assert.match(section, /class="(af-)?cap" aria-hidden="true"/, file);
+    assert.doesNotMatch(section, /cap-wait/, file + ' ships the stamp visible; only the script hides it before it lands');
+  }
+  for (const file of ['index.html', 'produk-custom/index.html', 'raporsekolah/index.html', 'kebijakan-privasi/index.html', 'blog/index.html', 'clear-holder-custom/index.html']) {
+    const html = read('dist/' + file);
+    const footer = html.slice(html.lastIndexOf('<footer'));
+    assert.ok(footer.includes(siplah) && footer.includes(inaproc), file + ' footer links both stores');
+  }
+  for (const file of ['index.html', 'raporsekolah/index.html']) {
+    const graph = [...read('dist/' + file).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(([, json]) => { const o = JSON.parse(json); return o['@graph'] || [o]; });
+    const org = graph.find((b) => b.sameAs);
+    assert.ok(org, file + ' has an organization with sameAs');
+    assert.equal(org.legalName, 'PT Agatha Felix Wijaya', file);
+    assert.ok(org.sameAs.includes(siplah) && org.sameAs.includes(inaproc), file);
+  }
+});
+
+test('a click to the SIPLah or INAPROC store is a klik_marketplace in GA4, never a lead or an Ads conversion', () => {
+  const ga4 = withAnalytics.googleAnalyticsId;
+  const events = (live, name) => googleCalls(live.window).filter((e) => e[0] === 'event' && e[1] === name).map((e) => e[2]);
+  const live = tracking('agatha-felix.com', '/raporsekolah/', {}, withAnalytics);
+  live.click('https://siplah.eurekabookhouse.co.id/mitra/1007443', '_blank', { text: 'Buka Toko di SIPLah' });
+  live.click('https://katalog.inaproc.id/agatha-felix-wijaya', '_blank', { text: 'Buka Toko di INAPROC' });
+  // A lookalike host is no store.
+  live.click('https://katalog.inaproc.id.example.com/agatha-felix-wijaya', '_blank', { text: 'x' });
+  assert.deepEqual(events(live, 'klik_marketplace'), [
+    { send_to: ga4, method: 'siplah', page_type: 'rapor_sekolah', button_location: 'halaman' },
+    { send_to: ga4, method: 'inaproc', page_type: 'rapor_sekolah', button_location: 'halaman' },
+  ]);
+  assert.equal(events(live, 'generate_lead').length, 0);
+  assert.equal(events(live, 'conversion').length, 0);
+  assert.equal(events(live, 'klik_whatsapp').length, 0);
+  // The Dana BOS WhatsApp button is a lead like any other chat, labelled as such.
+  live.click(wa, '_blank', { 'data-wa': 'pengadaan' });
+  assert.deepEqual(events(live, 'generate_lead'), [{ send_to: ga4, method: 'whatsapp_klik', page_type: 'rapor_sekolah', button_location: 'pengadaan' }]);
+  const preview = tracking('localhost', '/raporsekolah/', {}, withAnalytics);
+  preview.click('https://siplah.eurekabookhouse.co.id/mitra/1007443', '_blank', {});
+  assert.equal(events(preview, 'klik_marketplace').length, 0, 'nothing is sent from a preview');
+});

@@ -302,7 +302,20 @@
   // sticky bar, the header, the footer's contact line, or anywhere else on the page.
   var SOURCES = { form: 'formulir', simulator: 'simulator', 'sheet-detail': 'konfigurator', 'sheet-bantu': 'konfigurator',
     'sheet-standar': 'konfigurator', bubble: 'mengambang', sticky: 'mengambang', header: 'header', menu: 'header',
-    'kontak-footer': 'footer', zoom: 'foto_zoom', ide: 'ide_ai', artikel: 'artikel', landing: 'halaman' };
+    'kontak-footer': 'footer', zoom: 'foto_zoom', ide: 'ide_ai', artikel: 'artikel', landing: 'halaman',
+    pengadaan: 'pengadaan' };
+  // Our stores on the procurement systems schools pay through with Dana BOS.
+  var MARKETS = { 'siplah.eurekabookhouse.co.id': 'siplah', 'katalog.inaproc.id': 'inaproc' };
+  // A visit to one of them is no chat, so no lead and no Ads conversion: GA4 gets
+  // klik_marketplace with the system in method and where the link sits.
+  function noteMarket(platform, link) {
+    var params = { send_to: config.googleAnalyticsId, method: platform, page_type: pageType(),
+      button_location: link.closest && link.closest('footer') ? 'footer' : 'halaman' };
+    if (production && config.googleAnalyticsId) window.gtag('event', 'klik_marketplace', params);
+    if (!useClarity) return;
+    window.clarity('event', 'klik_marketplace');
+    window.clarity('set', 'marketplace', platform);
+  }
   // The kind of page a contact button sits on, for GA4 reports per page.
   function pageType() {
     var p = location.pathname || '/';
@@ -363,6 +376,10 @@
     if (!link || event.defaultPrevented) return;
     var url;
     try { url = new URL(link.href); } catch (_) { return; }
+    if (url.protocol === 'https:' && MARKETS.hasOwnProperty(url.hostname)) {
+      noteMarket(MARKETS[url.hostname], link);
+      return;
+    }
     var whatsapp = url.protocol === 'https:' && /^(wa\.me|api\.whatsapp\.com)$/.test(url.hostname);
     // The prepared form already uses the thank-you URL conversion. Its retry
     // button continues that same lead; it must not add a second WhatsApp goal.

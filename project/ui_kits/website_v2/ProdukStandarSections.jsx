@@ -271,8 +271,68 @@ const PS_CSS_ID = 'af-produk-standar';
   /* Landscape phones: header + sticky filters would cover a third of the screen. */
   @media (max-height: 520px) { .af-ps-filters { position: static; } }
 
+  /* Dana BOS section: twin of the .bos block on /raporsekolah/. */
+  .af-bos { background: var(--af-purple-tint); }
+  .af-bos-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    grid-template-areas: "head stores" "how stores"; grid-template-rows: auto 1fr; column-gap: 56px; align-items: start; }
+  .af-bos-head { grid-area: head; } .af-bos-how { grid-area: how; } .af-bos-stores { grid-area: stores; }
+  .af-bos h2 { font-size: var(--text-xl); text-wrap: balance; }
+  .af-bos-lead { margin: 14px 0 0; max-width: 34em; }
+  .af-bos-lead b, .af-bos-steps b { color: var(--af-ink); }
+  .af-bos-how h3 { margin-top: 34px; font-size: 1.15rem; }
+  .af-bos-steps { list-style: none; margin: 18px 0 26px; padding: 0; display: grid; gap: 18px; counter-reset: bos; }
+  .af-bos-steps li { position: relative; padding-left: 46px; max-width: 33em; counter-increment: bos; line-height: 1.6; }
+  .af-bos-steps li::before { content: counter(bos); position: absolute; left: 0; top: -2px; width: 30px; height: 30px;
+    display: grid; place-items: center; border-radius: 999px; background: var(--af-purple); border: 2px solid var(--af-ink);
+    color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 15px; line-height: 1; }
+  .af-bos-steps li:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 32px; bottom: -16px; border-left: 2px dashed #C6B5E6; }
+  .af-bos-stores { position: relative; display: grid; gap: 22px; padding-top: 18px; }
+  .af-slip { background: #fff; border: 2px solid var(--af-ink); border-radius: 20px; box-shadow: 0 3px 0 rgba(43,42,40,.16); padding: 22px 24px; }
+  .af-slip-head { display: flex; gap: 14px; align-items: flex-start; }
+  .af-slip-first .af-slip-head { padding-right: 170px; }
+  .af-slip-ic { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 999px; }
+  .af-slip svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .af-slip .af-btn svg { width: 19px; height: 19px; stroke-width: 2.2; }
+  .af-slip h3 { font-size: 1.3rem; }
+  .af-slip-head p { margin: 4px 0 0; font-size: .9rem; line-height: 1.5; }
+  .af-slip-data { display: grid; grid-template-columns: auto 1fr; gap: 7px 18px; margin: 18px 0 0; padding-top: 15px;
+    border-top: 1.5px dashed var(--af-line); font-size: .9rem; line-height: 1.5; }
+  .af-slip-data dt { color: var(--text-muted); font-weight: 600; }
+  .af-slip-data dd { margin: 0; color: var(--af-ink); font-weight: 700; }
+  .af-bos .af-btn:focus-visible { outline: 3px solid var(--af-purple); outline-offset: 3px; }
+  .af-cap { position: absolute; z-index: 2; top: -10px; right: -14px; display: grid; justify-items: center; gap: 3px;
+    padding: 11px 16px 10px; color: var(--af-purple); border: 3px solid currentColor; border-radius: 12px;
+    font-family: var(--font-display); font-weight: 800; line-height: 1; text-align: center; text-transform: uppercase;
+    transform: rotate(-9deg); opacity: .88; mix-blend-mode: multiply; pointer-events: none; user-select: none;
+    -webkit-mask-image: var(--af-ink-speckle); mask-image: var(--af-ink-speckle);
+    --af-ink-speckle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 2.55'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>"); }
+  .af-cap::before { content: ''; position: absolute; inset: 4px; border: 1.5px solid currentColor; border-radius: 8px; }
+  .af-cap span { font-size: 11.5px; letter-spacing: .16em; }
+  .af-cap b { font-size: 31px; letter-spacing: .03em; font-weight: 800; }
+  .af-cap i { font-style: normal; font-size: 12px; letter-spacing: .06em; text-transform: none; }
+  .af-cap.af-cap-wait { opacity: 0; transform: rotate(-3deg) scale(1.45); }
+  .af-cap.af-cap-in { animation: afCapIn .46s cubic-bezier(.3,.7,.2,1) both; }
+  @keyframes afCapIn { 0% { opacity: 0; transform: rotate(-3deg) scale(1.45); } 55% { opacity: .94; transform: rotate(-10deg) scale(.95); } 100% { opacity: .88; transform: rotate(-9deg) scale(1); } }
+  @media (max-width: 960px) {
+    .af-bos-grid { grid-template-columns: 1fr; grid-template-areas: "head" "stores" "how"; }
+    .af-bos-stores { margin-top: 26px; max-width: 600px; }
+  }
+  @media (max-width: 520px) {
+    .af-slip { padding: 18px 16px; }
+    .af-slip-first .af-slip-head { padding-right: 104px; }
+    .af-slip h3 { font-size: 1.2rem; }
+    .af-slip-ic { width: 40px; height: 40px; } .af-slip-ic svg { width: 20px; height: 20px; }
+    .af-slip-data { grid-template-columns: 1fr; gap: 1px; font-size: .875rem; }
+    .af-slip-data dd + dt { margin-top: 8px; }
+    .af-bos-stores { margin-top: 44px; }
+    .af-cap { top: -24px; right: -4px; padding: 9px 12px 8px; }
+    .af-cap b { font-size: 20px; } .af-cap span { font-size: 9px; } .af-cap i { font-size: 9.5px; }
+    .af-bos-steps li { padding-left: 42px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .af-ps-card { animation: none !important; transition: none !important; }
+    .af-cap { animation: none !important; }
   }`;
   document.head.appendChild(tag);
 })();
@@ -453,6 +513,86 @@ function DetailSheet({ fam, vi, pos, total, onClose, onStep, onVariant }) {
   );
 }
 
+// Dana BOS (16 Des 2026): the company's stores on the two procurement systems
+// schools buy through, the same section as /raporsekolah/#dana-bos. Violet is
+// the ink of an Indonesian office stamp; the stamp lands once on the first slip.
+const BOS_SIPLAH = 'https://siplah.eurekabookhouse.co.id/mitra/1007443';
+const BOS_INAPROC = 'https://katalog.inaproc.id/agatha-felix-wijaya';
+const BOS_ICONS = {
+  school: '<path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 3.4 1.7a1 1 0 0 1 .6.9V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.4a1 1 0 0 1 .6-.9L6 10"/><path d="M18 5v17"/><path d="m4 6 7.1-3.6a2 2 0 0 1 1.8 0L20 6"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/>',
+  gov: '<path d="M10 18v-7"/><path d="M11.1 2.2a2 2 0 0 1 1.8 0l7.9 3.9c.5.2.3.9-.2.9H3.5c-.5 0-.7-.7-.2-.9z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
+  out: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+};
+function BosIcon({ name }) {
+  return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: BOS_ICONS[name] }} />;
+}
+
+function DanaBosSection() {
+  const { Button } = DS2p;
+  const zone = React.useRef(null);
+  // Without IntersectionObserver, or with reduced motion, the stamp just stays put.
+  React.useEffect(() => {
+    const el = zone.current;
+    const cap = el && el.querySelector('.af-cap');
+    if (!cap || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    cap.classList.add('af-cap-wait');
+    const io = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      cap.classList.remove('af-cap-wait');
+      cap.classList.add('af-cap-in');
+    }, { threshold: 0.55 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const store = { width: '100%', boxSizing: 'border-box', justifyContent: 'center', marginTop: 20 };
+  return (
+    <section id="dana-bos" className="af-bos" aria-labelledby="af-bos-h">
+      <window.Wave fill="var(--af-paper)" flip />
+      <div className="af-ps-wrap af-bos-grid" style={wrapPS({ paddingTop: 36, paddingBottom: 76 })}>
+        <div className="af-bos-head">
+          <h2 id="af-bos-h">Belanja dengan Dana BOS? Pesan Lewat SIPLah atau INAPROC</h2>
+          <p className="af-bos-lead">
+            Kami terdaftar sebagai penyedia atas nama <b>PT Agatha Felix Wijaya</b> di SIPLah Eureka dan Katalog Elektronik INAPROC.
+            Sekolah bisa memesan dan membayar lewat sistem pengadaan resmi, langsung dari pabrik kami.
+          </p>
+        </div>
+        <div className="af-bos-stores" ref={zone}>
+          <div className="af-cap" aria-hidden="true"><span>Penyedia</span><b>Terdaftar</b><i>SIPLah &amp; INAPROC</i></div>
+          <article className="af-slip af-slip-first">
+            <div className="af-slip-head">
+              <span className="af-slip-ic" style={{ background: 'var(--af-green-soft)', color: 'var(--af-green-deep)' }}><BosIcon name="school" /></span>
+              <div><h3>SIPLah Eureka</h3><p>Untuk sekolah yang berbelanja dengan Dana BOS.</p></div>
+            </div>
+            <dl className="af-slip-data"><dt>Nama toko</dt><dd>PT. Agatha Felix Wijaya</dd><dt>ID mitra</dt><dd>1007443</dd></dl>
+            <Button color="purple" size="lg" href={BOS_SIPLAH} target="_blank" rel="noopener" style={store}>Buka Toko di SIPLah <BosIcon name="out" /></Button>
+          </article>
+          <article className="af-slip">
+            <div className="af-slip-head">
+              <span className="af-slip-ic" style={{ background: 'var(--af-blue-soft)', color: 'var(--af-blue-deep)' }}><BosIcon name="gov" /></span>
+              <div><h3>Katalog INAPROC</h3><p>Katalog Elektronik pemerintah dari LKPP, untuk instansi dan satuan kerja.</p></div>
+            </div>
+            <dl className="af-slip-data">
+              <dt>Nama penyedia</dt><dd>Agatha Felix Wijaya, Kota Bekasi</dd>
+              <dt>Sudah tayang</dt><dd>Clear holder A3, A4, B5, map kancing, map tali, zipper bag, clear sleeves, business file</dd>
+            </dl>
+            <Button color="purple" size="lg" href={BOS_INAPROC} target="_blank" rel="noopener" style={store}>Buka Toko di INAPROC <BosIcon name="out" /></Button>
+          </article>
+        </div>
+        <div className="af-bos-how">
+          <h3>Produk yang belum tayang, atau pakai logo sekolah</h3>
+          <ol className="af-bos-steps">
+            <li><b>Chat kami dulu.</b> Sebutkan produk dan jumlahnya, kirim logo sekolah bila ada.</li>
+            <li><b>Harga disepakati.</b> Produknya kami siapkan di SIPLah atau INAPROC.</li>
+            <li><b>Sekolah memesan dari akunnya.</b> Pemesanan dan pembayaran berjalan di sistem pengadaan.</li>
+          </ol>
+          <Button color="wa" size="lg" data-wa="pengadaan" href={window.waLink('Halo Agatha Felix, kami mau pesan map plastik lewat SIPLah atau INAPROC (Dana BOS). Bagaimana caranya?')} target="_blank" rel="noopener noreferrer"><window.WaGlyph2 /> Tanya Pesan lewat SIPLah</Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ProdukStandarPage() {
   const { Badge, Button } = DS2p;
   const [filter, setFilter] = React.useState('semua');
@@ -561,8 +701,10 @@ function ProdukStandarPage() {
           </div>
         </section>
 
+        <DanaBosSection />
+
         <section style={{ background: 'var(--af-blue-tint)' }}>
-          <window.Wave fill="var(--af-paper)" flip />
+          <window.Wave fill="var(--af-purple-tint)" flip />
           <div style={wrapPS({ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap', paddingTop: 40, paddingBottom: 56 })}>
             <div>
               <h2 style={{ fontSize: 'var(--text-lg)' }}>Butuh yang ada logo-nya?</h2>
