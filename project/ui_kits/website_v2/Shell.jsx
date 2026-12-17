@@ -352,10 +352,10 @@ function FooterV2() {
         </div>
         <div>
           <div style={head}>Produk</div>
-          {/* Each opens that product's detail sheet in the catalogue. */}
-          <a href="produk-standar.html#clear-holder" className="af-foot-link" style={link}>Clear Holder</a>
-          <a href="produk-standar.html#map-kancing" className="af-foot-link" style={link}>Map Kancing</a>
-          <a href="produk-standar.html#clear-sleeves" className="af-foot-link" style={link}>Map L (Clear Sleeves)</a>
+          {/* Link to the full product page when available, otherwise open its catalogue sheet. */}
+          <a href="/clear-holder/" className="af-foot-link" style={link}>Clear Holder</a>
+          <a href="/map-kancing/" className="af-foot-link" style={link}>Map Kancing</a>
+          <a href="/map-l/" className="af-foot-link" style={link}>Map L (Clear Sleeves)</a>
           <a href="produk-standar.html#dokumen-keeper" className="af-foot-link" style={link}>Map Executive</a>
           <a href="/raporsekolah/" className="af-foot-link" style={link}>Sampul Raport &amp; Ijazah</a>
           <a href="produk-custom.html" className="af-foot-link" style={link}>Map Custom Logo</a>

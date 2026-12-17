@@ -320,7 +320,7 @@
   function pageType() {
     var p = location.pathname || '/';
     if (p === '/' || p === '/index.html') return 'beranda';
-    if (p.indexOf('/produk-standar') === 0) return 'produk_standar';
+    if (p.indexOf('/produk-standar') === 0 || /^\/(clear-holder|map-kancing|business-file|map-l|zipper-bag)\/(index\.html)?$/.test(p)) return 'produk_standar';
     if (p.indexOf('/produk-custom') === 0) return 'produk_custom';
     if (p.indexOf('/raporsekolah/terima-kasih') === 0) return 'terima_kasih';
     if (p.indexOf('/raporsekolah') === 0) return 'rapor_sekolah';

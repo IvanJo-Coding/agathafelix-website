@@ -19,6 +19,7 @@ import { fileURLToPath } from 'url';
 import sharp from 'sharp';
 import { buildComponents, optimizePhotos, prerender, responsiveVariants } from './build-tools.mjs';
 import { POSTS } from './project/blog/posts.mjs';
+import { standardPage, productCss, startingOffer } from './project/landing/standar.mjs';
 import { LANDINGS } from './project/landing/pages.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -132,12 +133,8 @@ const PAGES = [
   {
     out: 'produk-standar/index.html',
     canonical: '/produk-standar/',
-    // 1,168 impressions at 0.5% CTR under the old "Katalog Siap Kirim" title
-    // (Search Console, 2026-11): price and size now show in the result.
-    title: 'Map Plastik Grosir Harga Pabrik — A4 & Folio | Agatha Felix',
-    description:
-      'Map plastik grosir dari pabrik: clear holder, map kancing, business file, map L, ' +
-      'map executive, zipper bag. Beli satuan, lusin, atau grosir, siap kirim.',
+    title: 'Map Plastik A4 & Folio – Harga Satuan dan Lusin | Agatha Felix',
+    description: 'Bandingkan harga map plastik A4 dan Folio dari pabrik di Bekasi. Lihat ukuran, warna dan harga per pcs atau lusin untuk 10 jenis map.',
     sections: ['Shell', 'Sheet', 'HargaStandar', 'ProdukStandarSections'],
     glue: `ReactDOM.hydrateRoot(document.getElementById('root'), <window.ProdukStandarPage/>);`,
   },
@@ -314,11 +311,8 @@ function organizationSchema() {
   };
 }
 
-// One Product per catalogue card on /produk-standar/, with the card's "Mulai"
-// price as the lowest offer. Read from the rendered page's own KATALOG and
-// HargaStandar.jsx, so schema and visible prices can never disagree (Google
-// requires that). A product without a starting price ("tanya harga") is left
-// out: Product markup without an offer is invalid. Never a full price list.
+// One starting offer per priced family. Each offer refers to a real type,
+// never a count of variants masquerading as multiple sellers.
 function productListSchema(win) {
   const af = win.AfStandar;
   const harga = win.HARGA_STANDAR && win.HARGA_STANDAR.mulai;
@@ -328,18 +322,13 @@ function productListSchema(win) {
   for (const fam of af.KATALOG) {
     const mulai = af.mulaiDari(fam);
     if (!mulai) continue;
-    const priced = fam.variants.filter((v) => harga[v.slug]);
-    const images = fam.variants.map((v) => v.card || v.thumb).filter(Boolean).map((src) => SITE.domain + src);
-    const offer = {
-      '@type': 'AggregateOffer', priceCurrency: 'IDR', lowPrice: mulai.harga,
-      offerCount: priced.length, availability: 'https://schema.org/InStock',
-      url: page + '#' + fam.slug, seller: { '@id': SITE.domain + '/#organization' },
-    };
-    // Prices per lusin are for twelve pieces, as the card says.
-    if (mulai.satuan === 'lusin') offer.eligibleQuantity = { '@type': 'QuantitativeValue', value: 12, unitText: 'lusin' };
+    const first = fam.variants.find((v) => harga[v.slug]?.[0] === mulai.harga);
+    const images = fam.variants.map((v) => SITE.domain + (v.card || v.thumb));
+    const url = fam.page ? SITE.domain + fam.page : page + '#' + fam.slug;
+    const offer = startingOffer(harga[first.slug], fam.page ? url + '?tipe=' + first.slug : page + '#' + first.slug, SITE);
     items.push({
       '@type': 'Product', name: fam.name, description: fam.desc,
-      image: images, url: page + '#' + fam.slug,
+      image: images, url,
       brand: { '@type': 'Brand', name: SITE.brand },
       manufacturer: { '@id': SITE.domain + '/#organization' },
       offers: offer,
@@ -604,7 +593,7 @@ function katalogTable(win) {
       .map(([label, size]) => (label && !size.startsWith(label) ? `${label}: ${size}` : size));
     const mulai = af.mulaiDari(fam);
     const harga = mulai ? `<td>${rupiah(mulai.harga)}/${mulai.satuan}</td>` : '<td class="ask">Tanya harga</td>';
-    return `<tr><th><a href="/produk-standar/#${fam.slug}">${esc(fam.name)}</a></th><td>${sizes.map((s) => `<span>${esc(s)}</span>`).join('') || '<span>Tanya ukuran</span>'}</td>${harga}</tr>`;
+    return `<tr><th><a href="${fam.page || '/produk-standar/#' + fam.slug}">${esc(fam.name)}</a></th><td>${sizes.map((s) => `<span>${esc(s)}</span>`).join('') || '<span>Tanya ukuran</span>'}</td>${harga}</tr>`;
   });
   return `<div class="tbl"><table class="katalog">\n<thead><tr><th>Jenis</th><th>Ukuran</th><th>Harga mulai</th></tr></thead>\n<tbody>\n${rows.join('\n')}\n</tbody>\n</table></div>`;
 }
@@ -629,7 +618,7 @@ async function jenisGrid(win) {
     const { width, height } = await sharp(file).metadata();
     const mulai = af.mulaiDari(fam);
     const from = mulai ? `<p class="from">Mulai ${rupiah(mulai.harga)}/${mulai.satuan}</p>` : '';
-    cards.push(`<li><span class="ph"><img src="${thumb}" width="${width}" height="${height}" alt="${esc(fam.name)} Agatha Felix" loading="lazy" decoding="async"></span><div><h3>${esc(fam.name)}</h3><p>${esc(fam.desc)}</p>${from}<a href="/produk-standar/#${fam.slug}">Lihat di katalog</a></div></li>`);
+    cards.push(`<li><span class="ph"><img src="${thumb}" width="${width}" height="${height}" alt="${esc(fam.name)} Agatha Felix" loading="lazy" decoding="async"></span><div><h3>${esc(fam.name)}</h3><p>${esc(fam.desc)}</p>${from}<a href="${fam.page || '/produk-standar/#' + fam.slug}">Lihat detail produk</a></div></li>`);
   }
   return `<ul class="jenis">\n${cards.join('\n')}\n</ul>`;
 }
@@ -638,7 +627,7 @@ const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
 const waButton = (text, label, where) =>
   `<a class="btn-wa" href="https://wa.me/${SITE.whatsapp}${text ? '?text=' + encodeURIComponent(text) : ''}" data-wa="${where}" target="_blank" rel="noopener noreferrer">${WA_ICON}${label}</a>`;
 
-function blogDocument({ canonical, title, description, ogImage, jsonLd, body, fontHead, current = '/blog/', ogType }) {
+function blogDocument({ canonical, title, description, ogImage, jsonLd, body, fontHead, current = '/blog/', ogType, extraCss = '', floatingWa = true }) {
   const url = SITE.domain + canonical;
   // Same links in the desktop bar and in the menu that replaces it below 900px.
   const links = [['/', 'Beranda'], ['/produk-standar/', 'Produk Standar'], ['/produk-custom/', 'Custom & Rapor'], ['/blog/', 'Blog']]
@@ -664,7 +653,7 @@ function blogDocument({ canonical, title, description, ogImage, jsonLd, body, fo
 ${jsonLd.map(ldScript).join('\n')}
 ${fontHead}
 ${GTAG_HEAD}
-<style>${BLOG_CSS}</style>
+<style>${BLOG_CSS}${extraCss}</style>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="/"><img src="/raporsekolah/img/logo.webp" width="420" height="94" alt="Agatha Felix Stationery, ke Beranda"></a><nav class="links" aria-label="Menu utama">${links}</nav>${waButton('', '<span><span class="long">Chat </span>WhatsApp</span>', 'header')}<details class="menu"><summary aria-label="Buka menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="Menu">${links}</nav></details></div></header>
@@ -672,7 +661,7 @@ ${GTAG_HEAD}
 ${body}
 </div></main>
 <footer><div class="wrap"><div>Agatha Felix Stationery · Pabrik map plastik di Bekasi Timur<br>WhatsApp <a href="https://wa.me/${SITE.whatsapp}" data-wa="kontak-footer" target="_blank" rel="noopener noreferrer">0822-1947-2613</a> · Senin–Sabtu, 08.00–17.00 WIB<br>Belanja Dana BOS: <a href="${SITE.siplah}" target="_blank" rel="noopener">SIPLah Eureka</a> · <a href="${SITE.inaproc}" target="_blank" rel="noopener">Katalog INAPROC</a></div><nav aria-label="Tautan situs"><a href="/">Beranda</a><a href="/produk-standar/">Katalog</a><a href="/produk-custom/">Map Custom</a><a href="/clear-holder-custom/">Clear Holder Custom</a><a href="/raporsekolah/">Rapor Sekolah</a><a href="/blog/">Blog</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a></nav></div></footer>
-<a class="wabubble" href="https://wa.me/${SITE.whatsapp}" data-wa="bubble" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">${WA_ICON}</a>
+${floatingWa ? `<a class="wabubble" href="https://wa.me/${SITE.whatsapp}" data-wa="bubble" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">${WA_ICON}</a>` : ''}
 <script>(function(){var d=document.querySelector('details.menu');if(!d)return;var s=d.querySelector('summary');d.addEventListener('toggle',function(){s.setAttribute('aria-label',d.open?'Tutup menu':'Buka menu');});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus();}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});})();</script>
 </body></html>
 `;
@@ -732,9 +721,36 @@ async function renderBody(bodyFn, standarWindow, where = 'artikel') {
 
 // Product landing pages (project/landing/pages.mjs) at /<slug>/: the blog's
 // reading layout, with Service, FAQPage and BreadcrumbList structured data.
+const breadcrumb = (items) => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.domain + item })),
+});
+
 async function buildLandings({ standarWindow, fontHead }) {
   const urls = [];
-  const taken = new Set([...PAGES.map((p) => p.canonical), ...STATIC_PAGES.map((p) => p.canonical), '/blog/', '/clear-holder/']);
+  const taken = new Set([...PAGES.map((p) => p.canonical), ...STATIC_PAGES.map((p) => p.canonical), '/blog/']);
+  const productSources = [
+    path.join(SRC, 'landing/standar.mjs'),
+    path.join(KIT, 'ProdukStandarSections.jsx'),
+    path.join(KIT, 'HargaStandar.jsx'),
+  ];
+  const modified = lastModified(productSources);
+  for (const fam of standarWindow.AfStandar.KATALOG.filter((f) => f.page)) {
+    const canonical = fam.page;
+    if (taken.has(canonical) || !/^\/[a-z0-9-]+\/$/.test(canonical)) throw new Error('Invalid product path ' + canonical);
+    taken.add(canonical);
+    const { group, ...page } = await standardPage(fam, standarWindow, { site: SITE, esc, blogImage, waButton });
+    const jsonLd = [
+      { '@context': 'https://schema.org', ...organizationSchema() },
+      breadcrumb([['Beranda', '/'], ['Produk Standar', '/produk-standar/'], [fam.name, canonical]]),
+      group,
+    ];
+    const out = path.join(DIST, canonical, 'index.html');
+    if (await exists(out)) throw new Error('Product clashes with ' + out);
+    await fs.mkdir(path.dirname(out), { recursive: true });
+    await fs.writeFile(out, blogDocument({ ...page, jsonLd, fontHead, current: '/produk-standar/', ogType: 'website', extraCss: productCss, floatingWa: false }));
+    urls.push([canonical, modified]);
+  }
   for (const page of LANDINGS) {
     const canonical = '/' + page.slug + '/';
     if (taken.has(canonical)) throw new Error('Landing page clashes with ' + canonical);
@@ -777,10 +793,6 @@ ${faq}
 }
 
 async function buildBlog({ standarWindow, fontHead }) {
-  const breadcrumb = (items) => ({
-    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-    itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.domain + item })),
-  });
   const org = { '@id': SITE.domain + '/#organization' };
   const seen = new Set();
   const cards = [];

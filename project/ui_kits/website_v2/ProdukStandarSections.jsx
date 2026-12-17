@@ -36,7 +36,7 @@ const PP = [['Bahan', 'Polypropylene'], ['Anti air', 'Waterproof']];
 
 const KATALOG = [
   {
-    slug: 'clear-holder', name: 'Clear Holder', color: 'orange', aud: ['kantor', 'sekolah'], badge: 'Populer',
+    slug: 'clear-holder', page: '/clear-holder/', name: 'Clear Holder', color: 'orange', aud: ['kantor', 'sekolah'], badge: 'Populer',
     desc: 'Buku display berisi kantong plastik bening. Dokumen tersusun rapi dan gampang dibolak-balik.',
     variants: [
       tipe('clear-holder-folio', 'Folio', 'Tipe Folio', [['Ukuran', '24 × 35 × 3,2 cm'], ...PP, ['Cetak logo', 'Bisa custom logo']], {
@@ -54,7 +54,7 @@ const KATALOG = [
     ],
   },
   {
-    slug: 'business-file', name: 'Business File', color: 'blue', aud: ['sekolah', 'kantor'], badge: 'Favorit',
+    slug: 'business-file', page: '/business-file/', name: 'Business File', color: 'blue', aud: ['sekolah', 'kantor'], badge: 'Favorit',
     desc: 'Map dengan kantong depan dan label di punggung. Bahan PP tebal, anti air, bisa dicetak logo.',
     variants: [
       tipe('business-file-a4', 'A4', 'Tipe A4', [['Ukuran', '21 × 29,7 cm'], ['Tebal', '0,18 mm'], ...PP, ['Cetak logo', 'Bisa custom logo']]),
@@ -65,7 +65,7 @@ const KATALOG = [
     ],
   },
   {
-    slug: 'map-kancing', name: 'Map Kancing', color: 'green', aud: ['sekolah', 'kantor'], badge: null,
+    slug: 'map-kancing', page: '/map-kancing/', name: 'Map Kancing', color: 'green', aud: ['sekolah', 'kantor'], badge: null,
     desc: 'Map amplop dengan kancing jepret. Bahan PP, anti air, muat kertas F4 dan A4.',
     variants: [
       tipe('map-kancing-tipis', 'Tipis', 'Tipe Folio Tipis', [['Ukuran', '25 × 36,3 cm'], ['Tebal', '0,12 mm · ringan'], ...PP, ['Muat', 'Kertas F4 & A4']], {
@@ -78,7 +78,7 @@ const KATALOG = [
     ],
   },
   {
-    slug: 'zipper-bag', name: 'Zipper Bag', color: 'purple', aud: ['sekolah', 'kantor'], badge: null,
+    slug: 'zipper-bag', page: '/zipper-bag/', name: 'Zipper Bag', color: 'purple', aud: ['sekolah', 'kantor'], badge: null,
     desc: 'Tas map beresleting, bahan PP anti air. Pilih model polos, setengah jaring, bertali, atau dengan name card.',
     variants: [
       tipe('zipper-bag-setengah-jaring', 'Jaring ½', 'Tipe Jaring ½', [['Ukuran', 'F4 · 39,4 × 27 × 3 cm'], ...PP, ['Model', 'Setengah jaring, isi terlihat'], ['Muat', 'Kertas F4 & alat tulis']], {
@@ -132,7 +132,7 @@ const KATALOG = [
     ],
   },
   {
-    slug: 'clear-sleeves', name: 'Clear Sleeves (Map L)', color: 'green', aud: ['sekolah', 'kantor'], badge: null,
+    slug: 'clear-sleeves', page: '/map-l/', name: 'Clear Sleeves (Map L)', color: 'green', aud: ['sekolah', 'kantor'], badge: null,
     desc: 'Map L transparan, ringan dan gampang dipakai. Warna-warni untuk mengelompokkan tugas dan dokumen.',
     variants: [
       tipe('clear-sleeves-a4', 'A4', 'Tipe A4', [['Ukuran', '21 × 29,7 cm'], ['Bahan', 'Polypropylene (PP)'], ['Anti air', 'Waterproof'], ['Pas untuk', 'Kertas A4, sertifikat, lampiran rapor']], {
@@ -219,6 +219,27 @@ const PS_CSS_ID = 'af-produk-standar';
   const tag = document.createElement('style');
   tag.id = PS_CSS_ID;
   tag.textContent = `
+  .af-ps-guide { display:flex; gap:8px 22px; flex-wrap:wrap; justify-content:center; font-weight:700; font-size: .88rem; margin-bottom:10px }
+  .af-ps-guide a, .af-ps-prices a { color:var(--af-green-deep); text-decoration:underline; text-underline-offset:3px }
+  .af-ps-guide a { padding-block:10px }
+  section.af-ps-prices[id] { scroll-margin-top:94px; max-width:920px; margin:42px auto 0 }
+  .af-ps-prices h2 { font:800 clamp(1.5rem,3vw,2rem)/1.2 var(--font-display); margin-bottom:14px }
+  .af-ps-prices table { width:100%; text-align:left; border-collapse:separate; border-spacing:0; border:2px solid var(--af-ink); border-radius:16px; overflow:hidden; background:white; font-size:.9rem; line-height:1.5 }
+  .af-ps-prices :is(th,td) { padding:12px 16px; vertical-align:top }
+  .af-ps-prices thead { background:var(--af-green-deep); color:white }
+  .af-ps-prices tbody tr+tr>* { border-top:1px solid var(--af-green-soft) }
+  .af-ps-prices td:last-child { font-weight:700; font-variant-numeric:tabular-nums }
+  @media(max-width:600px){
+    .af-ps-prices :is(th,td) { padding:10px 6px; overflow-wrap:anywhere }
+    .af-ps-prices table { font-size:.78rem; table-layout:fixed }
+    .af-ps-prices th:first-child { width:32% }
+    .af-ps-prices thead th:last-child { width:36% }
+  }
+  @media (max-width:360px) {
+    .af-ps-prices table { font-size:.75rem }
+    .af-ps-prices :is(th,td):nth-child(2) { padding-inline:2px }
+    .af-ps-prices thead th:last-child { width:39% }
+  }
   .af-ps-filters { position: sticky; top: 74px; z-index: 20; display: flex; gap: 8px; overflow-x: auto;
     scrollbar-width: none; padding: 12px var(--container-pad); margin: 0 calc(-1 * var(--container-pad)) 18px;
     background: var(--af-paper); border-bottom: 2px solid transparent; }
@@ -337,13 +358,34 @@ const PS_CSS_ID = 'af-produk-standar';
   document.head.appendChild(tag);
 })();
 
+function PriceComparison() {
+  return (
+    <section className="af-ps-prices" id="harga" aria-labelledby="harga-title">
+      <h2 id="harga-title">Harga dan ukuran map plastik</h2>
+      <table aria-labelledby="harga-title">
+        <thead><tr><th scope="col">Produk</th><th scope="col">Pilihan tipe</th><th scope="col">Harga mulai</th></tr></thead>
+        <tbody>{KATALOG.map((fam) => {
+          const from = mulaiDari(fam);
+          const types = fam.variants.map((v) => v.label).filter(Boolean).join(', ');
+          return <tr key={fam.slug}>
+            <th scope="row"><a href={fam.page || '#' + fam.slug}>{fam.name}</a></th>
+            <td>{types || 'Tanya ukuran'}</td>
+            <td>{from ? 'Mulai ' + rupiah(from.harga) + '/' + from.satuan : 'Tanya harga'}</td>
+          </tr>;
+        })}</tbody>
+      </table>
+      <p style={{ marginTop: 12 }}>Satu lusin berisi 12 pcs. Pilih nama produk untuk melihat detail atau menanyakan harga grosir.</p>
+    </section>
+  );
+}
+
 function KatalogCard({ fam, eager, priority, onOpen }) {
   const first = fam.variants[0];
   const types = fam.variants.map((v) => v.label).filter(Boolean);
   const mulai = mulaiDari(fam);
   return (
     <a
-      href={'#' + fam.slug}
+      href={fam.page || '#' + fam.slug}
       className="af-ps-card"
       aria-haspopup="dialog"
       onClick={(e) => {
@@ -423,6 +465,7 @@ function DetailSheet({ fam, vi, pos, total, onClose, onStep, onVariant }) {
             <h2 id="af-sheet-title" style={{ fontSize: 'clamp(1.6rem, 5vw, 2.1rem)' }}>{fam.name}</h2>
             {v.title ? <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, color: `var(--af-${fam.color}-deep)`, marginTop: 2 }}>{v.title}</div> : null}
             <p style={{ margin: '8px 0 0', fontSize: '.95rem', lineHeight: 1.7, color: 'var(--text-body)' }}>{fam.desc}</p>
+            {fam.page && <a href={fam.page + '?tipe=' + v.slug} style={{ textDecoration: 'underline' }}>Bandingkan tipe {fam.name}</a>}
           </div>
 
           {fam.variants.length > 1 ? (
@@ -597,6 +640,13 @@ function ProdukStandarPage() {
   const { Badge, Button } = DS2p;
   const [filter, setFilter] = React.useState('semua');
   const [openSlug, setOpenSlug] = React.useState(null);
+  const [readingPrices, setReadingPrices] = React.useState(false);
+  React.useEffect(() => {
+    if (!window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => setReadingPrices(entry.isIntersecting));
+    observer.observe(document.getElementById('harga'));
+    return () => observer.disconnect();
+  }, []);
   const shown = KATALOG.filter((f) => filter === 'semua' || f.aud.includes(filter));
   const open = openSlug ? findSlug(openSlug) : null;
   const typeCount = shown.reduce((n, f) => n + f.variants.length, 0);
@@ -616,7 +666,11 @@ function ProdukStandarPage() {
     const sync = () => setOpenSlug(slugFromHash(location.hash));
     sync();
     window.addEventListener('popstate', sync);
-    return () => window.removeEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
   }, []);
 
   function openProduct(slug) {
@@ -664,33 +718,39 @@ function ProdukStandarPage() {
             <h2 style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 }}>
               Daftar Produk Map Plastik
             </h2>
-            <div className="af-ps-filters" role="group" aria-label="Filter produk">
-              {FILTERS.map(([key, label, icon]) => {
-                const isOn = filter === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={isOn}
-                    onClick={() => setFilter(key)}
-                    style={{
-                      fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.88rem', cursor: 'pointer',
-                      background: isOn ? 'var(--af-green-deep)' : '#fff', color: isOn ? '#fff' : 'var(--af-ink)',
-                      border: '2px solid var(--af-ink)', borderRadius: 999, padding: '9px 18px',
-                      boxShadow: isOn ? '0 3px 0 var(--af-ink)' : 'none',
-                      transition: 'all 160ms var(--ease-pop)',
-                    }}
-                  >
-                    <window.AfLineIcon name={icon} /> {label}
-                  </button>
-                );
-              })}
-            </div>
-            <p className="af-ps-count" aria-live="polite" style={{ margin: '0 0 12px', fontSize: '.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-              {shown.length} produk, {typeCount} tipe · ketuk untuk lihat detail
-            </p>
-            <div className="af-ps-grid">
-              {shown.map((f, i) => <KatalogCard key={f.slug} fam={f} eager={i < 4} priority={i < 2} onOpen={() => openProduct(f.slug)} />)}
+            <nav className="af-ps-guide" aria-label="Panduan belanja">
+              <a href="#harga">Bandingkan harga</a>
+              <a href="/blog/jenis-map-plastik-dan-ukurannya/">Panduan jenis dan ukuran map</a>
+            </nav>
+            <div>
+              <div className="af-ps-filters" role="group" aria-label="Filter produk">
+                {FILTERS.map(([key, label, icon]) => {
+                  const isOn = filter === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={isOn}
+                      onClick={() => setFilter(key)}
+                      style={{
+                        fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.88rem', cursor: 'pointer',
+                        background: isOn ? 'var(--af-green-deep)' : '#fff', color: isOn ? '#fff' : 'var(--af-ink)',
+                        border: '2px solid var(--af-ink)', borderRadius: 999, padding: '9px 18px',
+                        boxShadow: isOn ? '0 3px 0 var(--af-ink)' : 'none',
+                        transition: 'all 160ms var(--ease-pop)',
+                      }}
+                    >
+                      <window.AfLineIcon name={icon} /> {label}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="af-ps-count" aria-live="polite" style={{ margin: '0 0 12px', fontSize: '.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                {shown.length} produk, {typeCount} tipe · ketuk untuk lihat detail
+              </p>
+              <div className="af-ps-grid">
+                {shown.map((f, i) => <KatalogCard key={f.slug} fam={f} eager={i < 4} priority={i < 2} onOpen={() => openProduct(f.slug)} />)}
+              </div>
             </div>
             <p style={{ textAlign: 'center', fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 28 }}>
               Harga di atas harga mulai. Untuk harga grosir per jumlah atau cek stok warna, chat kami dan sebutkan produk serta jumlahnya.
@@ -698,6 +758,7 @@ function ProdukStandarPage() {
             <div style={{ display: 'flex', justifyContent: 'center' }}>
               <Button color="wa" size="lg" data-wa="penutup" href={window.waLink('Halo Agatha Felix! Saya mau tanya katalog & daftar harga grosir.')} target="_blank" rel="noopener noreferrer"><window.WaGlyph2 /> Tanya Katalog &amp; Harga</Button>
             </div>
+            <PriceComparison />
           </div>
         </section>
 
@@ -715,7 +776,7 @@ function ProdukStandarPage() {
         </section>
       </main>
       <window.FooterV2 />
-      <window.FloatingWAV2 />
+      {!readingPrices && <window.FloatingWAV2 />}
       {open ? (
         <DetailSheet
           fam={open.fam}

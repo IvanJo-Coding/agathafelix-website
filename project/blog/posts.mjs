@@ -31,20 +31,21 @@ export const POSTS = [
     description:
       'Foto asli sampul raport dan map raport SD, SMP, SMA buatan pabrik kami: model jahit dan press, warna, logo poly emas, dan yang perlu disiapkan sekolah.',
     published: '2026-12-01',
-    updated: '2026-12-16',
+    updated: '2026-12-17',
     image: '/raporsekolah/img/jahit-red',
     imageAlt: 'Sampul raport SMA jahit maroon SMAK 1 Penabur Jakarta',
     body: (c) => `
-<p class="lead">Menjelang pembagian rapor, banyak sekolah mencari contoh sampul raport sebelum memesan. Foto-foto di bawah ini adalah sampul raport yang kami produksi di pabrik kami di Bekasi Timur untuk sekolah SD, SMP, dan SMA, lengkap dengan model, bahan, dan teknik logonya.</p>
+<p class="lead">Lihat sampul hijau tua berlogo emas untuk SDI Al Masnuniyah, lalu bandingkan tepi jahit dan press pada pesanan SMP. Semua contoh ini kami buat di pabrik Agatha Felix, Bekasi Timur.</p>
+<nav class="ask-inline" aria-label="Contoh berdasarkan jenjang"><a href="#sd">Contoh SD</a><a href="#smp">Contoh SMP</a><a href="#sma">Contoh SMA</a><a href="/raporsekolah/">Pesan sampul sekolah</a></nav>
 ${c.img('/raporsekolah/img/collection', 'Sampul raport dan map ijazah custom SMAK Penabur, SPH Lippo Cikarang, SMAK 1 Penabur Jakarta', 'Sebagian pesanan sekolah: SMAK Penabur, SPH Lippo Cikarang, SMAK 1 Penabur Jakarta')}
 
 <p>Sampul raport (ada juga yang menyebutnya map rapor atau cover rapor) adalah map tebal berlogo sekolah yang menyimpan lembar rapor siswa selama beberapa tahun.</p>
 
-<h2>Contoh sampul raport SD</h2>
+<h2 id="sd">Contoh sampul raport SD</h2>
 ${c.img('/raporsekolah/img/almasnuniyah', 'Sampul raport SD hijau tua hot print emas SDI Al Masnuniyah', 'SDI Al Masnuniyah · hijau tua · logo hot print emas')}
 <p>Untuk SDI Al Masnuniyah kami membuat sampul raport warna hijau tua dengan logo sekolah di-<em>hot print</em> (poly) emas. Warna sampul bebas mengikuti warna identitas sekolah. Untuk SD, nama sekolah dan logo yang besar dan jelas di bagian depan membantu orang tua mengenali rapor anaknya.</p>
 
-<h2>Contoh sampul raport dan map raport SMP</h2>
+<h2 id="smp">Contoh sampul raport dan map raport SMP</h2>
 ${c.gallery([
   ['/assets/portfolio/rapor-penabur-jahit-1', 'Sampul rapor jahit custom untuk SMPK Penabur Bintaro Jaya', 'SMPK Penabur Bintaro Jaya · jahit'],
   ['/assets/portfolio/rapor-press-bekasi', 'Map press custom untuk SMP Negeri 5 Kota Bekasi', 'SMP Negeri 5 Kota Bekasi · press'],
@@ -54,7 +55,7 @@ ${c.gallery([
 <p>Di SMP, sampul raport sering disebut map raport SMP. Siswa memakainya tiga tahun, dari kelas 7 sampai kelas 9, jadi bahan dan jahitannya perlu kuat. Empat contoh di atas semuanya pesanan SMP.</p>
 <p>SMPK Penabur Bintaro Jaya memakai model <strong>jahit</strong>. Tepi sampulnya dijahit sehingga kokoh dipakai bertahun-tahun, dan warna benangnya bisa dipilih. SMP Negeri 5 Kota Bekasi memilih model <strong>press</strong> yang tanpa jahitan, jadi tampilannya lebih polos dan resmi. SMP Evergreen Education juga memakai model press, dengan logo foil emas. Untuk SMPK Penabur Kota Modern kami memakai bahan cordura yang bertekstur kain.</p>
 
-<h2>Contoh sampul raport SMA</h2>
+<h2 id="sma">Contoh sampul raport SMA</h2>
 ${c.gallery([
   ['/raporsekolah/img/jahit-red', 'Sampul raport SMA jahit maroon SMAK 1 Penabur Jakarta', 'SMAK 1 Penabur Jakarta · jahit maroon'],
   ['/raporsekolah/img/jahit-navy', 'Sampul rapor jahit navy SMAK 5 Penabur Jakarta dengan sudut logam', 'SMAK 5 Penabur Jakarta · jahit navy, sudut logam'],
@@ -102,7 +103,7 @@ ${c.wa('Halo Agatha Felix, saya lihat contoh sampul raport di blog. Saya mau tan
     description:
       'Kenali jenis map plastik (clear holder, map kancing, business file, map L, zipper bag, dan lainnya), ukuran A4, Folio, A3, A5, dan harga mulainya.',
     published: '2026-12-01',
-    updated: '2026-12-01',
+    updated: '2026-12-17',
     image: '/assets/products/clear-holder-spread',
     imageAlt: 'Map plastik Agatha Felix aneka warna',
     body: (c) => `

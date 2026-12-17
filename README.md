@@ -326,6 +326,14 @@ starts as `null`, and the page shows "Harga dikirim di penawaran" until all the
 numbers a visitor's choices need are filled in. `npm test` checks that the price
 file has a slot for every option.
 
+## Standard product pages
+
+The build generates /clear-holder/, /business-file/, /map-kancing/, /map-l/
+and /zipper-bag/ from the catalogue. The page paths live on KATALOG in
+ProdukStandarSections.jsx. Intro text and product photos are configured in
+project/landing/standar.mjs. A ?tipe= parameter highlights the matching type.
+Existing /produk-standar/# links still open the interactive catalogue sheet.
+
 ## Standard product prices
 
 The price list on `/produk-standar/` (the "Daftar Harga" section, each type's

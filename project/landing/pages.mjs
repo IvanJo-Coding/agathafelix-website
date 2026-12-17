@@ -19,7 +19,7 @@ export const LANDINGS = [
     h1: 'Clear Holder Custom Logo untuk Sekolah, Kantor, dan Acara',
     description:
       'Clear holder custom logo langsung dari pabrik di Bekasi: logo poly di sampul PP atau sampul full printing. Mulai 50 pcs, mockup gratis sebelum produksi.',
-    updated: '2026-12-01',
+    updated: '2026-12-17',
     image: '/raporsekolah/img/clearholder',
     imageAlt: 'Clear holder custom kuning SMPK 3 Penabur Jakarta dengan logo poly biru tua',
     produk: 'Clear holder custom logo',
@@ -60,7 +60,7 @@ ${c.gallery([
 <li><strong>Isi</strong>: kantong plastik mika atau PP bening, 20 sampai 120 lembar.</li>
 <li><strong>Tambahan</strong>: jendela nama di sampul.</li>
 </ul>
-<p>Minimal 50 pcs per desain. Desain dan mockup kami buatkan gratis, dan produksi baru berjalan setelah Anda menyetujui tampilannya. Clear holder polos tanpa logo juga tersedia di <a href="/produk-standar/#clear-holder">katalog</a>, mulai ${c.mulai('clear-holder')}.</p>
+<p>Minimal 50 pcs per desain. Desain dan mockup kami buatkan gratis, dan produksi baru berjalan setelah Anda menyetujui tampilannya. Clear holder polos tanpa logo juga tersedia di <a href="/clear-holder/">halaman Clear Holder standar</a>, mulai ${c.mulai('clear-holder')}.</p>
 ${c.ask('Mau lihat dulu seperti apa clear holder dengan logo Anda? Kirim logonya, kami buatkan mockup gratis.', 'Halo Agatha Felix, saya mau tanya clear holder custom logo. Saya kirim logonya di chat ini.', 'Minta mockup gratis')}
 
 <h2>Coba sendiri sebelum memesan</h2>

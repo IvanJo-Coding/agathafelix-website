@@ -189,7 +189,7 @@ test('the privacy page offers the Clarity choice and the bar explains it', () =>
   assert.match(html, /<button type="button" data-af-consent="granted"[^>]*>Izinkan<\/button><button type="button" data-af-consent="denied"[^>]*>Tolak<\/button>/);
   assert.match(html, /<h3>Microsoft Clarity<\/h3>[\s\S]*?Cookie analitik, bisa Anda tolak/);
   assert.ok(!html.includes('Tanpa cookie</span>'), 'Clarity is no longer described as always cookieless');
-  assert.match(read('dist/raporsekolah/index.html'), /id="privasi"[\s\S]*Clarity hanya memakai cookie bila Anda mengizinkannya/);
+  assert.match(read('dist/raporsekolah/index.html'), /id="privasi"[\s\S]*cookie analitik Clarity aktif sejak awal kecuali Anda menolaknya[\s\S]*href="\/kebijakan-privasi\/#izin-clarity"/);
   // Browsers expose an element's id as a window property, and Clarity's own loader reads window.clarity.
   for (const file of ['index.html', 'produk-standar/index.html', 'produk-custom/index.html', 'raporsekolah/index.html', 'kebijakan-privasi/index.html']) {
     assert.ok(!/\b(id|name)="clarity"/.test(read('dist/' + file)), file + ' has an element named "clarity"');
@@ -319,7 +319,7 @@ test('GA4 shares the Google loader and contact events never carry the WhatsApp m
 test('a WhatsApp click is a GA4 lead with its page type and button location; a zoomed photo names itself', () => {
   const ga4 = withAnalytics.googleAnalyticsId;
   const events = (live, name) => googleCalls(live.window).filter((e) => e[0] === 'event' && e[1] === name).map((e) => e[2]);
-  for (const [pathname, type] of [['/', 'beranda'], ['/produk-standar/', 'produk_standar'], ['/raporsekolah/', 'rapor_sekolah'], ['/kebijakan-privasi/', 'kebijakan_privasi'], ['/blog/jenis-map-plastik-dan-ukurannya/', 'blog']]) {
+  for (const [pathname, type] of [['/', 'beranda'], ['/produk-standar/', 'produk_standar'], ...standardPaths.map((p) => [p, 'produk_standar']), ['/raporsekolah/', 'rapor_sekolah'], ['/kebijakan-privasi/', 'kebijakan_privasi'], ['/blog/jenis-map-plastik-dan-ukurannya/', 'blog']]) {
     const live = tracking('agatha-felix.com', pathname, {}, withAnalytics);
     live.click(wa, '_blank', { 'data-wa': 'bubble' });
     assert.deepEqual(events(live, 'generate_lead'), [{ send_to: ga4, method: 'whatsapp_klik', page_type: type, button_location: 'mengambang' }], pathname);
@@ -559,7 +559,7 @@ test('map ijazah has its own #ijazah section with real ijazah photos and its own
   assert.match(html, /<h2[^>]*>Contoh Sampul Raport SD, SMP &amp; SMA yang Sudah Kami Buat<\/h2>/);
   // "Lihat juga": picture links to the catalogue and the custom page.
   const more = html.slice(html.indexOf('id="lihatJuga"'), html.indexOf('</section>', html.indexOf('id="lihatJuga"')));
-  assert.match(more, /href="\/produk-standar\/#clear-holder"><img [^>]*src="\/assets\/products\/clear-holder-480\.webp"/);
+  assert.match(more, /href="\/clear-holder\/"><img [^>]*src="\/assets\/products\/clear-holder-480\.webp"/);
   assert.match(more, /href="\/produk-custom\/"><img /);
   // Search Console (16 Dec): the article had no referring page. This one is the most visited.
   assert.match(more, /href="\/blog\/contoh-sampul-raport-sd-smp-sma\/"><img /);
@@ -582,16 +582,14 @@ test('old .html addresses forward to their clean URL (Search Console duplicates)
   assert.ok(!read('dist/produk-standar/index.html').includes(redirect));
   assert.ok(!read('dist/sitemap.xml').includes('.html<'), 'no .html address in the sitemap');
 });
-test('/clear-holder/ forwards to the clear holder in the catalogue; the sitemap dates each page by its own source', () => {
-  const stub = read('dist/clear-holder/index.html');
-  assert.match(stub, /<link rel="canonical" href="https:\/\/agatha-felix\.com\/produk-standar\/">/);
-  assert.match(stub, /window\.location\.replace\('\/produk-standar\/' \+ window\.location\.search \+ '#clear-holder'\)/);
-  assert.match(stub, /<meta http-equiv="refresh" content="0; url=https:\/\/agatha-felix\.com\/produk-standar\/#clear-holder">/);
+const standardPaths = ['/clear-holder/', '/business-file/', '/map-kancing/', '/zipper-bag/', '/map-l/'];
+test('sitemap includes each catalogue page once with its own lastmod', () => {
   const sitemap = read('dist/sitemap.xml');
-  assert.ok(!sitemap.includes('/clear-holder/<'), 'a forwarding page stays out of the sitemap');
   const entries = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]+)<\/lastmod>\s*)?<\/url>/g)];
-  // Five site pages, plus the blog and the product landing pages (checked in their own tests).
-  assert.equal(entries.filter(([, loc]) => !loc.includes('/blog/') && !loc.includes('/clear-holder-custom/')).length, 5);
+  const urls = new Set(entries.map(([, loc]) => loc));
+  assert.equal(entries.length, urls.size);
+  for (const p of standardPaths) assert.ok(urls.has('https://agatha-felix.com' + p));
+  assert.equal(entries.filter(([, loc]) => !loc.includes('/blog/') && !loc.includes('/clear-holder-custom/')).length, 5 + standardPaths.length);
   for (const [, loc, lastmod] of entries) assert.match(lastmod || '', /^20\d\d-\d\d-\d\d$/, loc + ' has a lastmod');
 });
 test('client logos are square 240 px tiles, light, and all present', async () => {
@@ -1022,17 +1020,79 @@ test('/produk-standar/ marks up each priced product with the same "Mulai" price 
   for (const p of products) {
     assert.equal(p['@type'], 'Product');
     const o = p.offers;
-    assert.equal(o['@type'], 'AggregateOffer');
+    assert.equal(o['@type'], 'Offer');
     assert.equal(o.priceCurrency, 'IDR');
-    assert.ok(!('highPrice' in o) && !('price' in o), p.name + ' exposes more than the starting price');
-    const unit = o.eligibleQuantity ? 'lusin' : 'pcs';
-    const shown = 'Mulai Rp' + o.lowPrice.toLocaleString('id-ID') + '/' + unit;
-    assert.ok(body.includes(shown), `${p.name}: schema says "${shown}", the page does not`);
-    assert.ok(p.url.startsWith('https://agatha-felix.com/produk-standar/#'), p.name);
+    assert.ok(!('eligibleQuantity' in o) && !('offerCount' in o));
+    const dozen = ['Business File', 'Map Kancing', 'Clear Sleeves (Map L)', 'Map Tali'].includes(p.name);
+    const unit = dozen ? 'lusin' : 'pcs';
+    assert.deepEqual(o.priceSpecification.referenceQuantity, {
+      '@type': 'QuantitativeValue', value: 1, unitText: unit, unitCode: dozen ? 'DZN' : 'C62',
+    });
+    assert.equal(o.priceSpecification.price, o.price);
+    const shown = 'Mulai Rp' + o.price.toLocaleString('id-ID') + '/' + unit;
+    const card = body.split('<h3 style=').find((part) => part.includes('>' + p.name + '</h3>'));
+    assert.ok(card?.split('</a>')[0].includes(shown), p.name + ' expected ' + shown);
+    assert.ok(standardPaths.includes(new URL(p.url).pathname) || p.url.startsWith('https://agatha-felix.com/produk-standar/#'), p.name);
     for (const img of p.image) assert.ok(fs.existsSync(path.join('dist', new URL(img).pathname)), p.name + ' image missing: ' + img);
   }
   // Every card with a starting price is marked up; "tanya harga" cards are not.
   assert.equal(products.length, (body.match(/Mulai Rp[\d.]+\/(?:pcs|lusin)<\/span>/g) || []).length);
+});
+test('product pages compare real variants and keep the matching WhatsApp message, photo, offer and sheet link', () => {
+  const window = {};
+  for (const name of ['HargaStandar', 'ProdukStandarSections']) vm.runInNewContext(read('dist/js/' + name + '.js'), { window });
+  const catalogue = read('dist/produk-standar/index.html');
+  const guide = read('dist/blog/jenis-map-plastik-dan-ukurannya/index.html');
+  const titles = new Set();
+  for (const url of standardPaths) {
+    const fam = window.AfStandar.KATALOG.find((f) => f.page === url);
+    const html = read('dist' + url + 'index.html');
+    const canonical = 'https://agatha-felix.com' + url;
+    assert.ok(html.includes('<link rel="canonical" href="' + canonical + '">'));
+    assert.doesNotMatch(html, /http-equiv="refresh"|location\.replace|noindex/);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1);
+    const title = html.match(/<title>(.*?)<\/title>/)[1];
+    assert.ok(title.length <= 65 && !titles.has(title), title);
+    titles.add(title);
+    assert.ok(html.match(/<meta name="description" content="([^"]+)"/)[1].length <= 155);
+    for (const page of [catalogue, guide]) assert.ok(page.includes('href="' + url + '"'), url);
+    for (const [, link] of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)) {
+      assert.ok(fs.existsSync(path.join('dist', new URL(link, canonical).pathname)), link);
+    }
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    assert.equal(blocks.find((x) => x['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, canonical);
+    assert.ok(html.includes('data-wa="header"') && !html.includes('class="wabubble"'));
+    const group = blocks.find((x) => x['@type'] === 'ProductGroup');
+    assert.equal(group.url, canonical);
+    assert.equal(group.hasVariant.length, fam.variants.length);
+    for (const v of fam.variants) {
+      const p = group.hasVariant.find((x) => x.sku === v.slug);
+      assert.equal(p.url, canonical + '?tipe=' + v.slug);
+      assert.equal(p.offers.url, p.url);
+      for (const img of p.image) assert.ok(fs.existsSync(path.join('dist', new URL(img).pathname)), img);
+      const [price, unit] = window.HARGA_STANDAR.mulai[v.slug];
+      assert.equal(p.offers.price, price);
+      assert.equal(p.offers.priceSpecification.referenceQuantity.unitText, unit);
+      assert.equal(p.offers.priceSpecification.referenceQuantity.value, 1);
+      const row = html.split('data-tipe="' + v.slug + '"')[1].split('</section>')[0];
+      assert.ok(row.includes('Mulai Rp' + price.toLocaleString('id-ID') + '/' + unit));
+      assert.ok(row.includes('href="/produk-standar/#' + v.slug + '"'));
+      assert.ok(row.includes('data-wa="standar-' + v.slug + '"'));
+      const chat = new URL(row.match(/href="(https:\/\/wa.me\/6282219472613\?text=[^"]+)"/)[1]);
+      assert.ok(chat.searchParams.get('text').includes(fam.name + ' ' + v.label));
+    }
+  }
+});
+test('catalogue offers and comparison table are readable before hydration', () => {
+  const html = read('dist/produk-standar/index.html');
+  assert.ok(html.includes('Map Plastik A4 &amp; Folio'));
+  assert.ok(html.includes('href="/blog/jenis-map-plastik-dan-ukurannya/"'));
+  assert.ok(html.includes('href="#harga"'));
+  const table = html.split('<table aria-labelledby="harga-title">')[1].split('</table>')[0];
+  assert.equal((table.match(/scope="row"/g) || []).length, 10);
+  assert.ok(table.includes('Mulai Rp35.000/lusin') && table.includes('Mulai Rp20.000/pcs'));
+  const rapor = read('dist/blog/contoh-sampul-raport-sd-smp-sma/index.html');
+  for (const key of ['sd', 'smp', 'sma']) assert.ok(rapor.includes('href="#' + key + '"') && rapor.includes('id="' + key + '"'));
 });
 test('each page owns one search intent: unique short titles and descriptions, rapor only on the rapor page', () => {
   const unescape = (s) => s.replace(/&amp;/g, '&');
