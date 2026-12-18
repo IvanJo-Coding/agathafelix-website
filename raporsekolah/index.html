@@ -385,14 +385,14 @@ footer details p{color:rgba(255,255,255,.72)}
 </div>
 </div>
 <div class="hero-more">
-<p class="hero-sub">Map raport atau sampul raport (cover raport) jahit atau press untuk sekolah Anda. Sudah punya contoh? Kirim foto map yang sekarang dipakai lewat WhatsApp; kami bantu cocokkan bahan, logo, dan harga per pcs.</p>
+<p class="hero-sub">Cetak map raport dan sampul raport dengan logo sekolah di pabrik kami di Bekasi. Pilih model jahit atau press. Kirim foto sampul lama untuk mencocokkan bahan dan menghitung harga per pcs.</p>
 <p class="kirim"><b>Cukup kirim foto map contoh</b>, tampak luar &amp; dalam. Jumlah, tanggal, dan kota bisa menyusul di chat.</p>
 <div class="hero-chips">
 <span class="chip"><svg viewBox="0 0 24 24" style="color:var(--blue-deep)"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>Gratis ongkir Jabodetabek min. 50 pcs</span>
 <span class="chip"><svg viewBox="0 0 24 24" style="color:var(--purple)"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>5–14 hari kerja</span>
 </div>
 <nav class="hero-jump" aria-label="Panduan pesanan rapor">
-<a href="#model">Model jahit &amp; press</a>
+<a href="#model">Sampul raport jahit &amp; press</a>
 <a href="#spesifikasi">Harga &amp; bahan</a>
 <a href="#ijazah">Map ijazah</a>
 <a href="#hasil">Contoh hasil</a>
@@ -472,7 +472,11 @@ footer details p{color:rgba(255,255,255,.72)}
 <option>1–3 bulan lagi</option>
 <option>Belum pasti, masih survei harga</option>
 </select></label>
-<fieldset class="f"><legend>Model rapor</legend>
+<label class="f"><span>Produk</span><select name="produk">
+<option value="rapor">Sampul rapor</option>
+<option value="ijazah">Map ijazah</option>
+</select></label>
+<fieldset class="f"><legend>Model sampul</legend>
 <div class="f-row">
 <label><input type="radio" name="model" value="jahit"> Jahit</label>
 <label><input type="radio" name="model" value="press"> Press / Hot Print</label>
@@ -553,15 +557,16 @@ Lanjut ke WhatsApp</button>
 <div>
 <span class="eyebrow">Map Ijazah</span>
 <h2 style="margin-top:10px">Map Ijazah &amp; Sampul Ijazah Custom Logo Sekolah</h2>
-<p style="margin-top:12px;max-width:34em">Map ijazah (ada juga yang menyebutnya sampul ijazah atau cover ijazah) kami buat dengan pilihan yang sama seperti map raport, jadi rapor dan ijazah sekolah Anda bisa seragam.</p>
+<p style="margin-top:12px;max-width:34em">Pesan map ijazah berlogo sekolah langsung dari pabrik di Bekasi. Mulai 50 pcs per desain dan warna. Kami siapkan desain dan mockup gratis sebelum produksi.</p>
 <ul class="ijz-list">
 <li><b>Jahit atau press.</b> Press tanpa jahitan, memberi kesan resmi.</li>
 <li><b>Bahan TPK atau linen</b> tekstur pasir (linen khusus model press).</li>
 <li><b>Logo poly / hot print</b> emas atau silver.</li>
-<li><b>Satu desain, beberapa warna.</b> Minimal 50 pcs per warna.</li>
-<li><b>Harga sama seperti map raport</b>, langsung dari pabrik.</li>
+<li><b>Produksi 5–14 hari kerja</b> setelah desain disetujui dan DP masuk.</li>
+<li><b>Perkiraan harga map ijazah</b> sekitar Rp50.000/pcs untuk 100 pcs. Harga akhir mengikuti spesifikasi.</li>
 </ul>
 <a class="btn btn-wa" href="https://wa.me/6282219472613" target="_blank" rel="noopener noreferrer" data-wa="ijazah" data-msg="ijazah">Minta Harga Map Ijazah</a>
+<nav class="hero-jump" aria-label="Pilihan pesanan ijazah"><a href="#leadForm" data-produk="ijazah">Isi detail pesanan ijazah</a><a href="#model">Lihat sampul raport</a></nav>
 </div>
 <div class="ijz-photos" data-zoom-group>
 <figure><img loading="lazy" decoding="async" src="img/stack-alazhar-480.webp" srcset="img/stack-alazhar-480.webp 480w, img/stack-alazhar-800.webp 800w, img/stack-alazhar.webp 1090w" sizes="(max-width:960px) calc(50vw - 31px), 260px" alt="Map ijazah custom Al-Azhar Kelapa Gading lima pilihan warna" data-zoom="img/stack-alazhar.webp" role="button" tabindex="0" aria-label="Perbesar foto: Map ijazah custom Al-Azhar Kelapa Gading lima pilihan warna"><figcaption>Al-Azhar Kelapa Gading<b>Map ijazah, 5 pilihan warna</b></figcaption></figure>
@@ -748,13 +753,18 @@ function waLink(msg){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg)
    The Ads conversion for these clicks is sent once, by af-site.js, which also
    sends the klik_whatsapp and klik_telepon events (with the button name). */
 var MODEL={jahit:'Rapor Jahit',press:'Rapor Press / Hot Print'},PENDEK={jahit:'Jahit',press:'Press'},model='';
-var TANYA='Halo Agatha Felix, saya mau tanya sampul rapor custom untuk sekolah/lembaga kami.';
-function pilihan(){return model?' model '+MODEL[model]:''}
-function contoh(){return 'Halo Agatha Felix, saya mau minta harga map rapor / ijazah custom'+pilihan()+'. Saya kirim foto contohnya ya.'}
-function bantu(){return 'Halo Agatha Felix, saya mau buat map rapor / ijazah custom'+pilihan()+', tapi belum punya contoh. Mohon dibantu '+(model?'ya.':'pilih modelnya ya.')}
+// Keep the product through jumps to the form. A deliberate product change wins.
+var isIjazah=location.hash==='#ijazah';
+function produk(){return isIjazah?'map ijazah':'sampul rapor'}
+function jenisMap(){return isIjazah?'map ijazah':'map rapor / ijazah'}
+function namaModel(k){return isIjazah&&MODEL[k]?MODEL[k].replace('Rapor','Ijazah'):MODEL[k]}
+function tanya(){return 'Halo Agatha Felix, saya mau tanya '+(isIjazah?'map ijazah':'map rapor atau ijazah')+' custom untuk sekolah/lembaga kami.'}
+function pilihan(){return model?' model '+namaModel(model):''}
+function contoh(){return 'Halo Agatha Felix, saya mau minta harga '+jenisMap()+' custom'+pilihan()+'. Saya kirim foto contohnya ya.'}
+function bantu(){return 'Halo Agatha Felix, saya mau buat '+jenisMap()+' custom'+pilihan()+', tapi belum punya contoh. Mohon dibantu '+(model?'ya.':'pilih modelnya ya.')}
 function ijazah(){return 'Halo Agatha Felix, saya mau minta harga map ijazah custom. Saya kirim foto contohnya ya.'}
 function pengadaan(){return 'Halo Agatha Felix, sekolah kami mau pesan sampul rapor / map ijazah custom lewat SIPLah atau INAPROC (Dana BOS). Bagaimana caranya?'}
-var PESAN={tanya:function(){return TANYA},bantu:bantu,ijazah:ijazah,pengadaan:pengadaan};
+var PESAN={tanya:tanya,bantu:bantu,ijazah:ijazah,pengadaan:pengadaan};
 /* The Dana BOS stamp lands once, when its slips come into view. Without
    IntersectionObserver, or with reduced motion, it simply stays in place. */
 (function(){var zone=document.querySelectorAll('[data-cap-zone]')[0],cap=zone&&zone.querySelectorAll('.cap')[0];
@@ -812,10 +822,10 @@ var f=document.getElementById('leadForm'),err=document.getElementById('leadErr')
 var toggle=document.getElementById('formToggle');
 /* quote_start, once per page: opening the form or its first field, whichever comes first. */
 var mulai=false;
-function mulaiPenawaran(){if(mulai)return;mulai=true;step('quote_start',{product_id:'sampul-rapor',quote_mode:'form'})}
+function mulaiPenawaran(){if(mulai)return;mulai=true;step('quote_start',{product_id:isIjazah?'map-ijazah':'sampul-rapor',quote_mode:'form'})}
 function bukaForm(buka){f.hidden=!buka;toggle.setAttribute('aria-expanded',String(buka));if(buka)mulaiPenawaran()}
 toggle.addEventListener('click',function(){bukaForm(f.hidden)});
-document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a');if(a&&a.getAttribute('href')==='#leadForm')bukaForm(true)});
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a');if(a&&a.getAttribute('href')==='#leadForm'){if(a.getAttribute('data-produk')==='ijazah')pilihProduk(true);bukaForm(true)}});
 if(location.hash==='#leadForm')bukaForm(true);
 function step(name,params){if(window.AFTracking&&AFTracking.noteStep)AFTracking.noteStep(name,params||{})}
 f.addEventListener('focusin',mulaiPenawaran);
@@ -831,13 +841,24 @@ b.closest('.model').classList.toggle('dipilih',on)});
 if(f.elements.model)f.elements.model.value=model||'belum';
 var note=document.getElementById('modelNote');
 note.hidden=!model;
-note.innerHTML=model?'Model dipilih: <b>'+MODEL[model]+'</b>. Sudah masuk ke pesan WhatsApp dan <a href="#leadForm">detail pesanan</a>.':'';
-document.getElementById('hargaModel').textContent=model?'Minta Harga '+MODEL[model]:'Minta Harga per Pcs';
+note.innerHTML=model?'Model dipilih: <b>'+namaModel(model)+'</b>. Sudah masuk ke pesan WhatsApp dan <a href="#leadForm">detail pesanan</a>.':'';
+document.getElementById('hargaModel').textContent=model?'Minta Harga '+namaModel(model):'Minta Harga per Pcs';
 setLinks();
 if(catat&&model)step('model_select',{model:model})}
 document.querySelectorAll('[data-model]').forEach(function(b){b.addEventListener('click',function(){
 var k=b.getAttribute('data-model');pilihModel(k===model?'':k,true)})});
-f.addEventListener('change',function(e){if(e.target.name==='model')pilihModel(e.target.value,true)});
+function pilihProduk(ijazah){
+isIjazah=ijazah;
+if(f.elements.produk)f.elements.produk.value=ijazah?'ijazah':'rapor';
+pilihModel(model,false)}
+if(f.elements.produk)f.elements.produk.value=isIjazah?'ijazah':'rapor';
+addEventListener('hashchange',function(){
+if(location.hash==='#ijazah')pilihProduk(true);
+else if(location.hash==='#model'||location.hash==='#hero'||!location.hash)pilihProduk(false);
+if(location.hash==='#leadForm'&&f.hidden)bukaForm(true)});
+f.addEventListener('change',function(e){
+if(e.target.name==='produk')pilihProduk(e.target.value==='ijazah');
+if(e.target.name==='model')pilihModel(e.target.value,true)});
 // A form the browser restored on Back keeps its model.
 if(f.elements.model&&MODEL[f.elements.model.value])pilihModel(f.elements.model.value);
 function invalid(names,html,type){
@@ -857,8 +878,9 @@ if(!Number.isInteger(jumlah))return invalid(['jumlah'],'Isi jumlah dengan angka 
 if(!(jumlah>=50))return invalid(['jumlah'],'Minimal pesan custom 50 pcs per desain. Untuk jumlah lebih kecil, lihat <a href="/produk-standar/">produk standar siap kirim</a>.','di_bawah_minimum');
 err.hidden=true;
 var m=MODEL[v('model')]?v('model'):'belum';
-var lines=['Halo Agatha Felix, saya mau minta penawaran sampul rapor custom.','',
-'Sekolah/lembaga: '+v('sekolah'),'Model: '+(MODEL[m]||'belum tahu, mohon disarankan'),'Jumlah: '+jumlah+' pcs','Kota pengiriman: '+v('kota'),'Dibutuhkan: '+v('waktu')];
+if(v('produk'))isIjazah=v('produk')==='ijazah';
+var lines=['Halo Agatha Felix, saya mau minta penawaran '+produk()+' custom.','',
+'Sekolah/lembaga: '+v('sekolah'),'Model: '+(namaModel(m)||'belum tahu, mohon disarankan'),'Jumlah: '+jumlah+' pcs','Kota pengiriman: '+v('kota'),'Dibutuhkan: '+v('waktu')];
 if(v('pic'))lines.push('Nama PIC: '+v('pic'));
 lines.push('',v('contoh')==='belum'?'Kami belum punya contoh map. Mohon dibantu saran model dan harganya.':'Saya kirim foto contoh map kami (tampak luar & dalam) setelah pesan ini. Mohon dibantu harganya.');
 var url=waLink(lines.join('\n'));
