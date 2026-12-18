@@ -466,7 +466,7 @@ function landingForm(fields, { blocked = false, before, hash = '' } = {}) {
   const element = { addEventListener() {}, classList: { add() {}, remove() {} }, hidden: true };
   const input = () => ({ style: {}, focus() { out.focused = true; } });
   // hidden: true, as the markup starts it.
-  const form = { hidden: true, addEventListener: (type, fn) => { out[type] = fn; }, elements: { sekolah: input(), jumlah: input(), kota: input() } };
+  const form = { hidden: true, addEventListener: (type, fn) => { out[type] = fn; }, elements: { sekolah: input(), jumlah: input(), kota: input(), produk: input() } };
   const toggle = { attrs: {}, addEventListener: (type, fn) => { if (type === 'click') out.toggleClick = fn; }, setAttribute(k, v) { this.attrs[k] = v; } };
   Object.assign(out, { form, toggle, steps: [] });
   const link = (wa, msg) => ({ href: '', addEventListener() {}, getAttribute: (k) => ({ 'data-wa': wa, 'data-msg': msg }[k] ?? null) });
@@ -479,7 +479,7 @@ function landingForm(fields, { blocked = false, before, hash = '' } = {}) {
   vm.runInNewContext(code, { window: { open: (url) => { out.opened = url; }, AFTracking }, AFTracking, location,
     document: { addEventListener: (type, fn) => { if (type === 'click') out.docClick = fn; }, querySelectorAll: (sel) => sel.startsWith('[data-wa]') ? out.links : [],
       getElementById: (id) => id === 'leadForm' ? form : id === 'leadErr' ? (out.err = element) : id === 'formToggle' ? toggle : element },
-    addEventListener() {}, setTimeout() {},
+    addEventListener(type, fn) { if (type === 'hashchange') out.jump = (anchor) => { location.hash = anchor; fn(); }; }, setTimeout() {},
     sessionStorage: { setItem: (_, value) => { if (blocked) throw Error('storage blocked'); out.saved = JSON.parse(value); } },
     FormData: class { get(key) { return fields[key]; } },
   });
@@ -1918,4 +1918,34 @@ test('a click to the SIPLah or INAPROC store is a klik_marketplace in GA4, never
   const preview = tracking('localhost', '/raporsekolah/', {}, withAnalytics);
   preview.click('https://siplah.eurekabookhouse.co.id/mitra/1007443', '_blank', {});
   assert.equal(events(preview, 'klik_marketplace').length, 0, 'nothing is sent from a preview');
+});
+
+test('ijazah deep link keeps the product on header, quick quote, help and form', () => {
+  const out = landingForm({ ...leadFields, model: 'press' }, { hash: '#ijazah', before(o) {
+    o.change({ target: { name: 'model', value: 'press' } });
+    o.jump('#leadForm');
+  } });
+  assert.equal(out.form.elements.produk.value, 'ijazah');
+  for (const link of out.links) {
+    const message = new URL(link.href).searchParams.get('text');
+    assert.match(message, /map ijazah/);
+    assert.doesNotMatch(message, /rapor/i);
+  }
+  assert.match(decodeURIComponent(out.opened), /penawaran map ijazah custom[\s\S]*Model: Ijazah Press/);
+  assert.equal(out.steps.filter(x=>x==='wa:form').length, 1);
+  assert.equal(out.saved.url, out.opened);
+});
+test('school product can be switched in-page and explicitly in the form', () => {
+  const out = landingForm(leadFields, { before(o) {
+    o.jump('#ijazah');
+    assert.equal(o.form.elements.produk.value, 'ijazah');
+    o.jump('#model');
+    assert.equal(o.form.elements.produk.value, 'rapor');
+    o.change({target:{name:'produk',value:'ijazah'}});
+  } });
+  assert.match(decodeURIComponent(out.opened), /penawaran map ijazah/);
+  const back = landingForm(leadFields, { hash:'#ijazah', before(o) {
+    o.change({target:{name:'produk',value:'rapor'}});
+  } });
+  assert.match(decodeURIComponent(back.opened), /penawaran sampul rapor/);
 });
