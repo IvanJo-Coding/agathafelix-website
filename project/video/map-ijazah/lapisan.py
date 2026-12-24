@@ -1,4 +1,4 @@
-# Memecah foto Al-Azhar jadi lapisan PNG di public/ untuk animasi Remotion.
+# Memecah foto Al-Azhar jadi lapisan PNG di public/ untuk animasinya.
 import cv2,numpy as np
 O='public/'
 im=cv2.imread('../../static/raporsekolah/img/stack-alazhar.webp')

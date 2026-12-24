@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from './frame.jsx';
 
 // Foto asli map ijazah Al-Azhar Kelapa Gading, dipisah per lapisan. Frame
 // pertama dan terakhir sama dengan fotonya, jadi poster halaman tidak melompat.
