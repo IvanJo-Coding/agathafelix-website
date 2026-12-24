@@ -532,11 +532,11 @@ function landingPage({ cards = [] } = {}) {
 }
 test('the landing page matches the "Rapor & Ijazah" campaign, and a missing clip is no empty box', () => {
   const html = read('dist/raporsekolah/index.html');
-  // Title and H1 use the Ads keywords word for word ("map raport", "sampul raport", "map ijazah") for Quality Score (2026-12-11).
-  // "map ijazah" left the title for its own page, /map-ijazah/ (2026-12-24); the H1 and #ijazah keep it while the Ijazah ads land here.
+  // Title and H1 use the Ads keywords word for word ("map raport", "sampul raport") for Quality Score (2026-12-11).
+  // "map ijazah" and its ads moved to their own page, /map-ijazah/ (2026-12-24); #ijazah here is a short summary that links there.
   assert.match(html, /<title>Map Raport &amp; Sampul Raport Custom[^<]*<\/title>/);
   assert.match(html, /<meta name="description" content="[^"]*map raport atau sampul raport \(cover raport\)[^"]*">/);
-  assert.match(html, /<span class="eyebrow">Mulai 50 pcs · [^<]*<\/span>\s*<h1 [^>]*>Map Raport &amp; Map Ijazah Custom <em>Logo Sekolah Anda<\/em><\/h1>/);
+  assert.match(html, /<span class="eyebrow">Mulai 50 pcs · [^<]*<\/span>\s*<h1 [^>]*>Map Raport &amp; Sampul Raport Custom <em>Logo Sekolah Anda<\/em><\/h1>/);
   assert.match(html, /<summary>Map raport, sampul raport, dan cover raport itu beda\?<\/summary>/);
   for (const target of ['model', 'spesifikasi', 'ijazah', 'hasil']) {
     assert.match(html, new RegExp('href="#' + target + '"'));
@@ -550,10 +550,11 @@ test('the landing page matches the "Rapor & Ijazah" campaign, and a missing clip
   }
   assert.match(html, /\.igvid:not\(\[data-video\]\)\{display:flex\}/);
 });
-test('map ijazah has its own #ijazah section with real ijazah photos and its own WhatsApp message', () => {
+test('#ijazah is a short summary that links to /map-ijazah/, with real photos and its own WhatsApp message', () => {
   const html = read('dist/raporsekolah/index.html');
   const section = html.slice(html.indexOf('<section class="sec" id="ijazah"'), html.indexOf('</section>', html.indexOf('id="ijazah"')));
-  assert.match(section, /<h2[^>]*>Map Ijazah &amp; Sampul Ijazah Custom Logo Sekolah<\/h2>/);
+  assert.match(section, /<h2[^>]*>Sekalian Pesan Map Ijazah\?<\/h2>/);
+  assert.match(section, /<a class="btn btn-or" href="\/map-ijazah\/">Lihat Map Ijazah<\/a>/);
   assert.equal((section.match(/data-zoom="img\/stack-(alazhar|cikeas)\.webp"/g) || []).length, 2);
   assert.match(section, /data-wa="ijazah" data-msg="ijazah">Minta Harga Map Ijazah<\/a>/);
   assert.ok(html.indexOf('id="spesifikasi"') < html.indexOf('id="ijazah"') && html.indexOf('id="ijazah"') < html.indexOf('id="hasil"'));
