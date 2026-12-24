@@ -142,7 +142,7 @@ function CaraPesanV2() {
         <SectionHeader eyebrow="Gampang Banget" eyebrowColor="orange" title="Pesan dalam 3 Langkah" highlight="3 Langkah" highlightColor="orange" description="Nggak pakai ribet — semua lewat WhatsApp." />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
           <Step num={1} title="Cerita Dulu" color="orange">Chat WhatsApp kami. Mau map apa, berapa banyak, ada logo atau belum?</Step>
-          <Step num={2} title="Lihat Desainnya" color="green">Kami kirim mockup gratis. Revisi sampai cocok, baru bayar DP.</Step>
+          <Step num={2} title="Lihat Desainnya" color="green">Kami kirim mockup gratis. Revisi gratis sampai 3 kali. Sudah cocok, baru bayar DP.</Step>
           <Step num={3} title="Tunggu di Rumah" color="blue">5–14 hari kerja, paket meluncur ke alamatmu di mana pun di Indonesia.</Step>
         </div>
       </div>
@@ -280,7 +280,7 @@ function FAQV2() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <FAQItem question="Minimal pesan berapa, sih?" defaultOpen>Minimal 50 pcs untuk produk custom. Makin banyak makin ekonomis: kami sarankan 100 pcs, dengan perkiraan sekitar Rp50.000/pcs. Harga akhir mengikuti model, bahan, dan teknik cetak.</FAQItem>
           <FAQItem question="Berapa lama jadinya?">5–14 hari kerja setelah desain kamu setujui, tergantung jumlah dan tingkat kerumitan.</FAQItem>
-          <FAQItem question="Aku nggak bisa desain. Gimana dong?">Tenang! Kirim logo dan warna kesukaanmu, tim kami yang buatkan mockup — gratis, revisi sampai cocok.</FAQItem>
+          <FAQItem question="Aku nggak bisa desain. Gimana dong?">Tenang! Kirim logo dan warna kesukaanmu, tim kami yang buatkan mockup gratis, dengan revisi gratis sampai 3 kali sebelum produksi.</FAQItem>
           <FAQItem question="Kirim ke luar pulau bisa?">Bisa! Kami kirim ke seluruh Indonesia via ekspedisi. Ongkir dihitung transparan saat penawaran.</FAQItem>
         </div>
       </div>

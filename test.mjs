@@ -2005,3 +2005,8 @@ test('FAQ schema repeats the visible answers on the rapor page and in the articl
     for (const { name, acceptedAnswer } of faq.mainEntity) assert.ok(body.includes(`>${name}<`) && body.includes(`>${acceptedAnswer.text}<`), file + ': ' + name);
   }
 });
+test('no page promises unlimited design revisions: the ACC form allows 3 (2026-12-24)', () => {
+  const pages = fs.readdirSync('dist', { recursive: true }).map(String).filter((f) => f.endsWith('.html') || /^js\/.*\.js$/.test(f));
+  for (const file of pages) assert.doesNotMatch(read('dist/' + file), /revisi sampai|revisi desain gratis sampai (?!3 kali)/i, file);
+  for (const file of ['index.html', 'produk-custom/index.html', 'raporsekolah/index.html', 'clear-holder-custom/index.html']) assert.match(read('dist/' + file), /revisi (desain )?gratis sampai 3 kali/i, file);
+});

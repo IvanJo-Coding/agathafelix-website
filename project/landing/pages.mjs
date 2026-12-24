@@ -30,7 +30,7 @@ export const LANDINGS = [
     faq: [
       ['Minimal pesan clear holder custom berapa?', 'Minimal 50 pcs per desain atau per warna sampul. Makin banyak, makin ekonomis harga per pcs-nya.'],
       ['Berapa lama produksinya?', '5–14 hari kerja setelah desain disetujui dan DP masuk, tergantung jumlah dan tingkat kerumitan.'],
-      ['Saya hanya punya logo, belum ada desain. Bisa?', 'Bisa. Kirim logo (JPG, PNG, PDF, atau CDR) dan warna yang diinginkan, kami buatkan mockup gratis dan revisi sampai cocok.'],
+      ['Saya hanya punya logo, belum ada desain. Bisa?', 'Bisa. Kirim logo (JPG, PNG, PDF, atau CDR) dan warna yang diinginkan, kami buatkan mockup gratis, dengan revisi gratis sampai 3 kali sebelum produksi.'],
       ['Ongkos kirimnya bagaimana?', 'Gratis ongkir Jabodetabek untuk pesanan minimal 50 pcs. Ke luar Jabodetabek kami kirim lewat ekspedisi, ongkirnya dihitung saat penawaran.'],
     ],
     body: (c) => `
