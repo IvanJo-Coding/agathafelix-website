@@ -166,19 +166,17 @@ ${c.wa('Halo Agatha Felix, saya baca artikel jenis map plastik di blog. Saya mau
     image: '/raporsekolah/img/stack-alazhar',
     imageAlt: 'Map ijazah custom Al-Azhar Kelapa Gading lima pilihan warna',
     body: (c) => `
-<p class="lead"><strong>Sebaiknya jangan.</strong> Kami tidak menemukan larangan melaminating ijazah di aturan ijazah yang kami baca, tetapi lembaga arsip tidak menyarankannya. Laminasi bersifat permanen. Kalau suatu hari ijazah perlu diperiksa keasliannya atau diperbaiki, plastiknya tidak bisa dibuka tanpa risiko merusak kertas.</p>
+<p class="lead"><strong>Sebaiknya jangan.</strong> Sekali dilaminating, plastiknya menempel terus di ijazah. Kalau suatu hari keaslian ijazah itu perlu diperiksa, atau kertasnya perlu diperbaiki, plastiknya tidak bisa dibuka tanpa risiko ikut merusak kertasnya. Larangan resminya memang tidak kami temukan, tapi lembaga arsip juga tidak menyarankannya.</p>
 ${c.img('/raporsekolah/img/stack-alazhar', 'Map ijazah custom Al-Azhar Kelapa Gading lima pilihan warna', 'Map ijazah buatan pabrik kami: ijazah diselipkan, tidak direkatkan')}
 
 <h2>Kenapa ijazah tidak disarankan dilaminating?</h2>
-<p>Menurut <a href="https://news.detik.com/berita/d-8070899/bedanya-enkapsulasi-dan-laminasi-pada-dokumen-beserta-prosesnya/amp" target="_blank" rel="noopener">penjelasan ANRI dan Arsip Jakarta yang dikutip detik</a>, ijazah termasuk dokumen penting yang tidak disarankan untuk dilaminasi, sama seperti akta kelahiran, buku nikah, dan Kartu Keluarga. Alasannya:</p>
-<ul>
-<li><strong>Permanen.</strong> Plastik menempel ke kertas dan sulit dilepas lagi.</li>
-<li><strong>Menyulitkan pemeriksaan.</strong> Petugas mungkin perlu melihat kertas, tanda tangan, atau cap aslinya.</li>
-<li><strong>Menyulitkan perbaikan.</strong> Kalau kertas di dalamnya rusak, lembar itu susah ditangani.</li>
-</ul>
-<p>Kami juga membaca Permendikbudristek 58/2024 dan Kepmen 177/2026 tentang ijazah. Keduanya mengatur penerbitan dan penggantian ijazah, dan sejauh yang kami baca tidak membahas laminasi. Kalau kampus atau instansi tujuan punya syarat sendiri, ikuti syarat mereka.</p>
+<p>Niatnya pasti baik: supaya ijazah tidak sobek, tidak kena air, dan awet sampai puluhan tahun. Masalahnya, laminating itu jalan satu arah. Lemnya menempel ke kertas, dan begitu sudah jadi, Anda tidak bisa berubah pikiran.</p>
+<p>Padahal ijazah termasuk dokumen yang sewaktu-waktu perlu dilihat aslinya. Petugas bisa saja ingin memeriksa kertas, tanda tangan, atau capnya langsung, dan lapisan plastik membuat itu lebih sulit. Begitu juga kalau kertas di dalamnya mulai rusak, karena orang yang mau memperbaikinya harus berurusan dengan plastiknya dulu.</p>
+<p>ANRI dan Arsip Jakarta juga berpendapat serupa. Dalam <a href="https://news.detik.com/berita/d-8070899/bedanya-enkapsulasi-dan-laminasi-pada-dokumen-beserta-prosesnya/amp" target="_blank" rel="noopener">penjelasan yang dikutip detik</a>, ijazah masuk daftar dokumen yang tidak disarankan untuk dilaminasi, bersama akta kelahiran, buku nikah, dan Kartu Keluarga.</p>
+<p>Lalu apakah dilarang? Kami sempat membaca dua aturan soal ijazah, Permendikbudristek 58/2024 dan Kepmen 177/2026. Isinya tentang cara menerbitkan dan mengganti ijazah, dan kami tidak menemukan bagian yang membahas laminating. Tapi kampus atau kantor tujuan Anda bisa saja punya syarat sendiri, jadi ikuti syarat mereka.</p>
 
 <h2>Laminasi atau enkapsulasi: apa bedanya?</h2>
+<p>Ada cara lain yang sekilas mirip, namanya enkapsulasi. Dari luar sama-sama terlihat seperti kertas di dalam plastik, tapi pada enkapsulasi ijazahnya tidak ikut dilem.</p>
 <div class="tbl"><table>
 <thead><tr><th></th><th>Laminasi</th><th>Enkapsulasi</th></tr></thead>
 <tbody>
@@ -189,24 +187,20 @@ ${c.img('/raporsekolah/img/stack-alazhar', 'Map ijazah custom Al-Azhar Kelapa Ga
 </table></div>
 
 <h2>Cara menyimpan ijazah supaya awet</h2>
-<ul>
-<li><strong>Selipkan di kantong plastik bening</strong>, jangan direkatkan. Ijazah terlindung dari debu dan tangan basah, dan tetap bisa dikeluarkan.</li>
-<li><strong>Pakai map yang kaku</strong> supaya kertas tidak terlipat. Map ijazah berkarton atau map kulit sintetis beresleting lebih melindungi daripada map tipis.</li>
-<li><strong>Jangan dilipat, distaples, atau dilubangi.</strong></li>
-<li><strong>Simpan di tempat kering</strong> dan jauh dari sinar matahari langsung.</li>
-<li><strong>Pindai ijazah</strong>, lalu simpan filenya. Untuk melamar kerja, pakai salinan atau legalisirnya.</li>
-</ul>
+<p>Untuk ijazah yang kondisinya masih bagus, Anda tidak butuh cara yang rumit. Cukup <strong>selipkan di kantong plastik bening</strong>, lalu taruh di map yang kaku. Debu dan tangan basah tidak langsung kena kertas, dan ijazahnya tetap bisa dikeluarkan kapan saja.</p>
+<p>Kenapa mapnya harus kaku? Karena map tipis ikut menekuk waktu tertindih barang lain, dan ijazah di dalamnya ikut terlipat. Map ijazah berkarton atau map kulit sintetis beresleting lebih aman untuk ini. Simpan di tempat yang kering dan tidak kena matahari langsung, dan jangan distaples atau dilubangi supaya muat di ordner.</p>
+<p>Satu lagi yang gampang terlupa: <strong>pindai ijazahnya sekarang</strong>, mumpung masih bagus, lalu simpan filenya. Untuk melamar kerja, pakai salinan atau legalisirnya, jadi yang asli tidak perlu sering keluar rumah.</p>
 <p>Ukuran mapnya ikuti kertasnya. Ijazah sekolah sekarang dicetak di kertas A4, sedangkan transkrip nilainya boleh A4 atau F4. Bandingkan ukurannya di <a href="/blog/ukuran-map-folio-f4-a4/">panduan ukuran map Folio, F4, dan A4</a>.</p>
 ${c.ask('Sekolah atau kampus Anda perlu map ijazah berlogo untuk kelulusan? Kami buatkan mockup gratis, mulai 50 pcs.', 'Halo Agatha Felix, saya baca artikel soal laminating ijazah. Saya mau tanya map ijazah untuk sekolah / kampus kami.', 'Tanya map ijazah')}
 
 <h2>Ijazah sudah telanjur dilaminating atau rusak?</h2>
-<p>Jangan mengelupas plastiknya sendiri, karena tinta dan kertas bisa ikut terangkat. Kalau ijazah masih terbaca, simpan apa adanya dan tanyakan ke instansi tujuan apakah masih diterima.</p>
-<p>Kalau ijazah rusak atau hilang, hubungi sekolah yang menerbitkannya. Menurut <a href="https://peraturan.go.id/filespengundangan/permendikbudristek-no-58-tahun-2024.pdf" target="_blank" rel="noopener">Permendikbudristek 58/2024</a>, caranya tergantung kapan ijazah itu terbit:</p>
+<p>Kalau sudah telanjur, jangan panik dan jangan dikelupas sendiri, karena tinta dan kertasnya bisa ikut terangkat. Selama masih terbaca, biarkan saja seperti itu, lalu tanyakan ke instansi tujuan apakah masih diterima.</p>
+<p>Kalau ijazahnya rusak atau hilang, hubungi sekolah yang menerbitkannya. Menurut <a href="https://peraturan.go.id/filespengundangan/permendikbudristek-no-58-tahun-2024.pdf" target="_blank" rel="noopener">Permendikbudristek 58/2024</a>, caranya tergantung kapan ijazah itu terbit:</p>
 <ul>
-<li><strong>Sebelum tahun ajaran 2024/2025</strong>: sekolah menerbitkan surat keterangan pengganti yang nilainya sama dengan ijazah.</li>
-<li><strong>Tahun ajaran 2024/2025 dan sesudahnya</strong>: ijazah bisa diterbitkan ulang dengan nomor ijazah yang sama. Kalau tanda tangannya elektronik dan file aslinya masih ada, ijazah cukup dicetak ulang.</li>
+<li><strong>Sebelum tahun ajaran 2024/2025</strong>: sekolah membuat surat keterangan pengganti yang nilainya sama dengan ijazah.</li>
+<li><strong>Tahun ajaran 2024/2025 dan sesudahnya</strong>: ijazah bisa diterbitkan ulang dengan nomor yang sama. Kalau tanda tangannya elektronik dan file aslinya masih ada, tinggal dicetak ulang.</li>
 </ul>
-<p>Aturan ini untuk ijazah SD sampai SMA/SMK. Untuk ijazah perguruan tinggi, tanyakan ke kampusnya.</p>
+<p>Ini berlaku untuk ijazah SD sampai SMA/SMK. Untuk ijazah kuliah, tanyakan ke kampusnya.</p>
 `,
     faq: [
       ['Apakah ijazah yang dilaminating masih berlaku?', 'Kami tidak menemukan aturan yang membuat ijazah tidak berlaku hanya karena dilaminating. Tetapi instansi yang memeriksa keasliannya bisa meminta dokumen lain, jadi tanyakan dulu ke instansi tujuan.'],
@@ -243,11 +237,17 @@ ${c.wa('Halo Agatha Felix, saya mau minta harga map ijazah custom. Saya kirim lo
 </table></div>
 
 <h2>Apakah Folio sama dengan F4?</h2>
-<p>Di Indonesia, ya. Toko dan kantor memakai kedua nama itu untuk kertas yang sama, jadi map bertulisan Folio muat kertas F4. A4, A3, dan A5 mengikuti standar internasional ISO. F4 tidak, karena itu ukurannya bisa berbeda beberapa milimeter di tiap merek kertas.</p>
+<p>Di Indonesia, ya. Ada toko yang menulis Folio, ada yang menulis F4, tapi kertas yang dimaksud sama. Jadi kalau di map tertulis Folio, kertas F4 Anda muat di situ.</p>
+<p>Yang perlu diingat, ukuran F4 bisa beda beberapa milimeter antar merek kertas. A4, A3, dan A5 mengikuti standar internasional ISO, sedangkan F4 tidak.</p>
+
+<h2>Pernah ada yang salah ukuran</h2>
+<p>Soal ukuran ini kami punya cerita sendiri. Pernah ada customer yang ternyata salah ukuran, dan kami tidak bisa menggantinya lagi karena desainnya sudah di-ACC oleh customer itu sendiri.</p>
+<p>Dari kejadian itu kami menyiapkan form persetujuan desain. Sebelum pesanan custom diproduksi, customer melihat lagi gambar, ukuran, warna, dan jumlahnya, baru tanda tangan. Harapannya, kalau ada angka yang keliru, ketahuannya selagi masih bisa diubah.</p>
+<p>Anda juga bisa mencegahnya dari rumah, dan alatnya cuma penggaris. Ambil lembar yang paling panjang, ukur lebar dan panjangnya, lalu cari map yang sisi dalamnya lebih besar dari angka itu. Kalau masih ragu, foto kertasnya di samping penggaris dan kirim ke kami.</p>
 
 <h2>Ukuran map plastik Folio dan A4</h2>
 ${c.img('/assets/products/business-file', 'Map kancing Folio Agatha Felix dalam lima warna transparan', 'Map kancing Folio muat kertas F4 dan A4')}
-<p>Map harus lebih besar dari kertasnya supaya berkas mudah keluar masuk. Ini ukuran map yang kami produksi, sama seperti di <a href="/produk-standar/">katalog map plastik</a>:</p>
+<p>Map yang pas selalu sedikit lebih besar dari kertasnya. Kalau ukurannya persis sama, berkas susah masuk dan ujungnya cepat lecek. Ini ukuran map yang kami produksi, sama seperti di <a href="/produk-standar/">katalog map plastik</a>:</p>
 <div class="tbl"><table>
 <thead><tr><th>Map</th><th>Folio (muat F4)</th><th>A4</th></tr></thead>
 <tbody>
@@ -262,16 +262,10 @@ ${c.img('/assets/products/business-file', 'Map kancing Folio Agatha Felix dalam 
 ${c.ask('Masih ragu ukurannya? Sebutkan ukuran kertas dan jumlah lembarnya, kami bantu pilihkan map.', 'Halo Agatha Felix, saya baca artikel ukuran map di blog. Kertas saya ukuran ..., sekitar ... lembar. Map apa yang pas?', 'Tanya ukuran map')}
 
 <h2>Pilih map Folio atau A4?</h2>
-<ul>
-<li><strong>Map dokumen campuran</strong>: Folio. Kertas A4 tetap muat, F4 tidak tertekuk.</li>
-<li><strong>Semua kertas A4</strong>: map A4 lebih ringkas dan rapi di rak.</li>
-<li><strong>Map lamaran kerja</strong>: ikuti kertas terpanjang. Kalau ada formulir F4, pakai Folio.</li>
-<li><strong>Rapor dan ijazah</strong>: ukur lembar aslinya dulu. Sekolah bisa memakai A4 atau F4 untuk rapor. Lihat <a href="/raporsekolah/">sampul raport dan map ijazah</a>.</li>
-<li><strong>Berkas tebal</strong>: perhatikan juga tebal tumpukan. Clear holder dan <a href="/zipper-bag/">zipper bag</a> punya ruang samping, map L tidak.</li>
-</ul>
-
-<h2>Cara mengukur sebelum membeli</h2>
-<p>Ambil lembar yang paling panjang, lalu ukur lebar dan panjangnya dengan penggaris. Pilih map yang sisi dalamnya lebih besar dari angka itu. Kalau ragu, bawa satu lembar sebagai contoh atau kirim fotonya di samping penggaris.</p>
+<p>Kalau isi map Anda campur-campur, <strong>ambil Folio</strong>. Kertas A4 tetap masuk, dan F4 tidak tertekuk. Map A4 baru lebih enak dipakai kalau Anda yakin semua kertasnya A4, karena ukurannya lebih ringkas di rak.</p>
+<p>Untuk <strong>map lamaran kerja</strong>, lihat kertas yang paling panjang. CV dan surat lamaran mungkin A4, tapi kalau ada satu saja formulir F4, pakai map Folio.</p>
+<p><strong>Rapor dan ijazah</strong> jangan ditebak. Sekolah bisa memakai A4 atau F4 untuk rapor, jadi ukur lembar aslinya sebelum memesan <a href="/raporsekolah/">sampul raport dan map ijazah</a>.</p>
+<p>Terakhir, lihat juga tebal tumpukannya. Map L enak untuk beberapa lembar, tapi tidak punya ruang samping. Untuk berkas yang tebal, clear holder atau <a href="/zipper-bag/">zipper bag</a> lebih cocok.</p>
 `,
     faq: [
       ['Ukuran map Folio berapa cm?', 'Tergantung jenis mapnya. Kertas Folio/F4 sekitar 21 × 33 cm, dan map Folio dibuat lebih besar supaya muat. Ukuran tiap map ada di tabel di atas.'],
