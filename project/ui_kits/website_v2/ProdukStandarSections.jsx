@@ -36,8 +36,8 @@ const PP = [['Bahan', 'Polypropylene'], ['Anti air', 'Waterproof']];
 
 const KATALOG = [
   {
-    slug: 'clear-holder', page: '/clear-holder/', name: 'Clear Holder', color: 'orange', aud: ['kantor', 'sekolah'], badge: 'Populer',
-    desc: 'Buku display berisi kantong plastik bening. Dokumen tersusun rapi dan gampang dibolak-balik.',
+    slug: 'clear-holder', page: '/clear-holder/', name: 'Clear Holder', alias: ['Clear holder F4', 'Clear holder A4', 'Display book'], color: 'orange', aud: ['kantor', 'sekolah'], badge: 'Populer',
+    desc: 'Buku display berisi kantong plastik bening, ukuran A4, F4 (Folio), A3, dan A5. Dokumen gampang dibolak-balik.',
     variants: [
       tipe('clear-holder-folio', 'Folio', 'Tipe Folio', [['Ukuran', '24 × 35 × 3,2 cm'], ...PP, ['Cetak logo', 'Bisa custom logo']], {
         colours: warna('clear-holder-folio', 'abu-abu biru biru-tosca hijau hijau-stabilo hitam kuning merah pink'),
@@ -54,8 +54,8 @@ const KATALOG = [
     ],
   },
   {
-    slug: 'business-file', page: '/business-file/', name: 'Business File', color: 'blue', aud: ['sekolah', 'kantor'], badge: 'Favorit',
-    desc: 'Map dengan kantong depan dan label di punggung. Bahan PP tebal, anti air, bisa dicetak logo.',
+    slug: 'business-file', page: '/business-file/', name: 'Business File', alias: ['Map business file', 'Snelhecter plastik', 'Map snelhecter plastik'], color: 'blue', aud: ['sekolah', 'kantor'], badge: 'Favorit',
+    desc: 'Map business file (snelhecter plastik) dengan kantong depan dan label di punggung. Anti air, bisa dicetak logo.',
     variants: [
       tipe('business-file-a4', 'A4', 'Tipe A4', [['Ukuran', '21 × 29,7 cm'], ['Tebal', '0,18 mm'], ...PP, ['Cetak logo', 'Bisa custom logo']]),
       tipe('business-file-folio', 'Folio', 'Tipe Folio', [['Ukuran', '23 × 35 cm'], ['Tebal', '0,18 mm'], ...PP, ['Cetak logo', 'Bisa custom logo']], {
@@ -65,8 +65,8 @@ const KATALOG = [
     ],
   },
   {
-    slug: 'map-kancing', page: '/map-kancing/', name: 'Map Kancing', color: 'green', aud: ['sekolah', 'kantor'], badge: null,
-    desc: 'Map amplop dengan kancing jepret. Bahan PP, anti air, muat kertas F4 dan A4.',
+    slug: 'map-kancing', page: '/map-kancing/', name: 'Map Kancing', alias: ['Map plastik kancing', 'Map kancing plastik', 'Map amplop kancing'], color: 'green', aud: ['sekolah', 'kantor'], badge: null,
+    desc: 'Map plastik kancing model amplop, tutupnya kancing jepret. Bahan PP, anti air, muat kertas F4 dan A4.',
     variants: [
       tipe('map-kancing-tipis', 'Tipis', 'Tipe Folio Tipis', [['Ukuran', '25 × 36,3 cm'], ['Tebal', '0,12 mm · ringan'], ...PP, ['Muat', 'Kertas F4 & A4']], {
         colours: warna('map-kancing-tipis', 'bening biru hijau-tosca kuning pink'),
@@ -78,8 +78,8 @@ const KATALOG = [
     ],
   },
   {
-    slug: 'zipper-bag', page: '/zipper-bag/', name: 'Zipper Bag', color: 'purple', aud: ['sekolah', 'kantor'], badge: null,
-    desc: 'Tas map beresleting, bahan PP anti air. Pilih model polos, setengah jaring, bertali, atau dengan name card.',
+    slug: 'zipper-bag', page: '/zipper-bag/', name: 'Zipper Bag', alias: ['Map resleting', 'Map zipper', 'Tas dokumen resleting'], color: 'purple', aud: ['sekolah', 'kantor'], badge: null,
+    desc: 'Map resleting (map zipper) bahan PP anti air. Pilih model polos, setengah jaring, bertali, atau dengan name card.',
     variants: [
       tipe('zipper-bag-setengah-jaring', 'Jaring ½', 'Tipe Jaring ½', [['Ukuran', 'F4 · 39,4 × 27 × 3 cm'], ...PP, ['Model', 'Setengah jaring, isi terlihat'], ['Muat', 'Kertas F4 & alat tulis']], {
         colours: warna('zipper-bag-setengah-jaring', 'biru hijau hitam kuning merah orange pink ungu'),
@@ -132,8 +132,8 @@ const KATALOG = [
     ],
   },
   {
-    slug: 'clear-sleeves', page: '/map-l/', name: 'Clear Sleeves (Map L)', color: 'green', aud: ['sekolah', 'kantor'], badge: null,
-    desc: 'Map L transparan, ringan dan gampang dipakai. Warna-warni untuk mengelompokkan tugas dan dokumen.',
+    slug: 'clear-sleeves', page: '/map-l/', name: 'Clear Sleeves (Map L)', alias: ['Map L', 'Map bening', 'Map plastik bening'], color: 'green', aud: ['sekolah', 'kantor'], badge: null,
+    desc: 'Map plastik bening berbentuk L, ringan dan gampang dipakai. Warna-warni untuk mengelompokkan tugas dan dokumen.',
     variants: [
       tipe('clear-sleeves-a4', 'A4', 'Tipe A4', [['Ukuran', '21 × 29,7 cm'], ['Bahan', 'Polypropylene (PP)'], ['Anti air', 'Waterproof'], ['Pas untuk', 'Kertas A4, sertifikat, lampiran rapor']], {
         extras: [[P + 'map-l.png', 'Map L transparan warna-warni']],
@@ -374,7 +374,7 @@ function PriceComparison() {
           </tr>;
         })}</tbody>
       </table>
-      <p style={{ marginTop: 12 }}>Satu lusin berisi 12 pcs. Pilih nama produk untuk melihat detail atau menanyakan harga grosir.</p>
+      <p style={{ marginTop: 12 }}>Satu lusin berisi 12 pcs. Pilih nama produk untuk melihat detail, atau tanya harga grosir map plastik lewat WhatsApp.</p>
     </section>
   );
 }
@@ -706,7 +706,7 @@ function ProdukStandarPage() {
               Katalog Map Plastik <span style={{ color: 'var(--af-green-deep)' }}>Siap Pakai</span>
             </h1>
             <p style={{ margin: 0, fontSize: 'var(--text-md)', maxWidth: 520 }}>
-              Tanpa minimum desain, tanpa nunggu produksi — pilih, pesan, kirim. Beli satuan, per lusin, atau grosir.
+              Map dokumen langsung dari pabrik: map bening, map kancing, map resleting, sampai clear holder. Tanpa nunggu produksi. Beli satuan, per lusin, atau grosir.
             </p>
           </div>
           <window.Wave fill="var(--af-paper)" />

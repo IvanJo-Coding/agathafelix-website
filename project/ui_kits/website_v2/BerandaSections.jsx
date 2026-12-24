@@ -69,7 +69,7 @@ function ProdukTeaserV2() {
   return (
     <section id="produk" style={{ background: 'var(--af-paper)' }}>
       <div style={wrapV2()}>
-        <SectionHeader eyebrow="Isi Lemari Kami" eyebrowColor="green" title="Mau Map yang Mana?" highlight="Mana?" highlightColor="green" description="Semua dibuat sendiri di pabrik kami — bukan ambil dari gudang orang." />
+        <SectionHeader eyebrow="Isi Lemari Kami" eyebrowColor="green" title="Mau Map yang Mana?" highlight="Mana?" highlightColor="green" description="Dari grosir map plastik sampai map sekolah dan map sertifikat custom. Semua dibuat sendiri di pabrik kami — bukan ambil dari gudang orang." />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20 }}>
           {TEASERS.map((t) => <TeaserCard key={t.title} t={t} />)}
         </div>

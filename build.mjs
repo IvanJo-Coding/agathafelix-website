@@ -53,6 +53,7 @@ const SITE = {
   // schools buy through with Dana BOS (owner, 16 Dec 2026). Both name the
   // company as PT Agatha Felix Wijaya, which the schema gives as legalName.
   company: 'PT Agatha Felix Wijaya',
+  founded: '2000',                      // confirmed by the owner, 9 Dec 2026
   siplah: 'https://siplah.eurekabookhouse.co.id/mitra/1007443',
   inaproc: 'https://katalog.inaproc.id/agatha-felix-wijaya',
   sameAs: ['https://www.instagram.com/agathafelix_indonesia/', 'https://siplah.eurekabookhouse.co.id/mitra/1007443', 'https://katalog.inaproc.id/agatha-felix-wijaya'],
@@ -265,6 +266,7 @@ const CUSTOM_FAQ_ITEMS = [
   ['Minimal pesannya berapa?', 'Minimal 50 pcs untuk produk custom. Makin banyak makin ekonomis: kami sarankan 100 pcs, dengan perkiraan sekitar Rp50.000/pcs. Harga akhir mengikuti model, bahan, dan teknik cetak.'],
   ['Berapa lama produksinya?', '5–14 hari kerja setelah desain disetujui dan DP masuk, tergantung jumlah dan tingkat kerumitan.'],
   ['Aku belum punya desain, cuma punya logo. Bisa?', 'Bisa. Kirim logo (JPG, PNG, PDF, atau CDR) dan warna yang kamu mau, tim kami buatkan mockup gratis dan revisi sampai cocok.'],
+  ['Bisa buat map kantor atau map perusahaan?', 'Bisa. Map kantor dan map perusahaan berlogo kami buat ukuran A4 atau F4. Map Press dan Map Jahit cocok untuk proposal, kontrak, dan map sertifikat. Map Executive beresleting untuk akta dan dokumen penting. Clear holder dan zipper bag berlogo untuk seminar atau pelatihan. Semuanya mulai 50 pcs per desain.'],
   ['Teknik cetaknya apa saja?', 'Jahit, press dengan hot print foil emas atau silver, cordura, dan sablon, juga clear holder dan zipper bag berlogo. Contohnya ada di bagian Karya Kami di atas.'],
   ['Ongkos kirimnya bagaimana?', 'Gratis ongkir Jabodetabek untuk pesanan minimal 50 pcs. Luar Jabodetabek kami kirim ke seluruh Indonesia via ekspedisi, ongkirnya dihitung saat penawaran.'],
   ['Seberapa cepat dibalas?', 'Di jam kerja (Senin–Sabtu, 08.00–17.00 WIB) kami balas WhatsApp di bawah 1 jam. Pesan di luar jam itu kami balas di hari kerja berikutnya.'],
@@ -298,6 +300,9 @@ function organizationSchema() {
     },
     hasMap: SITE.mapsUrl,
     areaServed: { '@type': 'Country', name: 'Indonesia' },
+    foundingDate: SITE.founded,
+    // What the factory makes, in the words buyers search with.
+    knowsAbout: ['Map plastik', 'Map raport', 'Sampul raport', 'Map ijazah', 'Map custom logo', 'Map sertifikat', 'Clear holder', 'Business file', 'Map kancing', 'Map L', 'Zipper bag'],
     sameAs: SITE.sameAs,
     openingHoursSpecification: [{
       '@type': 'OpeningHoursSpecification',
@@ -328,6 +333,7 @@ function productListSchema(win) {
     const offer = startingOffer(harga[first.slug], fam.page ? url + '?tipe=' + first.slug : page + '#' + first.slug, SITE);
     items.push({
       '@type': 'Product', name: fam.name, description: fam.desc,
+      ...(fam.alias ? { alternateName: fam.alias } : {}),
       image: images, url,
       brand: { '@type': 'Brand', name: SITE.brand },
       manufacturer: { '@id': SITE.domain + '/#organization' },
@@ -339,6 +345,69 @@ function productListSchema(win) {
     '@context': 'https://schema.org', '@type': 'ItemList', name: 'Map plastik grosir Agatha Felix',
     itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, item })),
   };
+}
+
+// The six custom products as one Service with an offer catalogue. No prices:
+// custom orders are quoted per specification (CustomHarga.jsx).
+function customServiceSchema(win) {
+  const products = win.AfCustom && win.AfCustom.CUSTOM_PRODUK;
+  if (!Array.isArray(products) || !products.length) throw new Error('/produk-custom/ no longer exposes its products');
+  const url = SITE.domain + '/produk-custom/';
+  const provider = { '@id': SITE.domain + '/#organization' };
+  const areaServed = { '@type': 'Country', name: 'Indonesia' };
+  return {
+    '@context': 'https://schema.org', '@type': 'Service', '@id': url + '#service',
+    name: 'Cetak Map Custom Logo', serviceType: 'Cetak map custom',
+    alternateName: ['Cetak map custom', 'Map custom logo', 'Map kantor custom', 'Map perusahaan custom', 'Map sertifikat custom', 'Map seminar custom'],
+    description: 'Cetak map custom berlogo untuk kantor, instansi, sekolah, dan acara. Minimal 50 pcs per desain, produksi 5–14 hari kerja setelah desain disetujui dan DP masuk, mockup gratis.',
+    url, provider, areaServed,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog', name: 'Produk custom Agatha Felix',
+      itemListElement: products.map((p) => ({
+        '@type': 'Offer', url: url + '#custom-' + p.slug,
+        eligibleQuantity: { '@type': 'QuantitativeValue', minValue: 50, unitText: 'pcs' },
+        itemOffered: { '@type': 'Service', name: p.name, description: p.desc, provider, areaServed },
+      })),
+    },
+  };
+}
+
+// /llms.txt (llmstxt.org): a plain-text map of the site for AI assistants.
+// Names, sizes and prices come from the rendered catalogue, never typed here.
+function llmsTxt(win) {
+  const link = (name, url, note) => `- [${name}](${SITE.domain}${url}): ${note}`;
+  const af = win.AfStandar;
+  const products = af.KATALOG.map((fam) => {
+    const from = af.mulaiDari(fam);
+    const sizes = [...new Set(fam.variants.map((v) => v.specs.find(([k]) => k === 'Ukuran')).filter(Boolean).map(([, v]) => v))];
+    return link(fam.name, fam.page || '/produk-standar/#' + fam.slug,
+      fam.desc + (sizes.length ? ' Ukuran: ' + sizes.join('; ') + '.' : '') + (from ? ` Mulai Rp${from.harga.toLocaleString('id-ID')}/${from.satuan}.` : ''));
+  });
+  return `# ${SITE.legalName}
+
+> Pabrik map plastik di Bekasi Timur, berdiri tahun ${SITE.founded}. Membuat map plastik standar (satuan, lusin, grosir) dan map custom logo: sampul raport, map ijazah, map kantor, map sertifikat, dan map seminar. Kirim ke seluruh Indonesia.
+
+- Pesanan custom: minimal 50 pcs per desain, disarankan 100 pcs dengan perkiraan sekitar Rp50.000/pcs. Harga akhir mengikuti model, bahan, dan teknik cetak.
+- Produksi custom: 5–14 hari kerja setelah desain disetujui dan DP masuk. Mockup gratis.
+- Alamat: ${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.postalCode}
+- WhatsApp: +${SITE.whatsapp}, Senin–Sabtu 08.00–17.00 WIB
+- Belanja Dana BOS: [SIPLah](${SITE.siplah}), [INAPROC](${SITE.inaproc})
+
+## Produk custom
+
+${link('Sampul raport dan map ijazah', '/raporsekolah/', 'Map raport, sampul raport, dan map ijazah berlogo sekolah untuk TK sampai SMA/SMK dan universitas.')}
+${link('Cetak map custom logo', '/produk-custom/', 'Map kantor, map perusahaan, map sertifikat, map seminar, dan map wisuda.')}
+${LANDINGS.map((p) => link(p.produk, '/' + p.slug + '/', p.description)).join('\n')}
+
+## Produk standar
+
+${link('Katalog map plastik', '/produk-standar/', 'Ukuran, warna, dan harga mulai semua map.')}
+${products.join('\n')}
+
+## Panduan
+
+${POSTS.map((p) => link(p.h1, '/blog/' + p.slug + '/', p.description)).join('\n')}
+`;
 }
 
 function jsonLdFor(page, rendered) {
@@ -359,7 +428,7 @@ function jsonLdFor(page, rendered) {
         { '@type': 'ListItem', position: 2, name: crumb, item: SITE.domain + page.canonical },
       ],
     });
-    if (page.canonical === '/produk-custom/') blocks.push(faqSchema(CUSTOM_FAQ_ITEMS));
+    if (page.canonical === '/produk-custom/') blocks.push(customServiceSchema(rendered.window), faqSchema(CUSTOM_FAQ_ITEMS));
     if (page.canonical === '/produk-standar/') blocks.push(productListSchema(rendered.window));
   }
   return blocks;
@@ -463,6 +532,8 @@ h1,h2,h3{font-family:var(--fd);font-weight:800;color:var(--ink);letter-spacing:-
 h1{font-size:clamp(30px,5vw,44px)}
 h2{font-size:clamp(23px,3vw,27px);margin-top:52px}
 h3{font-size:19px}
+article>h2+h3{margin-top:18px}
+article>p+h3{margin-top:28px}
 p,li{text-wrap:pretty}
 p,ul{margin:14px 0 0;max-width:35em}
 ul{padding-left:22px}
@@ -688,6 +759,13 @@ async function renderBody(bodyFn, standarWindow, where = 'artikel') {
     gallery: (photos) => mark({ kind: 'gallery', photos }),
     jenisGrid: () => mark({ kind: 'jenis' }),
     katalogTable: () => katalogTable(standarWindow),
+    // Size of one catalogue type ("25 × 36,3 cm"), so articles never retype it.
+    ukuran: (slug) => {
+      const v = harga && harga.KATALOG.flatMap((f) => f.variants).find((x) => x.slug === slug);
+      const size = v && v.specs.find(([k]) => k === 'Ukuran');
+      if (!size) throw new Error('No catalogue size for ' + slug);
+      return size[1];
+    },
     // "Mulai RpX/satuan" of a catalogue product, from the rendered catalogue.
     mulai: (slug) => {
       const fam = harga && harga.KATALOG.find((f) => f.slug === slug);
@@ -809,7 +887,8 @@ async function buildBlog({ standarWindow, fontHead }) {
 <article>
 <h1>${esc(post.h1)}</h1>
 <p class="meta">Oleh tim pabrik ${SITE.legalName} · <time datetime="${post.published}">${tanggal}</time></p>
-${html}
+${html}${post.faq ? `\n<h2>Pertanyaan yang sering ditanyakan</h2>\n${post.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}` : ''}
+${post.closing ? (await renderBody(post.closing, standarWindow)).html : ''}
 </article>
 ${moreLinks(post.slug)}`;
     const jsonLd = [
@@ -823,6 +902,7 @@ ${moreLinks(post.slug)}`;
         publisher: org, mainEntityOfPage: SITE.domain + canonical, inLanguage: 'id-ID',
       },
       breadcrumb([['Beranda', '/'], ['Blog', '/blog/'], [post.h1, canonical]]),
+      ...(post.faq ? [faqSchema(post.faq)] : []),
     ];
     const out = path.join(DIST, 'blog', post.slug, 'index.html');
     await fs.mkdir(path.dirname(out), { recursive: true });
@@ -1006,6 +1086,8 @@ async function build() {
   // engines and AI assistants know and recommend Agatha Felix.
   await fs.writeFile(path.join(DIST, 'robots.txt'),
     `User-agent: *\nContent-Signal: search=yes,ai-input=yes,ai-train=yes\nAllow: /\n\nSitemap: ${SITE.domain}/sitemap.xml\n`);
+
+  await fs.writeFile(path.join(DIST, 'llms.txt'), llmsTxt(standarWindow));
 
   // Each URL with the files its content comes from, for <lastmod>.
   const sitemapPages = [
