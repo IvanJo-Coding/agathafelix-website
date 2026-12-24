@@ -326,7 +326,7 @@
     if (p.indexOf('/raporsekolah') === 0) return 'rapor_sekolah';
     if (p.indexOf('/kebijakan-privasi') === 0) return 'kebijakan_privasi';
     if (p.indexOf('/blog') === 0) return 'blog';
-    if (p.indexOf('/clear-holder-custom') === 0) return 'landing_produk';
+    if (p.indexOf('/clear-holder-custom') === 0 || p.indexOf('/map-ijazah') === 0) return 'landing_produk';
     return 'lainnya';
   }
   // The photo a zoom's "Tanya harga model ini" link asks about: the photo's
