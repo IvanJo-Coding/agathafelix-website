@@ -29,10 +29,10 @@
 export const POSTS = [
   {
     slug: 'contoh-sampul-raport-sd-smp-sma',
-    title: 'Contoh Sampul Raport SD, SMP, dan SMA (Foto Asli) | Agatha Felix',
+    title: 'Contoh Sampul Raport SD, SMP, SMA: 9 Foto Pesanan Asli',
     h1: 'Contoh Sampul Raport SD, SMP, dan SMA dari Pabrik Kami',
     description:
-      'Foto asli sampul raport dan map raport SD, SMP, SMA buatan pabrik kami: model jahit dan press, warna, logo poly emas, dan yang perlu disiapkan sekolah.',
+      'Lihat contoh sampul raport SD, SMP, dan SMA yang benar-benar dipesan sekolah, dari hijau tua logo emas sampai maroon jahit. Plus beda jahit dan press.',
     published: '2026-12-01',
     updated: '2026-12-24',
     image: '/raporsekolah/img/jahit-red',
@@ -93,7 +93,7 @@ ${c.ask('Masih ragu jahit atau press? Kirim foto sampul raport yang sekarang dip
 
 <h2>Rapor dan ijazah bisa seragam</h2>
 ${c.img('/raporsekolah/img/stack-alazhar', 'Map ijazah custom Al-Azhar Kelapa Gading lima pilihan warna', 'Al-Azhar Kelapa Gading · map ijazah, lima warna')}
-<p>Map ijazah bisa dibuat dengan model, bahan, dan logo yang sama dengan sampul raport. Map ijazah Al-Azhar Kelapa Gading di atas dibuat dalam lima pilihan warna. Kalau desain rapor sudah disetujui, desain itu tinggal dipakai lagi untuk ijazah. Baca juga <a href="/blog/apakah-ijazah-boleh-dilaminating/">apakah ijazah boleh dilaminating</a>.</p>
+<p><a href="/map-ijazah/">Map ijazah</a> bisa dibuat dengan model, bahan, dan logo yang sama dengan sampul raport. Map ijazah Al-Azhar Kelapa Gading di atas dibuat dalam lima pilihan warna. Kalau desain rapor sudah disetujui, desain itu tinggal dipakai lagi untuk ijazah. Baca juga <a href="/blog/apakah-ijazah-boleh-dilaminating/">apakah ijazah boleh dilaminating</a>.</p>
 
 <div class="cta">
 <p>Contoh model lain ada di halaman <a href="/raporsekolah/">sampul raport &amp; map ijazah custom</a>. Kalau sekolah Anda sudah punya sampul lama, kirim fotonya lewat WhatsApp dan kami bantu buatkan yang serupa.</p>
@@ -103,10 +103,10 @@ ${c.wa('Halo Agatha Felix, saya lihat contoh sampul raport di blog. Saya mau tan
   },
   {
     slug: 'jenis-map-plastik-dan-ukurannya',
-    title: 'Jenis-Jenis Map Plastik dan Ukurannya (A4, Folio, A3, A5)',
+    title: '10 Jenis Map Plastik, Namanya, dan Kegunaannya (Ada Foto)',
     h1: 'Jenis-Jenis Map Plastik dan Ukurannya: Panduan Memilih',
     description:
-      'Kenali jenis map plastik (clear holder, map kancing, business file, map L, zipper bag, dan lainnya), ukuran A4, Folio, A3, A5, dan harga mulainya.',
+      'Map yang pakai kancing itu namanya apa? Kenali 10 jenis map plastik lewat fotonya, dari map L sampai clear holder, lengkap dengan harga mulainya.',
     published: '2026-12-01',
     updated: '2026-12-24',
     image: '/assets/products/clear-holder-spread',
@@ -208,7 +208,7 @@ ${c.ask('Sekolah atau kampus Anda perlu map ijazah berlogo untuk kelulusan? Kami
       ['Apakah boleh ijazah dimasukkan ke clear holder?', 'Boleh. Satu lembar per kantong, dan pilih ukuran yang lebih besar dari kertasnya supaya ujungnya tidak tertekuk.'],
     ],
     closing: (c) => `<div class="cta">
-<p>Kami membuat <a href="/raporsekolah/#ijazah">map ijazah berlogo sekolah</a> model jahit dan press di pabrik kami di Bekasi Timur. Kirim logo sekolah atau foto map yang sekarang dipakai.</p>
+<p>Kami membuat <a href="/map-ijazah/">map ijazah berlogo sekolah</a> model jahit dan press di pabrik kami di Bekasi Timur. Kirim logo sekolah atau foto map yang sekarang dipakai.</p>
 ${c.wa('Halo Agatha Felix, saya mau minta harga map ijazah custom. Saya kirim logo / foto contohnya ya.', 'Minta harga map ijazah')}
 </div>`,
   },
@@ -264,7 +264,7 @@ ${c.ask('Masih ragu ukurannya? Sebutkan ukuran kertas dan jumlah lembarnya, kami
 <h2>Pilih map Folio atau A4?</h2>
 <p>Kalau isi map Anda campur-campur, <strong>ambil Folio</strong>. Kertas A4 tetap masuk, dan F4 tidak tertekuk. Map A4 baru lebih enak dipakai kalau Anda yakin semua kertasnya A4, karena ukurannya lebih ringkas di rak.</p>
 <p>Untuk <strong>map lamaran kerja</strong>, lihat kertas yang paling panjang. CV dan surat lamaran mungkin A4, tapi kalau ada satu saja formulir F4, pakai map Folio.</p>
-<p><strong>Rapor dan ijazah</strong> jangan ditebak. Sekolah bisa memakai A4 atau F4 untuk rapor, jadi ukur lembar aslinya sebelum memesan <a href="/raporsekolah/">sampul raport dan map ijazah</a>.</p>
+<p><strong>Rapor dan ijazah</strong> jangan ditebak. Sekolah bisa memakai A4 atau F4 untuk rapor, jadi ukur lembar aslinya sebelum memesan <a href="/raporsekolah/">sampul raport</a> atau <a href="/map-ijazah/">map ijazah</a>.</p>
 <p>Terakhir, lihat juga tebal tumpukannya. Map L enak untuk beberapa lembar, tapi tidak punya ruang samping. Untuk berkas yang tebal, clear holder atau <a href="/zipper-bag/">zipper bag</a> lebih cocok.</p>
 `,
     faq: [
@@ -276,6 +276,77 @@ ${c.ask('Masih ragu ukurannya? Sebutkan ukuran kertas dan jumlah lembarnya, kami
     closing: (c) => `<div class="cta">
 <p>Baca juga <a href="/blog/jenis-map-plastik-dan-ukurannya/">jenis-jenis map plastik dan harga mulainya</a>. Semua map di tabel kami jual satuan atau lusinan, dan kami kirim ke seluruh Indonesia.</p>
 ${c.wa('Halo Agatha Felix, saya baca artikel ukuran map di blog. Saya mau tanya harga map.', 'Tanya harga map di WhatsApp')}
+</div>`,
+  },
+  {
+    slug: 'map-untuk-lamaran-kerja',
+    title: 'Map untuk Lamaran Kerja: Warna, Ukuran, dan Cara Menulisnya',
+    h1: 'Map untuk Lamaran Kerja: Pilih yang Mana dan Ditulis Apa?',
+    description:
+      'Bingung pilih map lamaran kerja? Ini warna dan ukuran yang aman, tulisan di depan map beserta contohnya, dan urutan berkas di dalamnya.',
+    published: '2026-12-24',
+    updated: '2026-12-24',
+    image: '/assets/katalog/business-file-foto-1',
+    imageAlt: 'Business File biru dan ungu dengan kantong depan, bisa dipakai untuk map lamaran kerja',
+    body: (c) => `
+<p class="lead"><strong>Pakai map cokelat ukuran Folio kalau lowongannya tidak meminta map tertentu.</strong> Map itu gampang dicari, murah, dan muat kertas A4 maupun F4. Kalau lowongannya menyebut warna atau jenis map, ikuti saja yang tertulis di sana.</p>
+
+<h2>Warna map lamaran kerja yang aman</h2>
+<p>Kami pabrik map plastik, jadi mungkin Anda mengira kami akan menyuruh membeli map plastik. Untuk lamaran kerja, map kertas cokelat sebenarnya sudah cukup. <a href="https://www.idxchannel.com/milenomic/inilah-penulisan-di-map-lamaran-kerja-yang-benar-dan-tepat/all" target="_blank" rel="noopener">IDX Channel</a> dan <a href="https://glints.com/id/lowongan/amplop-lamaran-kerja/" target="_blank" rel="noopener">Glints</a> juga menyarankan warna itu.</p>
+<p>Ada perusahaan yang meminta warna berbeda untuk tiap posisi supaya berkasnya mudah dipilah. Karena itu baca lagi pengumumannya sebelum ke toko. Salah warna memang sepele, tapi berkas Anda bisa masuk ke tumpukan yang keliru.</p>
+<p>Map plastik baru terasa gunanya kalau berkas akan sering dibawa, misalnya waktu wawancara atau job fair di musim hujan. Pilih yang bening atau berwarna gelap kalau ingin terlihat rapi.</p>
+
+<h2>Ukuran map: Folio lebih aman daripada A4</h2>
+<p>CV dan surat lamaran biasanya dicetak di kertas A4. Masalahnya, fotokopi ijazah atau formulir dari perusahaan kadang F4, dan kertas itu lebih panjang 3,3 cm. Di map Folio keduanya masuk, sedangkan di map A4 ujung kertas F4 akan tertekuk. Angka lengkapnya ada di <a href="/blog/ukuran-map-folio-f4-a4/">panduan ukuran map Folio, F4, dan A4</a>.</p>
+
+<h2>Cara menulis di map lamaran kerja</h2>
+<p>Tidak ada aturan resmi soal ini, tapi susunan yang paling umum seperti berikut:</p>
+<div class="tbl"><table>
+<thead><tr><th>Letak di depan map</th><th>Yang ditulis</th></tr></thead>
+<tbody>
+<tr><th>Kiri atas</th><td>Nama lengkap, alamat, nomor HP, dan email Anda</td></tr>
+<tr><th>Kanan atas</th><td>Posisi yang dilamar, ditambah kode lowongan kalau ada</td></tr>
+<tr><th>Kanan bawah</th><td>Kepada Yth. HRD, nama perusahaan, dan alamatnya</td></tr>
+</tbody>
+</table></div>
+<p>Contohnya begini. Ganti isinya dengan data Anda:</p>
+<ul>
+<li><strong>Kiri atas</strong>: [Nama lengkap], [kelurahan dan kota], [nomor HP], [email]</li>
+<li><strong>Kanan atas</strong>: Lamaran: Staf Administrasi, kode ADM-01</li>
+<li><strong>Kanan bawah</strong>: Kepada Yth. Bapak/Ibu HRD [nama perusahaan], [alamat perusahaan]</li>
+</ul>
+<p>Tulis dengan pulpen hitam. Kalau tulisan tangan Anda susah dibaca, ketik lalu tempel. Dan kalau salah tulis, lebih baik ganti map baru daripada dicoret, karena bagian depan inilah yang pertama kali dilihat HRD.</p>
+<p>Di map plastik, tinta pulpen gampang luntur. Cetak datanya di selembar kertas, lalu selipkan di balik sampul yang bening atau di kantong depannya.</p>
+
+<h2>Urutan berkas di dalam map</h2>
+<p>Kalau lowongannya sudah menyebut urutan, pakai urutan itu. Kalau tidak, kami menyarankan yang paling ingin dibaca HRD ditaruh di atas:</p>
+<ol>
+<li>Surat lamaran</li>
+<li>CV</li>
+<li>Fotokopi ijazah dan transkrip nilai</li>
+<li>Fotokopi KTP dan pas foto</li>
+<li>Sertifikat atau surat pengalaman kerja, kalau ada</li>
+</ol>
+<p>Ijazah asli jangan ikut dimasukkan, cukup fotokopi atau legalisirnya. Yang asli simpan di rumah, dan <a href="/blog/apakah-ijazah-boleh-dilaminating/">jangan dilaminating</a>.</p>
+${c.ask('Mau pakai map plastik untuk lamaran atau job fair? Tanya dulu ukuran dan warnanya, kami bantu pilihkan.', 'Halo Agatha Felix, saya baca artikel map lamaran kerja di blog. Saya mau tanya map plastik ukuran Folio.', 'Tanya map plastik')}
+
+<h2>Kalau mau pakai map plastik</h2>
+${c.img('/assets/katalog/business-file-foto-1', 'Business File biru dan ungu dengan kantong depan, bisa dipakai untuk map lamaran kerja', 'Business File punya kantong di depan dan label di punggung')}
+<p><a href="/business-file/">Business file</a> paling mirip map lamaran. Ada kantong di bagian depan untuk menyelipkan kertas nama, dan label di punggungnya bisa ditulisi. Kalau berkasnya cuma beberapa lembar, <a href="/map-l/">map L bening</a> lebih ringan. <a href="/clear-holder/">Clear holder</a> cocok untuk pelamar yang membawa portofolio, karena tiap lembar punya kantong sendiri dan bisa dibolak-balik waktu wawancara.</p>
+<p>Soal harga, business file mulai ${c.mulai('business-file')} dan map L mulai ${c.mulai('clear-sleeves')}. Dua map itu kami jual per lusin, jadi lebih pas kalau Anda melamar ke banyak tempat atau membelinya bersama teman. Clear holder bisa dibeli satuan, mulai ${c.mulai('clear-holder')}.</p>
+
+<h2>Masih perlu map kalau melamar online?</h2>
+<p>Kalau lowongannya hanya meminta email atau formulir online, tidak perlu. Siapkan mapnya waktu Anda dipanggil wawancara, supaya salinan CV dan fotokopi ijazah tidak lecek di tas. Beberapa perusahaan memang masih menerima lamaran di atas kertas, dan di situlah tulisan di depan map tadi terpakai.</p>
+`,
+    faq: [
+      ['Map lamaran kerja warna apa?', 'Cokelat, kalau lowongannya tidak meminta warna lain. Kalau perusahaan menyebut warna tertentu untuk posisi yang dilamar, ikuti warna itu.'],
+      ['Bolehkah melamar kerja pakai map plastik?', 'Boleh, selama perusahaan tidak meminta map kertas. Pilih yang bening atau berwarna gelap, lalu selipkan kertas berisi nama dan posisi yang dilamar di bagian depannya.'],
+      ['Map lamaran kerja ukuran apa?', 'Folio atau F4. Kertas A4 tetap muat di dalamnya, dan berkas F4 tidak tertekuk.'],
+      ['Tulisan di map lamaran kerja ditulis tangan atau diketik?', 'Dua-duanya boleh asalkan rapi dan mudah dibaca. Kalau diketik, cetak di kertas lalu tempel di depan map.'],
+    ],
+    closing: (c) => `<div class="cta">
+<p>Belum yakin map mana yang cocok? Lihat dulu fotonya di <a href="/blog/jenis-map-plastik-dan-ukurannya/">10 jenis map plastik dan kegunaannya</a>, atau langsung tanya kami.</p>
+${c.wa('Halo Agatha Felix, saya baca artikel map lamaran kerja di blog. Saya mau tanya harga map plastik.', 'Tanya harga map di WhatsApp')}
 </div>`,
   },
 ];

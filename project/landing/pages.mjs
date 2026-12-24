@@ -5,12 +5,16 @@
 //  - Hanya foto pesanan asli. Produk tanpa foto pesanan belum dibuatkan halaman
 //    (map sertifikat/seminar menunggu foto dari pabrik).
 //  - Spesifikasi sama dengan sheet produk di /produk-custom/ (CustomProduk.jsx).
-//  - Jangan membuat halaman yang bersaing dengan halaman lain: rapor dan map
-//    ijazah sudah dimiliki /raporsekolah/.
+//  - Jangan membuat halaman yang bersaing dengan halaman lain: rapor milik
+//    /raporsekolah/, map ijazah milik /map-ijazah/ (sejak 24 Des 2026).
+//  - parent (opsional): halaman induk di breadcrumb, bawaannya /produk-custom/.
 //  - faq: tanya-jawab yang tampil di halaman dan ikut jadi schema FAQPage.
 //  body(c): sama seperti artikel blog (c.img, c.gallery, c.wa, c.ask), plus
 //  c.mulai(slug) = harga mulai produk standar dari katalog.
+//  design (opsional): pengganti body untuk halaman dengan tata letak sendiri.
 // =============================================================================
+
+import { mapIjazahBody, mapIjazahCss } from './map-ijazah.mjs';
 
 export const LANDINGS = [
   {
@@ -66,5 +70,27 @@ ${c.ask('Mau lihat dulu seperti apa clear holder dengan logo Anda? Kirim logonya
 <h2>Coba sendiri sebelum memesan</h2>
 <p>Di <a href="/produk-custom/#simulator">Simulator Desain</a> Anda bisa memilih Clear Holder, warna sampul PP, dan warna poly, lalu memasang logo dan nama untuk melihat hasilnya. Spesifikasi lengkap seperti ukuran dan jumlah lembar bisa diatur di <a href="/produk-custom/#custom-clear-holder-poly">Clear Holder Poly</a> atau <a href="/produk-custom/#custom-clear-holder-print">Clear Holder Full Printing</a>, lalu langsung dikirim ke WhatsApp kami.</p>
 `,
+  },
+  {
+    slug: 'map-ijazah',
+    title: 'Map Ijazah Custom Logo Sekolah, Mulai 50 Pcs | Agatha Felix',
+    h1: 'Map Ijazah Custom dengan Logo Sekolah Anda',
+    description:
+      'Cetak map ijazah langsung di pabriknya, Bekasi. Jahit atau press, logo emas atau silver, sekitar Rp50.000/pcs untuk 100 pcs. Mockup gratis.',
+    updated: '2026-12-24',
+    image: '/raporsekolah/img/stack-alazhar',
+    imageAlt: 'Map ijazah custom Al-Azhar Kelapa Gading lima pilihan warna',
+    produk: 'Map ijazah custom',
+    parent: ['Rapor & Ijazah', '/raporsekolah/'],
+    faq: [
+      ['Harga map ijazah berapa?', 'Untuk pesanan 100 pcs rata-rata sekitar Rp50.000/pcs. Angka pastinya mengikuti model, bahan, dan cetakan logonya. Di bawah 100 pcs, harga satuannya lebih tinggi.'],
+      ['Minimal pesan map ijazah berapa?', 'Minimal 50 pcs untuk satu desain dan satu warna. Kalau sekolah memesan dua warna, masing-masing 50 pcs.'],
+      ['Ukuran map ijazah berapa?', 'A4 atau F4/Folio. Ijazah sekolah dicetak di kertas A4, tetapi transkrip nilainya boleh A4 atau F4. Kalau ada transkrip F4 yang ikut disimpan, pilih map F4.'],
+      ['Berapa lama pembuatannya?', '5–14 hari kerja, dihitung setelah desain disetujui dan DP masuk. Sebutkan tanggal acara kelulusannya di awal chat supaya jadwalnya bisa kami cocokkan.'],
+      ['Map ijazah dan sampul ijazah itu sama?', 'Sama. Ada sekolah yang menyebutnya sampul ijazah atau cover ijazah, dan barang yang dimaksud tetap map tebal berlogo untuk menyimpan ijazah.'],
+      ['Bisa pesan lewat SIPLah atau pakai Dana BOS?', 'Bisa. Toko kami ada di SIPLah Eureka dan Katalog INAPROC, tautannya di bagian bawah halaman ini. Chat kami dulu supaya spesifikasinya cocok sebelum sekolah membuat pesanan.'],
+    ],
+    // Tata letaknya sendiri, dengan animasi dan pratinjau warna: map-ijazah.mjs.
+    design: { body: mapIjazahBody, css: mapIjazahCss },
   },
 ];
