@@ -515,6 +515,7 @@ function landingPage({ cards = [] } = {}) {
     location: { hostname: 'agatha-felix.com', pathname: '/raporsekolah/', origin: 'https://agatha-felix.com' },
     document: { readyState: 'interactive', createElement: () => ({ setAttribute() {} }), head: { appendChild() {} },
       addEventListener: (type, fn) => { if (type === 'click') documentClicks.push(fn); },
+      querySelector: () => null,
       querySelectorAll: (sel) => ({ '[data-tel]': tel, '[data-wa]': wa, '[data-ig]': cards, '.igvid[data-video]': cards }[sel] || []),
       getElementById: (id) => (id === 'vidModal' ? modal : stub) },
   };
@@ -1121,6 +1122,21 @@ test('each page owns one search intent: unique short titles and descriptions, ra
   const rapor = meta('raporsekolah/index.html');
   assert.match(rapor.desc, /raport/);
   assert.match(rapor.html, /<h2[^>]*>Ukuran, Bahan, dan Harga Map Raport &amp; Sampul Raport<\/h2>/);
+});
+test('every page shows the same six-link menu, on the bar and behind the phone menu button', () => {
+  const menu = [['/', 'Beranda'], ['/produk-standar/', 'Produk Standar'], ['/raporsekolah/', 'Map Rapor'], ['/map-ijazah/', 'Map Ijazah'], ['/produk-custom/', 'Custom'], ['/blog/', 'Blog']];
+  const links = (nav) => [...nav.matchAll(/<a [^>]*?href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]);
+  const nav = (html, label) => html.match(new RegExp('<nav[^>]*aria-label="' + label + '"[^>]*>([\\s\\S]*?)</nav>'))[1];
+  for (const file of ['index.html', 'produk-standar/index.html', 'produk-custom/index.html']) assert.deepEqual(links(nav(read('dist/' + file), 'Navigasi')), menu, file);
+  // The phone panel of the React pages maps the same list as the bar.
+  assert.equal(read('project/ui_kits/website_v2/Shell.jsx').split('V2_LINKS.map(').length - 1, 2);
+  for (const [file, current] of [['raporsekolah/index.html', '/raporsekolah/'], ['map-ijazah/index.html', '/map-ijazah/'], ['clear-holder-custom/index.html', '/produk-custom/'], ['blog/index.html', '/blog/']]) {
+    const html = read('dist/' + file);
+    for (const label of ['Menu utama', 'Menu']) {
+      assert.deepEqual(links(nav(html, label)), menu, file + ' ' + label);
+      assert.deepEqual([...nav(html, label).matchAll(/href="([^"]+)" aria-current/g)].map((m) => m[1]), [current], file);
+    }
+  }
 });
 test('the rapor page is linked from page content, not only the footer, and the custom page sends schools there', () => {
   const home = read('dist/index.html');
