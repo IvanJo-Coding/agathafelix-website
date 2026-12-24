@@ -771,7 +771,7 @@ function ProdukStandarPage() {
               <h2 style={{ fontSize: 'var(--text-lg)' }}>Butuh yang ada logo-nya?</h2>
               <p style={{ margin: '6px 0 0', fontSize: '0.9rem' }}>Semua produk di atas bisa dicetak custom dengan logo &amp; warna institusimu.</p>
             </div>
-            <Button color="purple" size="lg" href="produk-custom.html">Lihat Custom &amp; Rapor →</Button>
+            <Button color="purple" size="lg" href="produk-custom.html">Lihat Produk Custom →</Button>
           </div>
         </section>
       </main>

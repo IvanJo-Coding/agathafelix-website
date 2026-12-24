@@ -261,7 +261,7 @@ const FAQ_ITEMS = [
   ['Kirim ke luar pulau bisa?', 'Bisa! Kami kirim ke seluruh Indonesia via ekspedisi. Ongkir dihitung transparan saat penawaran.'],
 ];
 
-// Same rule for the Custom & Rapor page: must match CUSTOM_FAQ in
+// Same rule for the Custom page: must match CUSTOM_FAQ in
 // ProdukCustomSections.jsx word for word (test.mjs checks it).
 const CUSTOM_FAQ_ITEMS = [
   ['Minimal pesannya berapa?', 'Minimal 50 pcs untuk produk custom. Makin banyak makin ekonomis: kami sarankan 100 pcs, dengan perkiraan sekitar Rp50.000/pcs. Harga akhir mengikuti model, bahan, dan teknik cetak.'],
@@ -517,6 +517,33 @@ function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+// The site menu of the static pages (blog, landing pages, /raporsekolah/). The
+// React pages carry the same list as V2_LINKS in Shell.jsx; test.mjs compares them.
+const NAV = [['/', 'Beranda'], ['/produk-standar/', 'Produk Standar'], ['/raporsekolah/', 'Map Rapor'], ['/map-ijazah/', 'Map Ijazah'], ['/produk-custom/', 'Custom'], ['/blog/', 'Blog']];
+const navLinks = (current, canonical = current) => NAV
+  .map(([href, label]) => `<a href="${href}"${href === current ? ` aria-current="${canonical === current ? 'page' : 'true'}"` : ''}>${esc(label)}</a>`).join('');
+const navBar = (links) => `<nav class="links" aria-label="Menu utama">${links}</nav>`;
+// Replaces the bar below 1000px, where six links no longer fit on one row.
+const navMenu = (links) => `<details class="menu"><summary aria-label="Buka menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="Menu">${links}</nav></details>`;
+const NAV_SCRIPT = `<script>(function(){var d=document.querySelector('details.menu');if(!d)return;var s=d.querySelector('summary');d.addEventListener('toggle',function(){s.setAttribute('aria-label',d.open?'Tutup menu':'Buka menu');});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus();}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});})();</script>`;
+const NAV_CSS = `header .links{display:flex;gap:2px;margin-left:auto}
+header .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font:700 15px/1 var(--fb);color:var(--ink);text-decoration:none;white-space:nowrap}
+header .links a:hover{background:var(--orange-tint)}
+header .links a[aria-current]{background:var(--orange-tint);color:var(--orange-deep);box-shadow:inset 0 0 0 2px var(--orange-deep)}
+.menu{display:none;position:relative;flex-shrink:0}
+.menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary svg{width:24px;height:24px}
+.menu .x,.menu[open] .bars{display:none}
+.menu[open] .x{display:block}
+.menu[open] summary{background:var(--orange-deep);color:#fff}
+.menu nav{position:absolute;right:0;top:calc(100% + 15px);width:min(280px,calc(100vw - 40px));display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 rgba(43,42,40,.16)}
+.menu nav a{display:flex;align-items:center;min-height:48px;padding:0 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:800 17px/1 var(--fd);text-decoration:none}
+.menu nav a[aria-current]{background:var(--orange-deep);color:#fff}
+@media (max-width:1100px){header .links a{padding:0 8px}}
+@media (max-width:999.98px){header .links{display:none}.menu{display:block}}
+`;
+
 // ---------------------------------------------------------------------------
 //  Blog (/blog/ and /blog/<slug>/) from project/blog/posts.mjs
 // ---------------------------------------------------------------------------
@@ -549,21 +576,7 @@ header .wrap,footer .wrap{max-width:1040px}
 header .wrap{height:70px;display:flex;align-items:center;gap:16px}
 header .logo{display:flex;flex-shrink:0}
 header .logo img{height:40px;width:auto;display:block}
-header .links{display:flex;gap:2px;margin-left:auto}
-header .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font:700 15px/1 var(--fb);color:var(--ink);text-decoration:none;white-space:nowrap}
-header .links a:hover{background:var(--orange-tint)}
-header .links a[aria-current]{background:var(--orange-tint);color:var(--orange-deep);box-shadow:inset 0 0 0 2px var(--orange-deep)}
-.menu{display:none;position:relative;flex-shrink:0}
-.menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--ink);cursor:pointer}
-.menu summary::-webkit-details-marker{display:none}
-.menu summary svg{width:24px;height:24px}
-.menu .x,.menu[open] .bars{display:none}
-.menu[open] .x{display:block}
-.menu[open] summary{background:var(--orange-deep);color:#fff}
-.menu nav{position:absolute;right:0;top:calc(100% + 15px);width:min(280px,calc(100vw - 40px));display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 rgba(43,42,40,.16)}
-.menu nav a{display:flex;align-items:center;min-height:48px;padding:0 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:800 17px/1 var(--fd);text-decoration:none}
-.menu nav a[aria-current]{background:var(--orange-deep);color:#fff}
-.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid var(--ink);background:var(--wa);color:var(--ink);box-shadow:0 4px 0 var(--wa-deep);font:800 17px/1.2 var(--fd);text-decoration:none;text-align:center;transition:transform .14s var(--pop),box-shadow .14s var(--pop)}
+${NAV_CSS}.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid var(--ink);background:var(--wa);color:var(--ink);box-shadow:0 4px 0 var(--wa-deep);font:800 17px/1.2 var(--fd);text-decoration:none;text-align:center;transition:transform .14s var(--pop),box-shadow .14s var(--pop)}
 .btn-wa svg{width:22px;height:22px;flex-shrink:0}
 .btn-wa:hover{transform:translateY(-2px)}
 .btn-wa:active{transform:translateY(3px);box-shadow:0 1px 0 var(--wa-deep)}
@@ -622,7 +635,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 footer a{color:#fff;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .wabubble{display:none}
-@media (max-width:899.98px){header .links{display:none}header .btn-wa{margin-left:auto}.menu{display:block}
+@media (max-width:999.98px){header .btn-wa{margin-left:auto}
 .wabubble{display:grid;place-items:center;position:fixed;right:16px;bottom:20px;z-index:65;width:58px;height:58px;border-radius:999px;background:var(--wa);border:2px solid var(--ink);box-shadow:0 4px 0 var(--wa-deep);color:var(--ink)}
 .wabubble svg{width:28px;height:28px}
 footer{padding-bottom:100px}}
@@ -701,9 +714,7 @@ const waButton = (text, label, where) =>
 
 function blogDocument({ canonical, title, description, ogImage, jsonLd, body, fontHead, current = '/blog/', ogType, extraCss = '', floatingWa = true, wide = false }) {
   const url = SITE.domain + canonical;
-  // Same links in the desktop bar and in the menu that replaces it below 900px.
-  const links = [['/', 'Beranda'], ['/produk-standar/', 'Produk Standar'], ['/produk-custom/', 'Custom & Rapor'], ['/blog/', 'Blog']]
-    .map(([href, label]) => `<a href="${href}"${href === current ? ` aria-current="${canonical === current ? 'page' : 'true'}"` : ''}>${esc(label)}</a>`).join('');
+  const links = navLinks(current, canonical);
   return `<!DOCTYPE html>
 <html lang="id"><head>
 <meta charset="utf-8">
@@ -728,13 +739,13 @@ ${GTAG_HEAD}
 <style>${BLOG_CSS}${extraCss}</style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/"><img src="/raporsekolah/img/logo.webp" width="420" height="94" alt="Agatha Felix Stationery, ke Beranda"></a><nav class="links" aria-label="Menu utama">${links}</nav>${waButton('', '<span><span class="long">Chat </span>WhatsApp</span>', 'header')}<details class="menu"><summary aria-label="Buka menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="Menu">${links}</nav></details></div></header>
+<header><div class="wrap"><a class="logo" href="/"><img src="/raporsekolah/img/logo.webp" width="420" height="94" alt="Agatha Felix Stationery, ke Beranda"></a>${navBar(links)}${waButton('', '<span><span class="long">Chat </span>WhatsApp</span>', 'header')}${navMenu(links)}</div></header>
 <main>${wide ? body : `<div class="wrap">
 ${body}
 </div>`}</main>
 <footer><div class="wrap"><div>Agatha Felix Stationery · Pabrik map plastik di Bekasi Timur<br>WhatsApp <a href="https://wa.me/${SITE.whatsapp}" data-wa="kontak-footer" target="_blank" rel="noopener noreferrer">0822-1947-2613</a> · Senin–Sabtu, 08.00–17.00 WIB<br>Belanja Dana BOS: <a href="${SITE.siplah}" target="_blank" rel="noopener">SIPLah Eureka</a> · <a href="${SITE.inaproc}" target="_blank" rel="noopener">Katalog INAPROC</a></div><nav aria-label="Tautan situs"><a href="/">Beranda</a><a href="/produk-standar/">Katalog</a><a href="/produk-custom/">Map Custom</a><a href="/clear-holder-custom/">Clear Holder Custom</a><a href="/raporsekolah/">Rapor Sekolah</a><a href="/map-ijazah/">Map Ijazah</a><a href="/blog/">Blog</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a></nav></div></footer>
 ${floatingWa ? `<a class="wabubble" href="https://wa.me/${SITE.whatsapp}" data-wa="bubble" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">${WA_ICON}</a>` : ''}
-<script>(function(){var d=document.querySelector('details.menu');if(!d)return;var s=d.querySelector('summary');d.addEventListener('toggle',function(){s.setAttribute('aria-label',d.open?'Tutup menu':'Buka menu');});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus();}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});})();</script>
+${NAV_SCRIPT}
 </body></html>
 `;
 }
@@ -837,7 +848,7 @@ async function buildLandings({ standarWindow, fontHead }) {
     const cover = await blogImage(page.image, page.imageAlt, { cover: true });
     const faqItems = page.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`);
     const faq = faqItems.join('\n');
-    const [parentName, parentUrl] = page.parent || ['Custom & Rapor', '/produk-custom/'];
+    const [parentName, parentUrl] = page.parent || ['Custom', '/produk-custom/'];
     const crumb = `<p class="crumb"><a href="/">Beranda</a> › <a href="${parentUrl}">${esc(parentName)}</a></p>`;
     const bodyFn = page.design
       ? page.design.body({ page, crumb, faq: faqItems.map((item) => `<div>${item}</div>`).join('\n'), wa: (text, label, where) => waButton(text, esc(label), where) })
@@ -871,7 +882,7 @@ ${faq}
     const out = path.join(DIST, page.slug, 'index.html');
     await fs.mkdir(path.dirname(out), { recursive: true });
     await fs.writeFile(out, blogDocument({ canonical, title: page.title, description: page.description, ogImage: cover.url,
-      jsonLd, body, fontHead, current: '/produk-custom/', ogType: 'website', wide: !!page.design, extraCss: page.design ? page.design.css : '' }));
+      jsonLd, body, fontHead, current: NAV.some(([href]) => href === canonical) ? canonical : '/produk-custom/', ogType: 'website', wide: !!page.design, extraCss: page.design ? page.design.css : '' }));
     urls.push([canonical, page.updated]);
   }
   return urls;
@@ -1024,7 +1035,15 @@ async function build() {
     const file = path.join(DIST, name);
     const html = await fs.readFile(file, 'utf8');
     if (!html.includes('<!-- AF_FONTS -->')) throw new Error(`${name} lost its <!-- AF_FONTS --> marker`);
-    await fs.writeFile(file, html.replace('<!-- AF_GOOGLE_TAG -->', GTAG_HEAD).replace('<!-- AF_FONTS -->', fontHead));
+    let out = html.replace('<!-- AF_GOOGLE_TAG -->', GTAG_HEAD).replace('<!-- AF_FONTS -->', fontHead);
+    if (name === 'raporsekolah/index.html') {
+      const links = navLinks('/raporsekolah/');
+      for (const [marker, value] of [['/* AF_NAV_CSS */', NAV_CSS], ['<!-- AF_NAV_BAR -->', navBar(links)], ['<!-- AF_NAV_MENU -->', navMenu(links) + NAV_SCRIPT]]) {
+        if (!out.includes(marker)) throw new Error(`${name} lost its ${marker} marker`);
+        out = out.replace(marker, () => value);
+      }
+    }
+    await fs.writeFile(file, out);
   }
   // srcset copies (name-480.webp, name-800.webp) of the landing page photos and
   // of the WebP photo folders the React pages build a srcset for (afSrcSet in

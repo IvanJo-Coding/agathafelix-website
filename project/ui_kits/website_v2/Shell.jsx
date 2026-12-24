@@ -60,18 +60,18 @@ const V2_RESPONSIVE_ID = 'af-v2-responsive-shell';
     /* Factory photos: even 3-up strip, no squashing */
     #pabrik [style*="grid-template-columns: repeat(3, 1fr)"] { gap: 12px !important; }
     #pabrik figure img { height: 150px !important; }
-    /* Tablet header: logo + 3 nav pills + CTA outrun the viewport in the band
-       above the 680px hamburger swap (iPad portrait sat 26px over). Tighten the
-       pills through that band instead of losing the nav a breakpoint early. */
+  }
+  /* Header: logo + 6 nav pills (Map Rapor and Map Ijazah added 2026-12-24) + CTA
+     need about 1150px at full size. Laptops get tighter pills on the same row;
+     the hamburger takes over at 1000px, like the blog and landing pages. */
+  @media (max-width: 1200px) {
     header > div { gap: 10px !important; }
     header nav[aria-label="Navigasi"] { gap: 2px !important; }
-    header nav[aria-label="Navigasi"] a { padding: 7px 10px !important; font-size: 0.86rem !important; }
+    header nav[aria-label="Navigasi"] a { padding: 7px 10px !important; font-size: 0.9rem !important; }
     header .af-desktop-cta .af-btn { padding: 8px 13px !important; font-size: 0.84rem !important; }
     header img[alt="Agatha Felix"] { height: 40px !important; }
   }
-  /* Header: logo + 4 nav pills (Blog added 2026-12-01) + CTA need about 760px,
-     so the hamburger takes over at 780px, ahead of the 680px phone layout. */
-  @media (max-width: 780px) {
+  @media (max-width: 999.98px) {
     header nav[aria-label="Navigasi"] { display: none !important; }
     header .af-desktop-cta { display: none !important; }
     header .af-burger { display: flex !important; }
@@ -157,7 +157,9 @@ function AfLineIcon({ name, size = '1.1em', style }) {
 const V2_LINKS = [
   ['index.html', 'Beranda'],
   ['produk-standar.html', 'Produk Standar'],
-  ['produk-custom.html', 'Custom & Rapor'],
+  ['/raporsekolah/', 'Map Rapor'],
+  ['/map-ijazah/', 'Map Ijazah'],
+  ['produk-custom.html', 'Custom'],
   ['/blog/', 'Blog'],
 ];
 
