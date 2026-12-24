@@ -19,6 +19,9 @@
 //    ctx.katalogTable()  tabel ukuran + harga mulai (dari katalog)
 //    ctx.ask(pertanyaan, pesan, label)  kotak ajakan WhatsApp di tengah artikel
 //    ctx.wa(pesan, label)  tombol WhatsApp
+//    ctx.ukuran(slug)      ukuran satu tipe dari katalog, misalnya 'map-kancing-tebal'
+//  - faq (opsional): [[tanya, jawab], ...] tampil di akhir dan jadi schema FAQPage.
+//  - closing(ctx) (opsional): kotak penutup setelah faq.
 //    Bungkus tabel buatan sendiri dengan <div class="tbl">…</div>.
 //  Harga: hanya "harga mulai" lewat katalogTable(), jangan daftar harga lengkap.
 // =============================================================================
@@ -31,7 +34,7 @@ export const POSTS = [
     description:
       'Foto asli sampul raport dan map raport SD, SMP, SMA buatan pabrik kami: model jahit dan press, warna, logo poly emas, dan yang perlu disiapkan sekolah.',
     published: '2026-12-01',
-    updated: '2026-12-17',
+    updated: '2026-12-24',
     image: '/raporsekolah/img/jahit-red',
     imageAlt: 'Sampul raport SMA jahit maroon SMAK 1 Penabur Jakarta',
     body: (c) => `
@@ -39,7 +42,9 @@ export const POSTS = [
 <nav class="ask-inline" aria-label="Contoh berdasarkan jenjang"><a href="#sd">Contoh SD</a><a href="#smp">Contoh SMP</a><a href="#sma">Contoh SMA</a><a href="/raporsekolah/">Pesan sampul sekolah</a></nav>
 ${c.img('/raporsekolah/img/collection', 'Sampul raport dan map ijazah custom SMAK Penabur, SPH Lippo Cikarang, SMAK 1 Penabur Jakarta', 'Sebagian pesanan sekolah: SMAK Penabur, SPH Lippo Cikarang, SMAK 1 Penabur Jakarta')}
 
-<p>Sampul raport (ada juga yang menyebutnya map rapor atau cover rapor) adalah map tebal berlogo sekolah yang menyimpan lembar rapor siswa selama beberapa tahun.</p>
+<h2 id="apa-itu">Apa itu sampul raport?</h2>
+<p>Sampul raport adalah map tebal berlogo sekolah untuk menyimpan lembar rapor siswa selama beberapa tahun. Isinya kantong plastik bening, satu kantong untuk satu lembar rapor, jadi rapor tiap semester tinggal diselipkan.</p>
+<p>Nama lain sampul raport adalah map raport, map rapor, atau cover raport. Barangnya sama, hanya sebutannya yang berbeda di tiap sekolah. Ukurannya mengikuti kertas rapor: A4 (21 × 29,7 cm) atau F4/Folio.</p>
 
 <h2 id="sd">Contoh sampul raport SD</h2>
 ${c.img('/raporsekolah/img/almasnuniyah', 'Sampul raport SD hijau tua hot print emas SDI Al Masnuniyah', 'SDI Al Masnuniyah · hijau tua · logo hot print emas')}
@@ -88,7 +93,7 @@ ${c.ask('Masih ragu jahit atau press? Kirim foto sampul raport yang sekarang dip
 
 <h2>Rapor dan ijazah bisa seragam</h2>
 ${c.img('/raporsekolah/img/stack-alazhar', 'Map ijazah custom Al-Azhar Kelapa Gading lima pilihan warna', 'Al-Azhar Kelapa Gading · map ijazah, lima warna')}
-<p>Map ijazah bisa dibuat dengan model, bahan, dan logo yang sama dengan sampul raport. Map ijazah Al-Azhar Kelapa Gading di atas dibuat dalam lima pilihan warna. Kalau desain rapor sudah disetujui, desain itu tinggal dipakai lagi untuk ijazah.</p>
+<p>Map ijazah bisa dibuat dengan model, bahan, dan logo yang sama dengan sampul raport. Map ijazah Al-Azhar Kelapa Gading di atas dibuat dalam lima pilihan warna. Kalau desain rapor sudah disetujui, desain itu tinggal dipakai lagi untuk ijazah. Baca juga <a href="/blog/apakah-ijazah-boleh-dilaminating/">apakah ijazah boleh dilaminating</a>.</p>
 
 <div class="cta">
 <p>Contoh model lain ada di halaman <a href="/raporsekolah/">sampul raport &amp; map ijazah custom</a>. Kalau sekolah Anda sudah punya sampul lama, kirim fotonya lewat WhatsApp dan kami bantu buatkan yang serupa.</p>
@@ -103,7 +108,7 @@ ${c.wa('Halo Agatha Felix, saya lihat contoh sampul raport di blog. Saya mau tan
     description:
       'Kenali jenis map plastik (clear holder, map kancing, business file, map L, zipper bag, dan lainnya), ukuran A4, Folio, A3, A5, dan harga mulainya.',
     published: '2026-12-01',
-    updated: '2026-12-17',
+    updated: '2026-12-24',
     image: '/assets/products/clear-holder-spread',
     imageAlt: 'Map plastik Agatha Felix aneka warna',
     body: (c) => `
@@ -116,7 +121,7 @@ ${c.img('/assets/products/clear-holder-spread', 'Map plastik Agatha Felix aneka 
 <h2>Ukuran map: ikuti ukuran kertasnya</h2>
 <p>Ukuran map plastik mengikuti kertas yang akan disimpan, dan map selalu sedikit lebih besar dari kertasnya:</p>
 <ul>
-<li><strong>A4</strong>: untuk kertas A4 (21 × 29,7 cm), ukuran surat dan dokumen kantor pada umumnya.</li>
+<li><strong>A4</strong>: untuk kertas A4 (21 × 29,7 cm), ukuran surat dan dokumen kantor pada umumnya. Beda A4 dan F4 kami jelaskan di <a href="/blog/ukuran-map-folio-f4-a4/">panduan ukuran map Folio, F4, dan A4</a>.</li>
 <li><strong>Folio / F4</strong>: untuk kertas F4 yang lebih panjang dari A4. Map Folio juga muat kertas A4, jadi paling aman kalau dokumen Anda campuran.</li>
 <li><strong>A3</strong>: untuk gambar, poster, atau dokumen besar.</li>
 <li><strong>A5</strong>: setengah A4, untuk catatan, kartu, dan alat tulis kecil.</li>
@@ -149,5 +154,134 @@ ${c.ask('Butuh harga untuk jumlah, ukuran, atau warna tertentu? Kami hitungkan l
 ${c.wa('Halo Agatha Felix, saya baca artikel jenis map plastik di blog. Saya mau tanya harga map.', 'Tanya harga map di WhatsApp')}
 </div>
 `,
+  },
+  {
+    slug: 'apakah-ijazah-boleh-dilaminating',
+    title: 'Apakah Ijazah Boleh Dilaminating? Ini Cara Aman Menyimpannya',
+    h1: 'Apakah Ijazah Boleh Dilaminating?',
+    description:
+      'Ijazah sebaiknya tidak dilaminating karena sifatnya permanen. Baca alasannya, beda laminasi dan enkapsulasi, dan cara menyimpan ijazah supaya awet.',
+    published: '2026-12-24',
+    updated: '2026-12-24',
+    image: '/raporsekolah/img/stack-alazhar',
+    imageAlt: 'Map ijazah custom Al-Azhar Kelapa Gading lima pilihan warna',
+    body: (c) => `
+<p class="lead"><strong>Sebaiknya jangan.</strong> Kami tidak menemukan larangan melaminating ijazah di aturan ijazah yang kami baca, tetapi lembaga arsip tidak menyarankannya. Laminasi bersifat permanen. Kalau suatu hari ijazah perlu diperiksa keasliannya atau diperbaiki, plastiknya tidak bisa dibuka tanpa risiko merusak kertas.</p>
+${c.img('/raporsekolah/img/stack-alazhar', 'Map ijazah custom Al-Azhar Kelapa Gading lima pilihan warna', 'Map ijazah buatan pabrik kami: ijazah diselipkan, tidak direkatkan')}
+
+<h2>Kenapa ijazah tidak disarankan dilaminating?</h2>
+<p>Menurut <a href="https://news.detik.com/berita/d-8070899/bedanya-enkapsulasi-dan-laminasi-pada-dokumen-beserta-prosesnya/amp" target="_blank" rel="noopener">penjelasan ANRI dan Arsip Jakarta yang dikutip detik</a>, ijazah termasuk dokumen penting yang tidak disarankan untuk dilaminasi, sama seperti akta kelahiran, buku nikah, dan Kartu Keluarga. Alasannya:</p>
+<ul>
+<li><strong>Permanen.</strong> Plastik menempel ke kertas dan sulit dilepas lagi.</li>
+<li><strong>Menyulitkan pemeriksaan.</strong> Petugas mungkin perlu melihat kertas, tanda tangan, atau cap aslinya.</li>
+<li><strong>Menyulitkan perbaikan.</strong> Kalau kertas di dalamnya rusak, lembar itu susah ditangani.</li>
+</ul>
+<p>Kami juga membaca Permendikbudristek 58/2024 dan Kepmen 177/2026 tentang ijazah. Keduanya mengatur penerbitan dan penggantian ijazah, dan sejauh yang kami baca tidak membahas laminasi. Kalau kampus atau instansi tujuan punya syarat sendiri, ikuti syarat mereka.</p>
+
+<h2>Laminasi atau enkapsulasi: apa bedanya?</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Laminasi</th><th>Enkapsulasi</th></tr></thead>
+<tbody>
+<tr><th>Cara kerja</th><td>Dokumen direkatkan di antara dua lapisan</td><td>Dokumen diapit dua lembar plastik, hanya tepi plastiknya yang direkatkan</td></tr>
+<tr><th>Bisa dibuka lagi</th><td>Tidak, sifatnya permanen</td><td>Bisa, kertas asli tidak ikut terekat</td></tr>
+<tr><th>Untuk ijazah</th><td>Tidak disarankan</td><td>Lebih aman untuk ijazah yang mulai rapuh</td></tr>
+</tbody>
+</table></div>
+
+<h2>Cara menyimpan ijazah supaya awet</h2>
+<ul>
+<li><strong>Selipkan di kantong plastik bening</strong>, jangan direkatkan. Ijazah terlindung dari debu dan tangan basah, dan tetap bisa dikeluarkan.</li>
+<li><strong>Pakai map yang kaku</strong> supaya kertas tidak terlipat. Map ijazah berkarton atau map kulit sintetis beresleting lebih melindungi daripada map tipis.</li>
+<li><strong>Jangan dilipat, distaples, atau dilubangi.</strong></li>
+<li><strong>Simpan di tempat kering</strong> dan jauh dari sinar matahari langsung.</li>
+<li><strong>Pindai ijazah</strong>, lalu simpan filenya. Untuk melamar kerja, pakai salinan atau legalisirnya.</li>
+</ul>
+<p>Ukuran mapnya ikuti kertasnya. Ijazah sekolah sekarang dicetak di kertas A4, sedangkan transkrip nilainya boleh A4 atau F4. Bandingkan ukurannya di <a href="/blog/ukuran-map-folio-f4-a4/">panduan ukuran map Folio, F4, dan A4</a>.</p>
+${c.ask('Sekolah atau kampus Anda perlu map ijazah berlogo untuk kelulusan? Kami buatkan mockup gratis, mulai 50 pcs.', 'Halo Agatha Felix, saya baca artikel soal laminating ijazah. Saya mau tanya map ijazah untuk sekolah / kampus kami.', 'Tanya map ijazah')}
+
+<h2>Ijazah sudah telanjur dilaminating atau rusak?</h2>
+<p>Jangan mengelupas plastiknya sendiri, karena tinta dan kertas bisa ikut terangkat. Kalau ijazah masih terbaca, simpan apa adanya dan tanyakan ke instansi tujuan apakah masih diterima.</p>
+<p>Kalau ijazah rusak atau hilang, hubungi sekolah yang menerbitkannya. Menurut <a href="https://peraturan.go.id/filespengundangan/permendikbudristek-no-58-tahun-2024.pdf" target="_blank" rel="noopener">Permendikbudristek 58/2024</a>, caranya tergantung kapan ijazah itu terbit:</p>
+<ul>
+<li><strong>Sebelum tahun ajaran 2024/2025</strong>: sekolah menerbitkan surat keterangan pengganti yang nilainya sama dengan ijazah.</li>
+<li><strong>Tahun ajaran 2024/2025 dan sesudahnya</strong>: ijazah bisa diterbitkan ulang dengan nomor ijazah yang sama. Kalau tanda tangannya elektronik dan file aslinya masih ada, ijazah cukup dicetak ulang.</li>
+</ul>
+<p>Aturan ini untuk ijazah SD sampai SMA/SMK. Untuk ijazah perguruan tinggi, tanyakan ke kampusnya.</p>
+`,
+    faq: [
+      ['Apakah ijazah yang dilaminating masih berlaku?', 'Kami tidak menemukan aturan yang membuat ijazah tidak berlaku hanya karena dilaminating. Tetapi instansi yang memeriksa keasliannya bisa meminta dokumen lain, jadi tanyakan dulu ke instansi tujuan.'],
+      ['Lebih baik ijazah disimpan di map apa?', 'Map yang kaku dengan kantong plastik bening di dalamnya, ukuran A4 atau F4 sesuai kertasnya. Ijazah cukup diselipkan supaya tidak terlipat dan tetap mudah dikeluarkan.'],
+      ['Apakah boleh ijazah dimasukkan ke clear holder?', 'Boleh. Satu lembar per kantong, dan pilih ukuran yang lebih besar dari kertasnya supaya ujungnya tidak tertekuk.'],
+    ],
+    closing: (c) => `<div class="cta">
+<p>Kami membuat <a href="/raporsekolah/#ijazah">map ijazah berlogo sekolah</a> model jahit dan press di pabrik kami di Bekasi Timur. Kirim logo sekolah atau foto map yang sekarang dipakai.</p>
+${c.wa('Halo Agatha Felix, saya mau minta harga map ijazah custom. Saya kirim logo / foto contohnya ya.', 'Minta harga map ijazah')}
+</div>`,
+  },
+  {
+    slug: 'ukuran-map-folio-f4-a4',
+    title: 'Ukuran Map Folio, F4, dan A4 dalam cm: Pilih yang Mana?',
+    h1: 'Ukuran Map Folio, F4, dan A4: Mana yang Pas untuk Dokumen Anda?',
+    description:
+      'Ukuran kertas A4, F4/Folio, A3, dan A5 dalam cm, beda A4 dan F4, serta ukuran map kancing, map L, clear holder, dan business file yang pas.',
+    published: '2026-12-24',
+    updated: '2026-12-24',
+    image: '/assets/products/business-file',
+    imageAlt: 'Map kancing Folio Agatha Felix dalam lima warna transparan',
+    body: (c) => `
+<p class="lead"><strong>Kertas F4 atau Folio berukuran sekitar 21 × 33 cm, sedangkan A4 21 × 29,7 cm.</strong> F4 lebih panjang 3,3 cm, jadi map A4 akan membuat ujung kertas F4 keluar atau tertekuk. Kalau dokumen Anda campuran, pilih map ukuran Folio.</p>
+
+<h2>Ukuran kertas A4, F4, A3, dan A5 dalam cm</h2>
+<div class="tbl"><table>
+<thead><tr><th>Kertas</th><th>Lebar × panjang</th><th>Biasanya untuk</th></tr></thead>
+<tbody>
+<tr><th>A5</th><td>14,8 × 21 cm</td><td>Catatan dan buku kecil</td></tr>
+<tr><th>A4</th><td>21 × 29,7 cm</td><td>Surat, laporan, ijazah sekolah</td></tr>
+<tr><th>F4 / Folio</th><td>21 × 33 cm (kadang ditulis 21,5 × 33 cm)</td><td>Kontrak, formulir, berkas sekolah dan kantor</td></tr>
+<tr><th>A3</th><td>29,7 × 42 cm</td><td>Gambar, denah, poster</td></tr>
+</tbody>
+</table></div>
+
+<h2>Apakah Folio sama dengan F4?</h2>
+<p>Di Indonesia, ya. Toko dan kantor memakai kedua nama itu untuk kertas yang sama, jadi map bertulisan Folio muat kertas F4. A4, A3, dan A5 mengikuti standar internasional ISO. F4 tidak, karena itu ukurannya bisa berbeda beberapa milimeter di tiap merek kertas.</p>
+
+<h2>Ukuran map plastik Folio dan A4</h2>
+${c.img('/assets/products/business-file', 'Map kancing Folio Agatha Felix dalam lima warna transparan', 'Map kancing Folio muat kertas F4 dan A4')}
+<p>Map harus lebih besar dari kertasnya supaya berkas mudah keluar masuk. Ini ukuran map yang kami produksi, sama seperti di <a href="/produk-standar/">katalog map plastik</a>:</p>
+<div class="tbl"><table>
+<thead><tr><th>Map</th><th>Folio (muat F4)</th><th>A4</th></tr></thead>
+<tbody>
+<tr><th><a href="/map-kancing/">Map kancing</a></th><td>${c.ukuran('map-kancing-tebal')}</td><td>Pakai Folio</td></tr>
+<tr><th><a href="/map-l/">Map L bening</a></th><td>${c.ukuran('clear-sleeves-folio')}</td><td>${c.ukuran('clear-sleeves-a4')}</td></tr>
+<tr><th><a href="/business-file/">Business file</a></th><td>${c.ukuran('business-file-folio')}</td><td>${c.ukuran('business-file-a4')}</td></tr>
+<tr><th><a href="/clear-holder/">Clear holder</a></th><td>${c.ukuran('clear-holder-folio')}</td><td>${c.ukuran('clear-holder-a4')}</td></tr>
+<tr><th><a href="/produk-standar/#map-tali">Map tali</a></th><td>${c.ukuran('map-tali')}</td><td>Pakai Folio</td></tr>
+</tbody>
+</table></div>
+<p>Pada tipe A4, angka di tabel mengikuti ukuran kertasnya. Untuk gambar besar ada clear holder A3 (${c.ukuran('clear-holder-a3')}), dan untuk catatan kecil ada tipe A5 (${c.ukuran('clear-holder-a5')}).</p>
+${c.ask('Masih ragu ukurannya? Sebutkan ukuran kertas dan jumlah lembarnya, kami bantu pilihkan map.', 'Halo Agatha Felix, saya baca artikel ukuran map di blog. Kertas saya ukuran ..., sekitar ... lembar. Map apa yang pas?', 'Tanya ukuran map')}
+
+<h2>Pilih map Folio atau A4?</h2>
+<ul>
+<li><strong>Map dokumen campuran</strong>: Folio. Kertas A4 tetap muat, F4 tidak tertekuk.</li>
+<li><strong>Semua kertas A4</strong>: map A4 lebih ringkas dan rapi di rak.</li>
+<li><strong>Map lamaran kerja</strong>: ikuti kertas terpanjang. Kalau ada formulir F4, pakai Folio.</li>
+<li><strong>Rapor dan ijazah</strong>: ukur lembar aslinya dulu. Sekolah bisa memakai A4 atau F4 untuk rapor. Lihat <a href="/raporsekolah/">sampul raport dan map ijazah</a>.</li>
+<li><strong>Berkas tebal</strong>: perhatikan juga tebal tumpukan. Clear holder dan <a href="/zipper-bag/">zipper bag</a> punya ruang samping, map L tidak.</li>
+</ul>
+
+<h2>Cara mengukur sebelum membeli</h2>
+<p>Ambil lembar yang paling panjang, lalu ukur lebar dan panjangnya dengan penggaris. Pilih map yang sisi dalamnya lebih besar dari angka itu. Kalau ragu, bawa satu lembar sebagai contoh atau kirim fotonya di samping penggaris.</p>
+`,
+    faq: [
+      ['Ukuran map Folio berapa cm?', 'Tergantung jenis mapnya. Kertas Folio/F4 sekitar 21 × 33 cm, dan map Folio dibuat lebih besar supaya muat. Ukuran tiap map ada di tabel di atas.'],
+      ['Apa perbedaan A4 dan F4?', 'Lebarnya hampir sama, sekitar 21 cm. Bedanya di panjang: A4 29,7 cm dan F4 sekitar 33 cm, jadi F4 lebih panjang 3,3 cm.'],
+      ['Apakah kertas A4 muat di map Folio?', 'Muat. Map Folio lebih panjang dari kertas A4, jadi masih ada sisa ruang di ujungnya.'],
+      ['Apakah kertas F4 muat di map A4?', 'Tidak pas. Ujung kertas F4 akan keluar atau tertekuk karena lebih panjang sekitar 3,3 cm.'],
+    ],
+    closing: (c) => `<div class="cta">
+<p>Baca juga <a href="/blog/jenis-map-plastik-dan-ukurannya/">jenis-jenis map plastik dan harga mulainya</a>. Semua map di tabel kami jual satuan atau lusinan, dan kami kirim ke seluruh Indonesia.</p>
+${c.wa('Halo Agatha Felix, saya baca artikel ukuran map di blog. Saya mau tanya harga map.', 'Tanya harga map di WhatsApp')}
+</div>`,
   },
 ];

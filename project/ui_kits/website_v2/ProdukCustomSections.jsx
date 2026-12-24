@@ -28,6 +28,7 @@ const CUSTOM_FAQ = [
   ['Minimal pesannya berapa?', 'Minimal 50 pcs untuk produk custom. Makin banyak makin ekonomis: kami sarankan 100 pcs, dengan perkiraan sekitar Rp50.000/pcs. Harga akhir mengikuti model, bahan, dan teknik cetak.'],
   ['Berapa lama produksinya?', '5–14 hari kerja setelah desain disetujui dan DP masuk, tergantung jumlah dan tingkat kerumitan.'],
   ['Aku belum punya desain, cuma punya logo. Bisa?', 'Bisa. Kirim logo (JPG, PNG, PDF, atau CDR) dan warna yang kamu mau, tim kami buatkan mockup gratis dan revisi sampai cocok.'],
+  ['Bisa buat map kantor atau map perusahaan?', 'Bisa. Map kantor dan map perusahaan berlogo kami buat ukuran A4 atau F4. Map Press dan Map Jahit cocok untuk proposal, kontrak, dan map sertifikat. Map Executive beresleting untuk akta dan dokumen penting. Clear holder dan zipper bag berlogo untuk seminar atau pelatihan. Semuanya mulai 50 pcs per desain.'],
   ['Teknik cetaknya apa saja?', 'Jahit, press dengan hot print foil emas atau silver, cordura, dan sablon, juga clear holder dan zipper bag berlogo. Contohnya ada di bagian Karya Kami di atas.'],
   ['Ongkos kirimnya bagaimana?', 'Gratis ongkir Jabodetabek untuk pesanan minimal 50 pcs. Luar Jabodetabek kami kirim ke seluruh Indonesia via ekspedisi, ongkirnya dihitung saat penawaran.'],
   ['Seberapa cepat dibalas?', 'Di jam kerja (Senin–Sabtu, 08.00–17.00 WIB) kami balas WhatsApp di bawah 1 jam. Pesan di luar jam itu kami balas di hari kerja berikutnya.'],
@@ -81,7 +82,7 @@ function ProdukCustomPage() {
               Cetak Map Custom, <span style={{ color: 'var(--af-orange)' }}>Logo &amp; Warna Kamu!</span>
             </h1>
             <p style={{ margin: 0, fontSize: 'var(--text-md)', maxWidth: 540 }}>
-              Map sertifikat, map seminar, file kantor notaris, sampai rapor sekolah — kami cetak sesuai identitas kantor, instansi, atau sekolahmu.
+              Map perusahaan, map sertifikat, map seminar, map kantor notaris, sampai rapor sekolah — kami cetak sesuai identitas kantor, instansi, atau sekolahmu.
               Punya contoh? Kirim fotonya lewat WhatsApp, kami hitungkan harganya. Tidak perlu tahu istilah bahan.
             </p>
             {/* The minimum order sits right above the button, so nobody reaches WhatsApp without seeing it. */}
@@ -143,13 +144,13 @@ function ProdukCustomPage() {
                 Map Sertifikat, Seminar &amp; Kantor — <span style={{ color: 'var(--af-yellow)' }}>Kami Juga Bisa Kalem</span>
               </h2>
               <p style={{ margin: 0, fontSize: '0.95rem', color: 'rgba(255,255,255,.85)', maxWidth: 440 }}>
-                Map sertifikat dan piagam untuk pelatihan atau penghargaan: <a href="#custom-map-press" style={{ color: '#fff' }}>Map Press</a> atau{' '}
+                Map sertifikat, map piagam, dan map wisuda: <a href="#custom-map-press" style={{ color: '#fff' }}>Map Press</a> atau{' '}
                 <a href="#custom-map-jahit" style={{ color: '#fff' }}>Map Jahit</a> ukuran A4 atau F4, logo poly emas, silver, atau biru tua.
                 Untuk seminar dan pelatihan, <a href="#custom-clear-holder-print" style={{ color: '#fff' }}>clear holder</a> dan{' '}
                 <a href="#custom-zipper-bag-print" style={{ color: '#fff' }}>zipper bag</a> berlogo.
               </p>
               <p style={{ margin: 0, fontSize: '0.95rem', color: 'rgba(255,255,255,.85)', maxWidth: 440 }}>
-                Untuk notaris dan lawyer, lini executive: document keeper kulit sintetis dengan
+                Untuk notaris dan lawyer, lini executive: map kulit sintetis beresleting (document keeper) dengan
                 <strong style={{ color: '#fff' }}> emboss foil emas nama firma Anda</strong>. Akta, kontrak, dan
                 sertifikat klien tersimpan rapi — dan terlihat semahal isinya.
               </p>

@@ -1949,3 +1949,34 @@ test('school product can be switched in-page and explicitly in the form', () => 
   } });
   assert.match(decodeURIComponent(back.opened), /penawaran sampul rapor/);
 });
+test('AI-readable layer: custom service catalogue, product aliases, rapor breadcrumbs and llms.txt match the site', () => {
+  const ld = (file) => [...read('dist/' + file).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((m) => { const b = JSON.parse(m[1]); return b['@graph'] || [b]; });
+  const custom = read('dist/produk-custom/index.html');
+  const service = ld('produk-custom/index.html').find((b) => b['@type'] === 'Service');
+  assert.equal(service.hasOfferCatalog.itemListElement.length, 6);
+  for (const offer of service.hasOfferCatalog.itemListElement) {
+    assert.ok(custom.includes('href="#' + offer.url.split('#')[1] + '"') || custom.includes('id="' + offer.url.split('#')[1] + '"'), offer.url);
+    assert.ok(!('price' in offer), 'custom products have no fixed price');
+  }
+  for (const [page, words] of [['business-file', ['Map business file']], ['map-kancing', ['Map plastik kancing']], ['map-l', ['Map bening']], ['zipper-bag', ['Map resleting', 'Map zipper']]]) {
+    const group = ld(page + '/index.html').find((b) => b['@type'] === 'ProductGroup');
+    const text = read(`dist/${page}/index.html`).replace(/<(script|style)[\s\S]*?<\/\1>/g, '').toLowerCase();
+    for (const w of words) assert.ok(group.alternateName.includes(w) && text.includes(w.toLowerCase()), page + ': ' + w);
+  }
+  assert.ok(ld('raporsekolah/index.html').some((b) => b['@type'] === 'BreadcrumbList'));
+  const llms = read('dist/llms.txt');
+  const sitemap = read('dist/sitemap.xml');
+  for (const [, url] of llms.matchAll(/\]\((https:\/\/agatha-felix\.com[^)#]*)/g)) assert.ok(sitemap.includes(`<loc>${url}</loc>`), 'llms.txt links ' + url);
+  assert.ok(!/undefined|NaN/.test(llms));
+});
+test('FAQ schema repeats the visible answers on the rapor page and in the articles', () => {
+  const plain = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+  for (const file of ['raporsekolah/index.html', 'blog/apakah-ijazah-boleh-dilaminating/index.html', 'blog/ukuran-map-folio-f4-a4/index.html']) {
+    const html = read('dist/' + file);
+    const faq = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap((m) => { const b = JSON.parse(m[1]); return b['@graph'] || [b]; }).find((b) => b['@type'] === 'FAQPage');
+    const body = plain(html.slice(html.indexOf('<body>')));
+    for (const { name, acceptedAnswer } of faq.mainEntity) assert.ok(body.includes(`>${name}<`) && body.includes(`>${acceptedAnswer.text}<`), file + ': ' + name);
+  }
+});
