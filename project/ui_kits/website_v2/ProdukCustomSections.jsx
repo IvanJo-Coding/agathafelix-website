@@ -27,7 +27,7 @@ const KLIEN_LOGO = [
 const CUSTOM_FAQ = [
   ['Minimal pesannya berapa?', 'Minimal 50 pcs untuk produk custom. Makin banyak makin ekonomis: kami sarankan 100 pcs, dengan perkiraan sekitar Rp50.000/pcs. Harga akhir mengikuti model, bahan, dan teknik cetak.'],
   ['Berapa lama produksinya?', '5–14 hari kerja setelah desain disetujui dan DP masuk, tergantung jumlah dan tingkat kerumitan.'],
-  ['Aku belum punya desain, cuma punya logo. Bisa?', 'Bisa. Kirim logo (JPG, PNG, PDF, atau CDR) dan warna yang kamu mau, tim kami buatkan mockup gratis dan revisi sampai cocok.'],
+  ['Aku belum punya desain, cuma punya logo. Bisa?', 'Bisa. Kirim logo (JPG, PNG, PDF, atau CDR) dan warna yang kamu mau, tim kami buatkan mockup gratis, dengan revisi gratis sampai 3 kali sebelum produksi.'],
   ['Bisa buat map kantor atau map perusahaan?', 'Bisa. Map kantor dan map perusahaan berlogo kami buat ukuran A4 atau F4. Map Press dan Map Jahit cocok untuk proposal, kontrak, dan map sertifikat. Map Executive beresleting untuk akta dan dokumen penting. Clear holder dan zipper bag berlogo untuk seminar atau pelatihan. Semuanya mulai 50 pcs per desain.'],
   ['Teknik cetaknya apa saja?', 'Jahit, press dengan hot print foil emas atau silver, cordura, dan sablon, juga clear holder dan zipper bag berlogo. Contohnya ada di bagian Karya Kami di atas.'],
   ['Ongkos kirimnya bagaimana?', 'Gratis ongkir Jabodetabek untuk pesanan minimal 50 pcs. Luar Jabodetabek kami kirim ke seluruh Indonesia via ekspedisi, ongkirnya dihitung saat penawaran.'],
@@ -183,7 +183,7 @@ function ProdukCustomPage() {
             </div>
             <div className="af-pc-steps" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20 }}>
               <Step num={1} title="Cerita & Brief" color="orange">Chat WA: produk, jumlah, logo, warna kesukaan. Atau bawa hasil simulatormu!</Step>
-              <Step num={2} title="Mockup Gratis" color="green">Tim desain buatkan pratinjau. Revisi sampai kamu bilang oke.</Step>
+              <Step num={2} title="Mockup Gratis" color="green">Tim desain buatkan pratinjau. Revisi gratis sampai 3 kali.</Step>
               <Step num={3} title="Produksi" color="purple">DP masuk, mesin jalan. 5–14 hari kerja di pabrik kami sendiri.</Step>
               <Step num={4} title="Kirim!" color="blue">Paket meluncur ke seluruh Indonesia. Foto produk dikirim sebelum ekspedisi.</Step>
             </div>
