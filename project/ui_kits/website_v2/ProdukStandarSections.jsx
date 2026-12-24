@@ -54,8 +54,8 @@ const KATALOG = [
     ],
   },
   {
-    slug: 'business-file', page: '/business-file/', name: 'Business File', alias: ['Map business file', 'Snelhecter plastik', 'Map snelhecter plastik'], color: 'blue', aud: ['sekolah', 'kantor'], badge: 'Favorit',
-    desc: 'Map business file (snelhecter plastik) dengan kantong depan dan label di punggung. Anti air, bisa dicetak logo.',
+    slug: 'business-file', page: '/business-file/', name: 'Business File', alias: ['Map business file', 'Map snelhecter'], color: 'blue', aud: ['sekolah', 'kantor'], badge: 'Favorit',
+    desc: 'Map plastik dengan kantong depan dan label di punggung, untuk laporan, proposal, dan lamaran kerja. Bisa dicetak logo.',
     variants: [
       tipe('business-file-a4', 'A4', 'Tipe A4', [['Ukuran', '21 × 29,7 cm'], ['Tebal', '0,18 mm'], ...PP, ['Cetak logo', 'Bisa custom logo']]),
       tipe('business-file-folio', 'Folio', 'Tipe Folio', [['Ukuran', '23 × 35 cm'], ['Tebal', '0,18 mm'], ...PP, ['Cetak logo', 'Bisa custom logo']], {

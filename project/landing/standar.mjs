@@ -14,7 +14,7 @@ const copy = {
     title: 'Map Business File A4 dan Folio',
     photo: 'clear-holder-spread', alt: 'Deretan Business File dengan label panjang di punggung map',
     description: 'Pilih business file A4 atau Folio untuk arsip kantor. Lihat ukuran, ketebalan bahan PP, pilihan warna dan harga mulai per lusin.',
-    intro: 'Map business file, yang di banyak toko disebut snelhecter plastik, punya label panjang di punggung. Selipkan nama proyek di sana. Saat berkas berjajar di rak, Anda bisa menemukan proyek yang dicari tanpa menarik map satu per satu.',
+    intro: 'Map business file adalah map plastik dengan label panjang di punggung, untuk laporan, proposal, dan lamaran kerja. Ada juga yang menyebutnya map snelhecter. Selipkan nama proyek di labelnya. Saat berkas berjajar di rak, Anda bisa menemukan proyek yang dicari tanpa menarik map satu per satu.',
     heading: 'Kapan perlu ukuran Folio?',
     advice: 'Ambil lembar terpanjang dari berkas Anda dan ukur dari tepi atas sampai bawah. Untuk kontrak F4 yang disimpan bersama surat A4, pilih Folio agar ujung kertas panjang tidak terlipat. Jika semua lembar A4, kedua tipe memakai PP setebal 0,18 mm.',
     related: '/clear-holder/', link: 'Perlu kantong untuk setiap lembar? Lihat Clear Holder',
