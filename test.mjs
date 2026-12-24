@@ -319,7 +319,7 @@ test('GA4 shares the Google loader and contact events never carry the WhatsApp m
 test('a WhatsApp click is a GA4 lead with its page type and button location; a zoomed photo names itself', () => {
   const ga4 = withAnalytics.googleAnalyticsId;
   const events = (live, name) => googleCalls(live.window).filter((e) => e[0] === 'event' && e[1] === name).map((e) => e[2]);
-  for (const [pathname, type] of [['/', 'beranda'], ['/produk-standar/', 'produk_standar'], ...standardPaths.map((p) => [p, 'produk_standar']), ['/raporsekolah/', 'rapor_sekolah'], ['/kebijakan-privasi/', 'kebijakan_privasi'], ['/blog/jenis-map-plastik-dan-ukurannya/', 'blog']]) {
+  for (const [pathname, type] of [['/', 'beranda'], ['/produk-standar/', 'produk_standar'], ...standardPaths.map((p) => [p, 'produk_standar']), ['/raporsekolah/', 'rapor_sekolah'], ['/kebijakan-privasi/', 'kebijakan_privasi'], ['/map-ijazah/', 'landing_produk'], ['/blog/jenis-map-plastik-dan-ukurannya/', 'blog']]) {
     const live = tracking('agatha-felix.com', pathname, {}, withAnalytics);
     live.click(wa, '_blank', { 'data-wa': 'bubble' });
     assert.deepEqual(events(live, 'generate_lead'), [{ send_to: ga4, method: 'whatsapp_klik', page_type: type, button_location: 'mengambang' }], pathname);
@@ -532,8 +532,9 @@ function landingPage({ cards = [] } = {}) {
 test('the landing page matches the "Rapor & Ijazah" campaign, and a missing clip is no empty box', () => {
   const html = read('dist/raporsekolah/index.html');
   // Title and H1 use the Ads keywords word for word ("map raport", "sampul raport", "map ijazah") for Quality Score (2026-12-11).
-  assert.match(html, /<title>Map Raport, Sampul Raport &amp; Map Ijazah Custom [^<]*<\/title>/);
-  assert.match(html, /<meta name="description" content="[^"]*map raport, sampul raport \(cover raport\) &amp; map ijazah[^"]*">/);
+  // "map ijazah" left the title for its own page, /map-ijazah/ (2026-12-24); the H1 and #ijazah keep it while the Ijazah ads land here.
+  assert.match(html, /<title>Map Raport &amp; Sampul Raport Custom[^<]*<\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]*map raport atau sampul raport \(cover raport\)[^"]*">/);
   assert.match(html, /<span class="eyebrow">Mulai 50 pcs · [^<]*<\/span>\s*<h1 [^>]*>Map Raport &amp; Map Ijazah Custom <em>Logo Sekolah Anda<\/em><\/h1>/);
   assert.match(html, /<summary>Map raport, sampul raport, dan cover raport itu beda\?<\/summary>/);
   for (const target of ['model', 'spesifikasi', 'ijazah', 'hasil']) {
@@ -589,7 +590,7 @@ test('sitemap includes each catalogue page once with its own lastmod', () => {
   const urls = new Set(entries.map(([, loc]) => loc));
   assert.equal(entries.length, urls.size);
   for (const p of standardPaths) assert.ok(urls.has('https://agatha-felix.com' + p));
-  assert.equal(entries.filter(([, loc]) => !loc.includes('/blog/') && !loc.includes('/clear-holder-custom/')).length, 5 + standardPaths.length);
+  assert.equal(entries.filter(([, loc]) => !loc.includes('/blog/') && !/\/(clear-holder-custom|map-ijazah)\//.test(loc)).length, 5 + standardPaths.length);
   for (const [, loc, lastmod] of entries) assert.match(lastmod || '', /^20\d\d-\d\d-\d\d$/, loc + ' has a lastmod');
 });
 test('client logos are square 240 px tiles, light, and all present', async () => {
@@ -978,7 +979,8 @@ test('product landing pages: indexable, real photos, FAQ schema that matches the
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     const title = html.match(/<title>([^<]*)<\/title>/)[1].replace(/&amp;/g, '&');
     assert.ok(title.length <= 65 && !titles.has(title), file + ' title');
-    assert.ok(!/rapor|raport|ijazah/i.test(title), 'rapor and ijazah belong to /raporsekolah/');
+    assert.ok(!/rapor|raport/i.test(title), 'rapor belongs to /raporsekolah/');
+    assert.equal(/ijazah/i.test(title), page.slug === 'map-ijazah', 'ijazah belongs to /map-ijazah/');
     assert.ok(html.match(/<meta name="description" content="([^"]*)"/)[1].length <= 155);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     assert.ok(blocks.some((b) => b['@type'] === 'Service' && b.provider['@id'] === 'https://agatha-felix.com/#organization'));
@@ -1000,6 +1002,7 @@ test('product landing pages: indexable, real photos, FAQ schema that matches the
   }
   // Reachable: the site footer and the blog link to it.
   assert.ok(read('dist/index.html').includes('href="/clear-holder-custom/"'));
+  for (const file of ['index.html', 'raporsekolah/index.html', 'blog/apakah-ijazah-boleh-dilaminating/index.html']) assert.ok(read('dist/' + file).includes('href="/map-ijazah/"'), file + ' links the ijazah page');
   assert.ok(read('dist/blog/jenis-map-plastik-dan-ukurannya/index.html').includes('href="/clear-holder-custom/"'));
 });
 test('robots.txt lets every crawler in, says AI may search, cite and train on the site, and names the sitemap', () => {
@@ -1085,7 +1088,7 @@ test('product pages compare real variants and keep the matching WhatsApp message
 });
 test('catalogue offers and comparison table are readable before hydration', () => {
   const html = read('dist/produk-standar/index.html');
-  assert.ok(html.includes('Map Plastik A4 &amp; Folio'));
+  assert.ok(html.includes('<title>Map Plastik Harga Pabrik'));
   assert.ok(html.includes('href="/blog/jenis-map-plastik-dan-ukurannya/"'));
   assert.ok(html.includes('href="#harga"'));
   const table = html.split('<table aria-labelledby="harga-title">')[1].split('</table>')[0];
@@ -1108,8 +1111,13 @@ test('each page owns one search intent: unique short titles and descriptions, ra
     // Google cuts descriptions at about 155 characters.
     assert.ok(desc.length <= 155, `${file}: description is ${desc.length} characters`);
   }
-  // Rapor and ijazah searches have one page; the homepage and the custom page do not compete for them.
-  for (const file of ['index.html', 'produk-custom/index.html']) assert.ok(!/rapor/i.test(meta(file).title), file);
+  // Rapor and ijazah searches each have one page; the others do not compete for them.
+  for (const file of ['index.html', 'produk-custom/index.html']) assert.ok(!/rapor|ijazah/i.test(meta(file).title), file);
+  assert.ok(!/ijazah/i.test(meta('raporsekolah/index.html').title));
+  // The price in the catalogue title is a real one, and the lowest.
+  const katalog = meta('produk-standar/index.html');
+  const lusin = [...katalog.html.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/Mulai Rp([\d.]+)\/lusin/g)].map((m) => Number(m[1].replace(/\./g, '')));
+  assert.equal(Number(katalog.title.match(/Rp([\d.]+)\/Lusin/)[1].replace(/\./g, '')), Math.min(...lusin));
   const rapor = meta('raporsekolah/index.html');
   assert.match(rapor.desc, /raport/);
   assert.match(rapor.html, /<h2[^>]*>Ukuran, Bahan, dan Harga Map Raport &amp; Sampul Raport<\/h2>/);

@@ -99,8 +99,8 @@ const PAGES = [
   {
     out: 'index.html',
     canonical: '/',
-    // Each page owns one search intent: the factory and catalogue here, rapor and
-    // ijazah on /raporsekolah/, logo maps for offices on /produk-custom/.
+    // Each page owns one search intent: the factory and catalogue here, rapor on
+    // /raporsekolah/, ijazah on /map-ijazah/, logo maps for offices on /produk-custom/.
     // Descriptions stay at 155 characters or fewer so Google shows them whole.
     title: 'Pabrik Map Plastik di Bekasi — Grosir & Custom | Agatha Felix',
     description:
@@ -134,18 +134,19 @@ const PAGES = [
   {
     out: 'produk-standar/index.html',
     canonical: '/produk-standar/',
-    title: 'Map Plastik A4 & Folio – Harga Satuan dan Lusin | Agatha Felix',
-    description: 'Bandingkan harga map plastik A4 dan Folio dari pabrik di Bekasi. Lihat ukuran, warna dan harga per pcs atau lusin untuk 10 jenis map.',
+    // The price is the catalogue's lowest; test.mjs fails when they differ.
+    title: 'Map Plastik Harga Pabrik, Mulai Rp22.000/Lusin | Agatha Felix',
+    description: 'Beli map plastik langsung dari pabriknya di Bekasi. Ada 10 jenis, ukuran A4 dan Folio, bisa satuan atau lusinan. Cek harga dan warnanya di sini.',
     sections: ['Shell', 'Sheet', 'HargaStandar', 'ProdukStandarSections'],
     glue: `ReactDOM.hydrateRoot(document.getElementById('root'), <window.ProdukStandarPage/>);`,
   },
   {
     out: 'produk-custom/index.html',
     canonical: '/produk-custom/',
-    title: 'Cetak Map Custom Logo untuk Kantor & Sekolah | Agatha Felix',
+    title: 'Cetak Map Custom Logo Mulai 50 Pcs, Mockup Gratis | Agatha Felix',
     description:
-      'Cetak map custom logo untuk kantor, instansi, sekolah & les: map sertifikat, map seminar, ' +
-      'clear holder, zipper bag. Mulai 50 pcs, mockup gratis.',
+      'Kirim logo, terima mockup gratis. Cetak map custom untuk kantor, instansi, seminar & les: ' +
+      'map sertifikat, clear holder, zipper bag. Mulai 50 pcs.',
     sections: ['Shell', 'Sheet', 'Simulator', 'Portfolio', 'CustomHarga', 'CustomProduk', 'ProdukCustomSections'],
     glue: `ReactDOM.hydrateRoot(document.getElementById('root'), <window.ProdukCustomPage/>);`,
   },
@@ -395,7 +396,7 @@ function llmsTxt(win) {
 
 ## Produk custom
 
-${link('Sampul raport dan map ijazah', '/raporsekolah/', 'Map raport, sampul raport, dan map ijazah berlogo sekolah untuk TK sampai SMA/SMK dan universitas.')}
+${link('Sampul raport', '/raporsekolah/', 'Map raport dan sampul raport berlogo sekolah untuk TK sampai SMA/SMK.')}
 ${link('Cetak map custom logo', '/produk-custom/', 'Map kantor, map perusahaan, map sertifikat, map seminar, dan map wisuda.')}
 ${LANDINGS.map((p) => link(p.produk, '/' + p.slug + '/', p.description)).join('\n')}
 
@@ -698,7 +699,7 @@ const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
 const waButton = (text, label, where) =>
   `<a class="btn-wa" href="https://wa.me/${SITE.whatsapp}${text ? '?text=' + encodeURIComponent(text) : ''}" data-wa="${where}" target="_blank" rel="noopener noreferrer">${WA_ICON}${label}</a>`;
 
-function blogDocument({ canonical, title, description, ogImage, jsonLd, body, fontHead, current = '/blog/', ogType, extraCss = '', floatingWa = true }) {
+function blogDocument({ canonical, title, description, ogImage, jsonLd, body, fontHead, current = '/blog/', ogType, extraCss = '', floatingWa = true, wide = false }) {
   const url = SITE.domain + canonical;
   // Same links in the desktop bar and in the menu that replaces it below 900px.
   const links = [['/', 'Beranda'], ['/produk-standar/', 'Produk Standar'], ['/produk-custom/', 'Custom & Rapor'], ['/blog/', 'Blog']]
@@ -728,10 +729,10 @@ ${GTAG_HEAD}
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="/"><img src="/raporsekolah/img/logo.webp" width="420" height="94" alt="Agatha Felix Stationery, ke Beranda"></a><nav class="links" aria-label="Menu utama">${links}</nav>${waButton('', '<span><span class="long">Chat </span>WhatsApp</span>', 'header')}<details class="menu"><summary aria-label="Buka menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="Menu">${links}</nav></details></div></header>
-<main><div class="wrap">
+<main>${wide ? body : `<div class="wrap">
 ${body}
-</div></main>
-<footer><div class="wrap"><div>Agatha Felix Stationery · Pabrik map plastik di Bekasi Timur<br>WhatsApp <a href="https://wa.me/${SITE.whatsapp}" data-wa="kontak-footer" target="_blank" rel="noopener noreferrer">0822-1947-2613</a> · Senin–Sabtu, 08.00–17.00 WIB<br>Belanja Dana BOS: <a href="${SITE.siplah}" target="_blank" rel="noopener">SIPLah Eureka</a> · <a href="${SITE.inaproc}" target="_blank" rel="noopener">Katalog INAPROC</a></div><nav aria-label="Tautan situs"><a href="/">Beranda</a><a href="/produk-standar/">Katalog</a><a href="/produk-custom/">Map Custom</a><a href="/clear-holder-custom/">Clear Holder Custom</a><a href="/raporsekolah/">Rapor Sekolah</a><a href="/blog/">Blog</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a></nav></div></footer>
+</div>`}</main>
+<footer><div class="wrap"><div>Agatha Felix Stationery · Pabrik map plastik di Bekasi Timur<br>WhatsApp <a href="https://wa.me/${SITE.whatsapp}" data-wa="kontak-footer" target="_blank" rel="noopener noreferrer">0822-1947-2613</a> · Senin–Sabtu, 08.00–17.00 WIB<br>Belanja Dana BOS: <a href="${SITE.siplah}" target="_blank" rel="noopener">SIPLah Eureka</a> · <a href="${SITE.inaproc}" target="_blank" rel="noopener">Katalog INAPROC</a></div><nav aria-label="Tautan situs"><a href="/">Beranda</a><a href="/produk-standar/">Katalog</a><a href="/produk-custom/">Map Custom</a><a href="/clear-holder-custom/">Clear Holder Custom</a><a href="/raporsekolah/">Rapor Sekolah</a><a href="/map-ijazah/">Map Ijazah</a><a href="/blog/">Blog</a><a href="/kebijakan-privasi/">Kebijakan Privasi</a></nav></div></footer>
 ${floatingWa ? `<a class="wabubble" href="https://wa.me/${SITE.whatsapp}" data-wa="bubble" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp">${WA_ICON}</a>` : ''}
 <script>(function(){var d=document.querySelector('details.menu');if(!d)return;var s=d.querySelector('summary');d.addEventListener('toggle',function(){s.setAttribute('aria-label',d.open?'Tutup menu':'Buka menu');});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus();}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});})();</script>
 </body></html>
@@ -833,10 +834,16 @@ async function buildLandings({ standarWindow, fontHead }) {
     const canonical = '/' + page.slug + '/';
     if (taken.has(canonical)) throw new Error('Landing page clashes with ' + canonical);
     taken.add(canonical);
-    const { html, images } = await renderBody(page.body, standarWindow, 'landing');
     const cover = await blogImage(page.image, page.imageAlt, { cover: true });
-    const faq = page.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n');
-    const body = `<p class="crumb"><a href="/">Beranda</a> › <a href="/produk-custom/">Custom &amp; Rapor</a></p>
+    const faqItems = page.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`);
+    const faq = faqItems.join('\n');
+    const [parentName, parentUrl] = page.parent || ['Custom & Rapor', '/produk-custom/'];
+    const crumb = `<p class="crumb"><a href="/">Beranda</a> › <a href="${parentUrl}">${esc(parentName)}</a></p>`;
+    const bodyFn = page.design
+      ? page.design.body({ page, crumb, faq: faqItems.map((item) => `<div>${item}</div>`).join('\n'), wa: (text, label, where) => waButton(text, esc(label), where) })
+      : page.body;
+    const { html, images } = await renderBody(bodyFn, standarWindow, 'landing');
+    const body = page.design ? html : `${crumb}
 <article>
 <h1>${esc(page.h1)}</h1>
 ${html}
@@ -857,14 +864,14 @@ ${faq}
       faqSchema(page.faq),
       {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-        itemListElement: [['Beranda', '/'], ['Custom & Rapor', '/produk-custom/'], [page.h1, canonical]]
+        itemListElement: [['Beranda', '/'], [parentName, parentUrl], [page.h1, canonical]]
           .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.domain + item })),
       },
     ];
     const out = path.join(DIST, page.slug, 'index.html');
     await fs.mkdir(path.dirname(out), { recursive: true });
     await fs.writeFile(out, blogDocument({ canonical, title: page.title, description: page.description, ogImage: cover.url,
-      jsonLd, body, fontHead, current: '/produk-custom/', ogType: 'website' }));
+      jsonLd, body, fontHead, current: '/produk-custom/', ogType: 'website', wide: !!page.design, extraCss: page.design ? page.design.css : '' }));
     urls.push([canonical, page.updated]);
   }
   return urls;

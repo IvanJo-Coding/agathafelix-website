@@ -358,6 +358,7 @@ function FooterV2() {
           <a href="/map-l/" className="af-foot-link" style={link}>Map L (Clear Sleeves)</a>
           <a href="produk-standar.html#dokumen-keeper" className="af-foot-link" style={link}>Map Executive</a>
           <a href="/raporsekolah/" className="af-foot-link" style={link}>Sampul Raport &amp; Ijazah</a>
+          <a href="/map-ijazah/" className="af-foot-link" style={link}>Map Ijazah</a>
           <a href="produk-custom.html" className="af-foot-link" style={link}>Map Custom Logo</a>
           <a href="/clear-holder-custom/" className="af-foot-link" style={link}>Clear Holder Custom</a>
         </div>
